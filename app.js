@@ -88,6 +88,16 @@
     ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה"], ["weather", "מזג אוויר"]
   ];
 
+  // Notes as numbered points: one sentence per line
+  const splitPts = (t) => (Array.isArray(t) ? t : String(t).split(/(?<=[.!?])\s+(?=[^\s\d])|;\s+/)).map((x) => String(x).trim().replace(/\.$/, "")).filter(Boolean);
+  function pts(items, cls = "") {
+    const a = [].concat(...items.filter(Boolean).map((x) => (typeof x === "string" ? splitPts(x) : Array.isArray(x) ? x : splitPts(x.v).map((y, i) => (i ? y : { k: x.k, v: y })))));
+    if (!a.length) return "";
+    const li = (x) => (typeof x === "string" ? rich(x) : `<b>${esc(x.k)}:</b> ${rich(x.v)}`);
+    return a.length === 1 ? `<div class="pt1 ${cls}">${li(a[0])}</div>` : `<ol class="pts ${cls}">${a.map((x) => `<li>${li(x)}</li>`).join("")}</ol>`;
+  }
+  const kv = (k, v) => (v ? { k, v } : null);
+
   /* ---------- Pieces ---------- */
   const priTag = { "חובה": "must", "גבוהה": "high" };
   const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"] };
@@ -112,7 +122,7 @@
       <div class="body">
         <div class="ttl">${r.kind ? `<span class="kind ${r.kind}">${kindName[r.kind]}</span>` : ""}${rich(r.what)}</div>
         ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
-        ${r.note ? `<div class="nts">${rich(r.note)}</div>` : ""}
+        ${r.note ? pts([r.note], "nts") : ""}
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
@@ -149,7 +159,7 @@
       <div class="meal-order"><b>${m.orderTitle ? rich(m.orderTitle) : "מה להזמין"}:</b>
         ${m.order ? `<ul>${m.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul>` : ` <span class="muted">עוד לא נבחר</span>`}
       </div>
-      ${m.note ? `<div class="meal-note">${rich(m.note)}</div>` : ""}
+      ${m.note ? pts([m.note], "meal-note") : ""}
       <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}${pin(m.map)}${web(m.site)}</div>
     </section>`;
   }
@@ -195,8 +205,7 @@
         <h3>${rich(r.name)}</h3>
         ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
         ${r.order ? `<div class="s"><b>מה להזמין:</b><ul>${r.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul></div>` : ""}
-        ${r.note ? `<span class="s">${rich(r.note)}</span>` : ""}
-        ${r.hours ? `<span class="s"><b>שעות:</b> ${rich(r.hours)}</span>` : ""}
+        ${pts([r.note, kv("שעות", r.hours)], "s")}
         ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
         <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${r.slot ? `<span class="tag">משבצת פתוחה</span>` : ""}${r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""}</div>
         <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${web(r.site)}${r.link && r.link !== r.site ? `<a class="lnk" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.linkLabel || "לתפריט ←")}</a>` : ""}</div>
@@ -224,7 +233,7 @@
     return `<div class="dm-box" style="--c:${cityColor(dayById(x.day).city)}">
       <div class="dm-head"><b class="dm-n">${x.n}</b><div><span class="dm-t">${ltr(x.t || "")}</span><h4>${rich(x.label)}</h4></div>
         <button type="button" class="dm-x" data-close aria-label="סגירה">✕</button></div>
-      ${x.note ? `<p class="s">${rich(x.note)}</p>` : ""}
+      ${x.note ? pts([x.note], "s") : ""}
       <div class="links">${pin(x.map)}${web(x.site)}</div>
       <label class="dm-note-l" for="note-${x.id}">📝 ההערה שלי</label>
       <textarea id="note-${x.id}" class="dm-note" rows="3" placeholder="לכתוב כאן הערה...">${esc(notes[x.id] || "")}</textarea>
@@ -297,7 +306,7 @@
       <div class="day-meta">
         <span class="city-tag">${esc(cities)}${isToday(d.date) ? " · היום" : ""}</span>
         <h2>${rich(d.title)}</h2>
-        ${d.note ? `<p>${rich(d.note)}</p>` : ""}
+        ${d.note ? pts([d.note]) : ""}
       </div>`;
     return link ? `<a class="day-head" href="#days/${d.id}">${inner}<span class="day-more">לתכנון המלא ←</span></a>` : `<div class="day-head">${inner}</div>`;
   }
@@ -484,7 +493,7 @@
         return `<tr class="mk-row">${nameCell(id, m, "", pre)}${days.map((d) => {
           const v = m.hours[d.date] || "לאמת";
           return `<td class="here${v === "סגור" ? " closed" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
-        }).join("")}</tr>` + details(id, m, `${m.why ? `<span class="s">${rich(m.why)}</span>` : ""}${m.note ? `<span class="s mk-note">${rich(m.note)}</span>` : ""}${m.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(m.unverified)}</span></div>` : ""}`, cols);
+        }).join("")}</tr>` + details(id, m, `${pts([m.why, m.note], "s")}${m.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(m.unverified)}</span></div>` : ""}`, cols);
       }).join("");
       return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>
         <div class="tbl-wrap"><table class="mk mk-c">${head}<tbody>${rows}</tbody></table></div>`;
@@ -498,13 +507,7 @@
     return `<article class="rec" style="--c:${cityColor(r.city)}">
       <div class="rec-top"><b class="rec-n">${i + 1}</b><div><h3>${rich(r.name)}</h3><span class="when">${rich(r.type)}${r.area ? " · " + rich(r.area) : ""}</span></div></div>
       ${r.rating ? `<div class="rec-rate">${r.rating.split(" · ").map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      ${r.why ? `<span class="s">${rich(r.why)}</span>` : ""}
-      ${r.order ? `<div class="s"><b>בלי חזיר:</b> ${rich(r.order)}</div>` : ""}
-      <div class="rec-facts">
-        ${r.price ? `<span>💶 ${rich(r.price)}</span>` : ""}
-        ${r.open ? `<span>📅 ${rich(r.open)}</span>` : ""}
-        ${r.book ? `<span>📝 ${rich(r.book)}</span>` : ""}
-      </div>
+      ${pts([r.why, kv("בלי חזיר", r.order), kv("מחיר", r.price), kv("שעות", r.open), kv("הזמנה", r.book)], "s")}
       ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
       ${r.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(r.unverified)}</span></div>` : ""}
       <div class="acts">${r.addr ? pin(r.name + ", " + r.addr) : ""}${web(r.site)}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
