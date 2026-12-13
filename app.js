@@ -48,10 +48,23 @@
 
   /* ---------- Header ---------- */
   $("h1").innerHTML = `${esc(T.title)} <em>${esc(T.titleEm)}</em>`;
-  const diff = new Date(T.start) - new Date();
-  const days = Math.ceil(diff / 86400000);
-  const countdown = diff > 0 ? (days === 1 ? "מחר טסים ✈️" : `עוד ${days} ימים לטיסה`) : (now.year === "2026" && now.dm <= "29.12" ? "אנחנו בטיול 🎄" : "הטיול הסתיים ✨");
-  $("sub").innerHTML = `<span>${rich(T.dates)}</span><span>${esc(T.travelers)}</span><span>${esc(countdown)}</span>`;
+  // Countdown by calendar days in Israel time (the flight leaves Tel Aviv); refreshes itself
+  function countdownText() {
+    const il = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(d);
+    const start = new Date(T.start), end = new Date("2026-12-29T16:30:00+02:00"), t = new Date();
+    const days = Math.round((Date.parse(il(start)) - Date.parse(il(t))) / 86400000);
+    if (t >= end) return "הטיול הסתיים ✨";
+    if (t >= start) return "אנחנו בטיול 🎄";
+    if (days === 0) return "טסים היום ✈️";
+    if (days === 1) return "מחר טסים ✈️";
+    return `עוד ${days} ימים לטיסה`;
+  }
+  function renderSub() {
+    $("sub").innerHTML = `<span>${rich(T.dates)}</span><span>${esc(T.travelers)}</span><span id="countdown">${esc(countdownText())}</span>`;
+  }
+  renderSub();
+  setInterval(() => { const el = document.getElementById("countdown"); if (el && el.textContent !== countdownText()) renderSub(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderSub(); });
   $("route").innerHTML = Object.entries(C).map(([k, c]) =>
     `<li><a href="#${k}" style="--c:${c.color}"><b>${esc(c.name)}</b><span>${ltr(c.dates)} · ${esc(c.nights)}</span></a></li>`).join("");
 
@@ -293,8 +306,8 @@
     const d = T.days[i];
     const prev = T.days[i - 1], next = T.days[i + 1];
     const pager = `<div class="pager">
-      <a class="btn" href="#days/${prev ? prev.id : ""}" aria-disabled="${!prev}">→ ${prev ? esc(prev.date) : ""}</a>
-      <a class="btn" href="#days/${next ? next.id : ""}" aria-disabled="${!next}">${next ? esc(next.date) : ""} ←</a>
+      ${prev ? `<a class="btn" href="#days/${prev.id}">→ יום קודם: ${esc(prev.date)}</a>` : `<a class="btn" href="#days">→ לכל הימים</a>`}
+      ${next ? `<a class="btn" href="#days/${next.id}">יום הבא: ${esc(next.date)} ←</a>` : `<a class="btn" href="#days">לכל הימים ←</a>`}
     </div>`;
     return chips + pager + dayCard(d);
   }
@@ -330,13 +343,13 @@
       `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#markets/${k}">${esc(x.name)}</a>`).join("")}</div>`;
     const table = `<div class="tbl-wrap" style="--c:${c.color}"><table class="mk">
       <thead><tr><th class="nm">שוק</th>${dates.map((d) => `<th><b>${esc(d.n)}</b>${esc(d.weekday)}${here.has(d.date) ? `<br><i>אנחנו כאן</i>` : ""}</th>`).join("")}</tr></thead>
-      <tbody>${ms.map((m) => `<tr><th class="nm">${rich(m.name)}</th>${dates.map((d) => {
+      <tbody>${ms.map((m, j) => `<tr class="mk-row" data-mk="${j}" tabindex="0" aria-expanded="false"><th class="nm">${rich(m.name)} <span class="mk-more">📷</span></th>${dates.map((d) => {
         const v = m.hours[d.date] || "";
         const closed = v === "סגור";
         return `<td class="${closed ? "closed" : ""}${here.has(d.date) ? " here" : ""}">${rich(v)}</td>`;
       }).join("")}</tr>`).join("")}</tbody></table></div>`;
-    const cards = `<div class="cards">${ms.map((m) => `
-      <article class="pcard" style="--c:${c.color}">${img(m.img, m.name)}
+    const cards = `<div class="mk-details">${ms.map((m, j) => `
+      <article class="pcard mk-card" data-mkcard="${j}" hidden style="--c:${c.color}">${img(m.img, m.name)}
         <div class="in">
           <h3>${rich(m.name)}</h3>
           <span class="s">${rich(m.note)}</span>
@@ -345,7 +358,7 @@
         </div></article>`).join("")}</div>`;
     const picks = T.picks.filter((p) => p.city === key);
     return chips +
-      `<h2 class="sect">🕰️ שעות פתיחה ב${esc(c.name)}</h2><p class="hint">הימים שבהם אנחנו ב${esc(c.name)} מודגשים. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
+      `<h2 class="sect">🕰️ שעות פתיחה ב${esc(c.name)}</h2><p class="hint">לוחצים על שם של שוק כדי לראות תמונה ופרטים. הימים שבהם אנחנו ב${esc(c.name)} מודגשים. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
       table + cards +
       `<h2 class="sect">🎄 המתחמים ב${esc(c.name)}</h2><div class="cards">${picks.map(pickCard).join("")}</div>`;
   }
@@ -406,6 +419,17 @@
     const nav = document.querySelector("nav.tabs");
     if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
   });
+
+  // Markets table: click a row to show that market's picture and details
+  function toggleMarket(tr) {
+    const j = tr.dataset.mk, card = $("view").querySelector(`[data-mkcard="${j}"]`);
+    const open = tr.getAttribute("aria-expanded") !== "true";
+    $("view").querySelectorAll(".mk-row").forEach((r) => r.setAttribute("aria-expanded", "false"));
+    $("view").querySelectorAll(".mk-card").forEach((c) => (c.hidden = true));
+    if (open) { tr.setAttribute("aria-expanded", "true"); card.hidden = false; card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  }
+  $("view").addEventListener("click", (e) => { const tr = e.target.closest(".mk-row"); if (tr) toggleMarket(tr); });
+  $("view").addEventListener("keydown", (e) => { const tr = e.target.closest(".mk-row"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleMarket(tr); } });
 
   // Expand / collapse the airport guide
   $("view").addEventListener("click", (e) => {

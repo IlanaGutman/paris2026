@@ -313,3 +313,12 @@ a.gm:hover { text-decoration: underline; }
 .rows li.part.route-only { background: var(--sunk); padding: 8px 16px; }
 .rows li.part.route-only .route-link { margin-top: 0; border: 1px solid var(--line); }
 .meal .tags a.gm { font-size: 13.5px; }
+
+/* Markets: compact table, pictures on click */
+table.mk tr.mk-row { cursor: pointer; }
+table.mk tr.mk-row:hover th.nm, table.mk tr.mk-row:focus-visible th.nm { text-decoration: underline; }
+table.mk tr.mk-row[aria-expanded="true"] > * { background: #fff3d6; }
+.mk-more { font-size: 12px; opacity: .7; }
+.mk-details { margin-top: 12px; }
+.mk-details .mk-card { max-width: 520px; }
+.mk-card[hidden] { display: none !important; }
