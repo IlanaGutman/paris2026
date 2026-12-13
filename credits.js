@@ -334,5 +334,53 @@ window.CREDITS = [
   "file": "Paris_Opera_full_frontal_architecture,_May_2009.jpg",
   "author": "Peter Rivera",
   "license": "CC BY 2.0"
+ },
+ {
+  "k": "step-2b",
+  "file": "Terminal_2B_Aéroport_Paris_Charles_Gaulle_-_Tremblay-en-France_(FR93)_-_2025-12-03_-_3.jpg",
+  "author": "Chabe01",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "step-signs",
+  "file": "Direction_terminal_2B-2D_(aéroport_Charles-de-Gaulle)_juin_2022.JPG",
+  "author": "Benoît Prieur",
+  "license": "CC0"
+ },
+ {
+  "k": "step-station",
+  "file": "Gare_de_l'aéroport_Charles-de-Gaulle_2_TGV_2018.jpg",
+  "author": "Antony-22",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "step-navigo",
+  "file": "SNCF_Ile-de-France_ticket_vending_machine_supporting_issuing_Navigo_Easy_at_Gare_Saint_Lazare.jpg",
+  "author": "DominikPeters",
+  "license": "CC0"
+ },
+ {
+  "k": "step-navigocard",
+  "file": "Navigo_Easy_card.jpg",
+  "author": "DominikPeters",
+  "license": "CC0"
+ },
+ {
+  "k": "step-rerb",
+  "file": "RER_B_at_Gare_du_Nord_02.jpg",
+  "author": "HJ Mitchell",
+  "license": "CC BY 4.0"
+ },
+ {
+  "k": "step-gdn",
+  "file": "Paris_-_Gare_du_Nord.jpg",
+  "author": "Taxiarchos228",
+  "license": "CC BY 3.0"
+ },
+ {
+  "k": "chartier",
+  "file": "Extérieur_Bouillon_Chartier_Grands_Boulevards_(août_2023).jpg",
+  "author": "Benoît Prieur",
+  "license": "CC0"
  }
 ];

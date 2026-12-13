@@ -67,8 +67,21 @@ window.TRIP = {
       note: "הערב היחיד עם שווקים מוארים בשטרסבורג.",
       items: [
         { t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
-        { t: "13:45", kind: "transport", what: "מהשדה ל-Gare de l'Est", note: "RER B ל-Gare du Nord ועוד כ-10 דקות הליכה, כ-50 דקות בסך הכול", img: "gare-est" },
-        { t: "15:55", end: "17:41", kind: "transport", status: "booked", what: "TGV ל-Strasbourg", note: "קרון 3, קומה תחתונה, מושבים 324, 327", img: "tgv" },
+        { t: "13:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
+          note: "כ-50 דקות: RER B ל-Gare du Nord (כ-35 דקות) ועוד כ-10 דקות הליכה.",
+          notes: [
+            "הנחיתה ב-13:00 והרכבת ב-15:55, כלומר שעתיים ו-55 דקות לביקורת דרכונים, מזוודות והדרך לתחנה. זה מספיק ביום רגיל, אבל איחור של שעה בטיסה מסכן את הרכבת.",
+            "אם רואים שלא מספיקים: אפשר להחליף את כרטיס הרכבת עד 15:55 בעמלה של 19 € לאדם. אחרי 15:55 כבר אי אפשר.",
+            "חלופה: מונית ישר לתחנה."
+          ], img: "step-rerb" },
+        { t: "15:55", end: "17:41", kind: "transport", status: "booked", what: "TGV פריז Gare de l'Est ← שטרסבורג",
+          note: "קרון 3, קומה תחתונה, מושבים 324, 327. הרכבת יוצאת מתחנה בפריז ולא משדה התעופה.",
+          notesTitle: "תנאי שינוי",
+          notes: [
+            "עד 15:25: שינוי בעמלה של 19 € לאדם.",
+            "15:25–15:55: שינוי בעמלה של 19 € לאדם, פעם אחת בלבד, ואחר כך אין אפשרות לקבל החזר.",
+            "אחרי 15:55: לא ניתן להחליף את הכרטיס."
+          ], img: "tgv" },
         { t: "18:00", kind: "stay", status: "booked", what: "צ'ק-אין במלון Mercure", note: "25 Rue Thomann", img: "strasbourg" },
         { t: "18:30", kind: "market", status: "plan", what: "שוק ערב ב-Place Kléber והעץ הגדול", note: "ב-23.12 הדוכנים פתוחים 11:30–21:00", img: "sapin" },
         { t: "20:30", kind: "food", status: "idea", what: "ארוחת ערב: טארט פלמבה ב-La Binchstub", note: "6 Rue du Tonnelet Rouge. רעיון שעוד לא הוחלט. בלי הזמנות בתקופת השוק.", unverified: "שעות", img: "tarte-binchstub" }
@@ -256,6 +269,74 @@ window.TRIP = {
     { date: "27.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 },
     { date: "28.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 },
     { date: "29.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 }
+  ],
+
+  // מדריך: מהיציאה בשדה CDG לרכבת RER B (מקורות בסוף)
+  guides: {
+    cdg: {
+      title: "איך מגיעים מהשדה לרכבת RER B",
+      intro: "לפי אתרי מעקב טיסות, טיסות אל על בפריז נוחתות בדרך כלל בטרמינל 2B.",
+      unverified: "הטרמינל: לבדוק בכרטיס העלייה למטוס",
+      steps: [
+        { img: "step-2b", title: "1. אחרי הנחיתה: ביקורת דרכונים ומזוודות",
+          text: "עוקבים אחרי השלטים Bagages – Sortie / Baggage – Exit. הטיסה מחוץ לשנגן, אז עוברים ביקורת דרכונים ומכס. האולמות 2B ו-2D חולקים את אזור איסוף המזוודות." },
+        { img: "step-signs", title: "2. הולכים לתחנת הרכבת בתוך טרמינל 2",
+          text: "מחפשים את השלטים Paris par train / RER B. התחנה נקראת Aéroport Charles de Gaulle 2 – TGV, והיא נמצאת בתוך טרמינל 2, בין 2C ל-2E. כ-10 דקות הליכה מ-2B." },
+        { img: "step-navigo", title: "3. קונים כרטיס",
+          text: "הכרטיס נקרא Paris Région–Aéroports. מחיר מ-1.1.2026: 14 € לאדם. הכרטיסים דיגיטליים: טוענים אותם על כרטיס Navigo Easy (2 €) במכונות או בקופה בתחנה, או קונים מראש באפליקציה של Île-de-France Mobilités כדי לחסוך תור.",
+          warn: "כרטיס מטרו רגיל לא תקף לתחנות השדה ועלול לגרור קנס." },
+        { img: "step-station", title: "4. עולים לרכבת RER B לכיוון פריז",
+          text: "כל רכבות ה-RER B עוצרות ב-Gare du Nord, התחנה הראשונה בפריז. רכבת כל 6–15 דקות. חלק מהרכבות מהירות וחלק עוצרות בכל תחנה: בכל מקרה זה כ-35 דקות." },
+        { img: "step-rerb", title: "5. בנסיעה",
+          text: "לשמור על התיקים ולהיות ערניים לכייסים. מזוודות גדולות: לעמוד ליד הדלתות.",
+          warn: "לבדוק לפני הנסיעה אם יש עבודות על הקו (בדרך כלל בערבים ובסופי שבוע)." },
+        { img: "step-gdn", title: "6. ב-Gare du Nord: הליכה ל-Gare de l'Est",
+          text: "רציפי ה-RER B נמצאים בקומה 3-. עולים ויוצאים מהתחנה, ומשם כ-10 דקות הליכה ל-Gare de l'Est. חלופה: מטרו קו 4 לכיוון Bagneux–Lucie Aubrac." }
+      ],
+      alt: "אם הנחיתה בטרמינל 1: לוקחים את רכבת ה-CDGVAL החינמית (כ-8 דקות) לתחנת Aéroport Charles de Gaulle 1, ליד טרמינל 3 / Roissypôle, ומשם RER B.",
+      sources: [
+        { name: "cdgfacile: RER B", url: "https://cdgfacile.com/en/getting-there/rer-b/" },
+        { name: "cdgfacile: טרמינלים 2B ו-2D", url: "https://cdgfacile.com/en/terminal-4/" },
+        { name: "cdgfacile: כרטיסים ומחירים", url: "https://cdgfacile.com/?p=100792" },
+        { name: "cdgfacile: Gare de l'Est", url: "https://cdgfacile.com/en/getting-there/gare-de-lest/" }
+      ]
+    }
+  },
+
+  // מסעדות (מתוך התכנון; שעות שלא אומתו מסומנות)
+  restaurants: [
+    { city: "strasbourg", name: "La Binchstub", type: "טארט פלמבה", addr: "6 Rue du Tonnelet Rouge, Strasbourg", img: "tarte-binchstub",
+      when: "23.12, ארוחת ערב 20:30", status: "idea",
+      note: "לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות, לבדוק ב-binchstub.fr" },
+    { city: "strasbourg", name: "Le Bistrot des Cocottes", type: "ארוחת חג", addr: "5 Rue du Saumon, Strasbourg", img: "faisan",
+      when: "24.12, 19:15–21:00", status: "tobook", tel: "+33367070938", link: "https://www.lebistrotdescocottes.fr/en/menus/",
+      note: "להזמין שולחן לשניים ל-19:15, טלפון 03 67 07 09 38 או דרך האתר. לפי האתר, הזמנה לערב 24.12 דורשת ערבות בכרטיס אשראי. ב-TheFork הופיע \"אין זמינות כרגע\", אז כדאי להתקשר.",
+      hours: "ימים רגילים: שלישי עד שבת 11:30–14:00 ו-19:00–22:00. ב-24.12 ארוחת חג בהזמנה בלבד.",
+      unverified: "שעת ההושבה ב-24.12",
+      menuTitle: "תפריט חג (Menu de Noël), 89 € לאדם, נבדק באתר ב-13.12",
+      menu: ["מנה ראשונה: אופרה של כבד אווז עם קונפי תאנים", "מנה שנייה: גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "עיקרית: תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קינוח: קפה או תה גורמה מיוחד לחג"] },
+    { city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "צהריים מהדוכנים", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
+      when: "24.12, צהריים 12:20–13:20", status: "plan", link: "https://noel.strasbourg.eu/",
+      note: "שוק האוכל על גדת הנהר ליד ארמון Rohan. תקציב: 20–35 € לאדם.",
+      hours: "24.12: 11:30–18:00 לפי התוכנית הרשמית של העירייה, ואז סגירה סופית.", unverified: "מקור רשמי אחר כותב פתיחה ב-11:00" },
+    { city: "strasbourg", name: "Le Tire-Bouchon", type: "ויינשטוב", addr: "5 Rue des Tailleurs de Pierre, Strasbourg", img: "cathedral",
+      status: "idea", note: "ויינשטוב ליד הקתדרלה, בלי הזמנות בתקופת השוק.", hours: "כל יום 11:30–22:00" },
+    { city: "colmar", name: "ארוחת ערב 25.12", type: "עוד לא נבחרה מסעדה", img: "colmar-noel", slot: true,
+      when: "25.12, 19:30", status: "tobook",
+      note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש. חלופה: השוק הגורמה פתוח עד 22:00." },
+    { city: "colmar", name: "Wistub Brenner", type: "ויינשטוב", addr: "1 Rue Turenne, Colmar", img: "colmar",
+      status: "idea",
+      note: "היה מתוכנן לערב 26.12, אבל הרכבת לפריז יוצאת ב-19:44 והמסעדה נפתחת לערב רק ב-19:00. אפשר לשבץ לצהריים. להזמין מראש.",
+      hours: "לפי לשכת התיירות: צהריים 12:00–16:00, ערב 19:00–22:00.", unverified: "שפתוח ב-26.12" },
+    { city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
+      when: "חלופה ל-25.12 בערב, צהריים 26.12", status: "idea",
+      note: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", hours: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
+    { city: "paris", name: "Angelina", type: "שוקו חם", addr: "226 Rue de Rivoli, Paris", img: "angelina",
+      when: "28.12, 13:00", status: "idea", hours: "שני עד חמישי: 08:00–19:00" },
+    { city: "paris", name: "Bouillon Chartier", type: "ביסטרו קלאסי", addr: "7 Rue du Faubourg Montmartre, Paris", img: "chartier",
+      status: "idea", note: "קלאסי וזול, בלי הזמנות.", hours: "כל יום 11:30–24:00" },
+    { city: "paris", name: "ארוחת ערב ראשונה בפריז", type: "עוד לא נבחרה מסעדה", img: "opera", slot: true, when: "27.12, 20:30", status: "idea" },
+    { city: "paris", name: "ארוחת ערב אחרונה", type: "עוד לא נבחרה מסעדה", img: "seine", slot: true, when: "28.12, 20:30", status: "tobook", note: "להזמין מקום." }
   ],
 
   streets: [

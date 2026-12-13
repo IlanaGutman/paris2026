@@ -239,3 +239,37 @@ footer summary { cursor: pointer; font-weight: 600; }
   .day-head { padding: 14px 12px 8px; gap: 10px; }
   .day-more { display: none; }
 }
+
+/* Notes list inside a row */
+.row .nlist { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.row .nlist b { color: var(--ink); }
+.row .nlist ul { margin: 2px 0 0; padding-inline-start: 18px; }
+
+/* Airport guide (expandable) */
+.guide-btn {
+  margin-top: 8px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--paris);
+  background: var(--surface); color: var(--paris); font-weight: 700; font-size: 14px;
+}
+.guide-btn[aria-expanded="true"] { background: var(--paris); color: var(--surface); }
+.guide { grid-column: 1 / -1; margin-top: 8px; padding: 12px; background: var(--sunk); border-radius: 8px; }
+.guide h3 { font: 700 18px/1.2 var(--display); margin: 0 0 4px; }
+.guide p { margin: 4px 0; font-size: 14.5px; }
+.steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.step { display: grid; grid-template-columns: 150px 1fr; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.step img { width: 100%; height: 100%; min-height: 110px; object-fit: cover; }
+.step > div { padding: 10px 12px 10px 0; }
+.step b { font-weight: 700; }
+.swarn { color: var(--warn); font-weight: 600; }
+.galt { padding: 8px 10px; border-inline-start: 3px solid var(--paris); background: var(--surface); border-radius: 4px; }
+.gsrc { color: var(--muted); font-size: 13px !important; }
+@media (max-width: 520px) {
+  .step { grid-template-columns: 1fr; }
+  .step img { aspect-ratio: 16/9; height: auto; }
+  .step > div { padding: 0 12px 10px; }
+}
+
+/* Restaurant cards */
+.pcard .acts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pcard .s b { color: var(--ink); }
+.menu summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--colmar); }
+.menu ul { margin: 4px 0 0; }

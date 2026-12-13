@@ -7,7 +7,7 @@
   // Isolate Latin names and number ranges so they read correctly inside Hebrew text
   const L = "A-Za-zÀ-ÖØ-öø-ÿ";
   const RICH = new RegExp(
-    `((?:\\d+\\s)?[${L}][${L}0-9'’.,&/ -]*[${L}0-9])` +
+    `((?:\\d+\\s)?[${L}][${L}0-9'’.,&/ –-]*[${L}0-9])` +
     `|(\\d+(?:[:.]\\d+)+(?:\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)*|\\d+\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)` +
     `|(\\d\\d(?: \\d\\d){4})`, "g");
   const rich = (s) => {
@@ -60,7 +60,7 @@
   /* ---------- Tabs ---------- */
   const TABS = [
     ["days", "תכנון ימים"], ["strasbourg", "שטרסבורג"], ["colmar", "קולמר"], ["paris", "פריז"],
-    ["markets", "שווקים"], ["stay", "לינה"], ["weather", "מזג אוויר"]
+    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה"], ["weather", "מזג אוויר"]
   ];
 
   /* ---------- Pieces ---------- */
@@ -88,12 +88,43 @@
         <div class="ttl">${r.kind ? `<span class="kind ${r.kind}">${kindName[r.kind]}</span>` : ""}${rich(r.what)}</div>
         ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
         ${r.note ? `<div class="nts">${rich(r.note)}</div>` : ""}
+        ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
+        ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
         ${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
       </div>
       ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
+      ${r.guide ? guidePanel(T.guides[r.guide]) : ""}
     </li>`;
+  }
+
+  function guidePanel(g) {
+    return `<div class="guide" hidden>
+      <h3>${esc(g.title)}</h3>
+      <p>${rich(g.intro)} <span class="tag warn">לא אומת: ${rich(g.unverified)}</span></p>
+      <ol class="steps">${g.steps.map((st) => `
+        <li class="step">${img(st.img, st.title)}
+          <div><b>${rich(st.title)}</b><p>${rich(st.text)}</p>${st.warn ? `<p class="swarn">⚠️ ${rich(st.warn)}</p>` : ""}</div>
+        </li>`).join("")}</ol>
+      ${g.alt ? `<p class="galt">${rich(g.alt)}</p>` : ""}
+      <p class="gsrc">מקורות: ${g.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${rich(x.name)}</a>`).join(" · ")}</p>
+    </div>`;
+  }
+
+  function restCard(r) {
+    const st = statusTag[r.status];
+    return `<article class="pcard" style="--c:${cityColor(r.city)}">${img(r.img, r.name)}
+      <div class="in">
+        <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
+        <h3>${rich(r.name)}</h3>
+        ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+        ${r.note ? `<span class="s">${rich(r.note)}</span>` : ""}
+        ${r.hours ? `<span class="s"><b>שעות:</b> ${rich(r.hours)}</span>` : ""}
+        ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
+        <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${r.slot ? `<span class="tag">משבצת פתוחה</span>` : ""}${r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""}</div>
+        <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${r.link ? `<a class="lnk" href="${esc(r.link)}" target="_blank" rel="noopener">לאתר ←</a>` : ""}</div>
+      </div></article>`;
   }
 
   function dayHead(d, link) {
@@ -271,6 +302,17 @@
       `<h2 class="sect">🎄 המתחמים ב${esc(c.name)}</h2><div class="cards">${picks.map(pickCard).join("")}</div>`;
   }
 
+  function viewFood(key) {
+    key = C[key] ? key : "strasbourg";
+    const c = C[key];
+    const chips = `<div class="chips">${Object.entries(C).map(([k, x]) =>
+      `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#food/${k}">${esc(x.name)}</a>`).join("")}</div>`;
+    const list = T.restaurants.filter((r) => r.city === key);
+    return chips + `<h2 class="sect">🍽️ מסעדות ב${esc(c.name)}</h2>
+      <p class="hint">מה שכבר בתכנון, רעיונות, ומשבצות ארוחה שעוד צריך לסגור.</p>
+      <div class="cards">${list.map(restCard).join("")}</div>`;
+  }
+
   function viewStay() {
     const flights = T.flights.map((f) => `
       <article class="pcard" style="--c:var(--paris)">${img("flight", "מטוס אל על")}
@@ -305,6 +347,7 @@
     if (active === "days") v.innerHTML = viewDays(dayById(sub) ? sub : "");
     else if (C[active]) v.innerHTML = viewCity(active);
     else if (active === "markets") v.innerHTML = viewMarkets(sub);
+    else if (active === "food") v.innerHTML = viewFood(sub);
     else if (active === "stay") v.innerHTML = viewStay();
     else if (active === "weather") v.innerHTML = viewWeather();
     const cur = $("tabs").querySelector('[aria-current]');
@@ -314,6 +357,15 @@
     render();
     const nav = document.querySelector("nav.tabs");
     if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
+  });
+
+  // Expand / collapse the airport guide
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-guide]"); if (!b) return;
+    const panel = b.closest(".row").querySelector(".guide");
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open); panel.hidden = !open;
+    b.textContent = open ? "🧭 סגירת ההסבר" : "🧭 איך מגיעים? הסבר עם תמונות";
   });
 
   // Checkboxes (todos and foods), stored per device
@@ -337,7 +389,7 @@
   // Snow
   (function snow() {
     const c = $("snow"), x = c.getContext("2d"), F = [];
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = true; // static snowflakes, no falling animation
     let W, H;
     const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
     size(); addEventListener("resize", () => { size(); if (still) draw(0); });
