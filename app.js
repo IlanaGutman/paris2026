@@ -384,15 +384,40 @@
       tables;
   }
 
+  function recCard(r, i) {
+    return `<article class="rec" style="--c:${cityColor(r.city)}">
+      <div class="rec-top"><b class="rec-n">${i + 1}</b><div><h3>${rich(r.name)}</h3><span class="when">${rich(r.type)}${r.area ? " · " + rich(r.area) : ""}</span></div></div>
+      ${r.rating ? `<div class="rec-rate">${r.rating.split(" · ").map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${r.why ? `<span class="s">${rich(r.why)}</span>` : ""}
+      ${r.order ? `<div class="s"><b>בלי חזיר:</b> ${rich(r.order)}</div>` : ""}
+      <div class="rec-facts">
+        ${r.price ? `<span>💶 ${rich(r.price)}</span>` : ""}
+        ${r.open ? `<span>📅 ${rich(r.open)}</span>` : ""}
+        ${r.book ? `<span>📝 ${rich(r.book)}</span>` : ""}
+      </div>
+      ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+      ${r.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(r.unverified)}</span></div>` : ""}
+      <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${web(r.site)}</div>
+    </article>`;
+  }
+
   function viewFood(key) {
     key = C[key] ? key : "strasbourg";
     const c = C[key];
     const chips = `<div class="chips">${Object.entries(C).map(([k, x]) =>
       `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#food/${k}">${esc(x.name)}</a>`).join("")}</div>`;
-    const list = T.restaurants.filter((r) => r.city === key);
-    return chips + `<h2 class="sect">🍽️ מסעדות ב${esc(c.name)}</h2>
-      <p class="hint">מה שכבר בתכנון, רעיונות, ומשבצות ארוחה שעוד צריך לסגור.</p>
-      <div class="cards">${list.map(restCard).join("")}</div>`;
+    const all = T.restaurants.filter((r) => r.city === key);
+    const sched = all.filter((r) => r.when);
+    const extra = all.filter((r) => !r.when);
+    const recs = (T.recs || []).filter((r) => r.city === key);
+    return chips +
+      `<h2 class="sect">🗓️ חלק א': מה שכבר בלו"ז</h2>
+      <p class="hint">מסעדות ומשבצות ארוחה שכבר משובצות בתכנון הימים, כולל חלופות ומשבצות שעוד צריך לסגור.</p>
+      <div class="cards">${sched.map(restCard).join("")}</div>` +
+      `<h2 class="sect">⭐ חלק ב': הכי מדורגות ושוות באזור</h2>
+      <p class="hint">מחקר לפי האזורים שבהם אנחנו נמצאים ב${esc(c.name)}, מסודר לפי כמה חזק ממליצים עליהן (מישלן, דירוגים ומדריכים). הדירוגים והשעות כפי שהופיעו במקור ב-13.12. מה שלא נמצא במקור מסומן "לא אומת". אפשר להשתמש בהן כדי לסגור משבצות פתוחות בחלק א'.</p>
+      <div class="recs">${recs.map(recCard).join("")}</div>` +
+      (extra.length ? `<h3 class="sub">עוד רעיונות שכבר היו ברשימה</h3><div class="cards">${extra.map(restCard).join("")}</div>` : "");
   }
 
   function viewStay() {
