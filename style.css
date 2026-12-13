@@ -1,0 +1,199 @@
+:root {
+  --wine: #7a1f2b;
+  --wine-dark: #561520;
+  --pine: #1f4d3a;
+  --gold: #c9a24a;
+  --cream: #fbf7f0;
+  --paper: #ffffff;
+  --ink: #2a2522;
+  --muted: #6f6660;
+  --line: #e8e0d4;
+  --warn-bg: #fff3d6;
+  --warn: #8a5a00;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(60, 30, 20, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  font-family: "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--wine); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.muted { color: var(--muted); margin-top: -6px; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 62vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,10,10,.15) 0%, rgba(40,10,15,.55) 55%, rgba(40,10,15,.88) 100%);
+}
+.hero-inner { position: relative; padding: 28px 20px 30px; max-width: 900px; margin: 0 auto; width: 100%; }
+.eyebrow { margin: 0; letter-spacing: .04em; color: var(--gold); font-weight: 700; }
+.hero h1 {
+  font-family: "Frank Ruhl Libre", serif;
+  font-weight: 900;
+  font-size: clamp(30px, 7vw, 54px);
+  line-height: 1.1;
+  margin: 6px 0 8px;
+}
+.travelers { margin: 0; font-size: 19px; opacity: .95; }
+.countdown {
+  display: inline-block; margin: 14px 0 0; padding: 6px 14px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px; backdrop-filter: blur(4px); font-weight: 600;
+}
+
+/* Day nav */
+.daynav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 10px 14px;
+  background: rgba(251,247,240,.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.daynav::-webkit-scrollbar { display: none; }
+.daynav a {
+  flex: 0 0 auto; text-decoration: none; color: var(--ink);
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--paper); font-weight: 600; font-size: 15px; white-space: nowrap;
+}
+.daynav a.today { background: var(--wine); color: #fff; border-color: var(--wine); }
+
+main { max-width: 900px; margin: 0 auto; padding: 8px 14px 40px; }
+.block { margin: 26px 0; }
+h2 {
+  font-family: "Frank Ruhl Libre", serif;
+  font-size: 24px; margin: 26px 0 12px; color: var(--wine-dark);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+
+/* Tags */
+.tag {
+  font-family: "Assistant", sans-serif;
+  font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  background: #eee6da; color: var(--ink); white-space: nowrap; display: inline-block;
+}
+.tag.ok { background: #e1efe6; color: var(--pine); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.tag.todo { background: #fbe3e5; color: var(--wine); }
+.tag.p-must { background: var(--wine); color: #fff; }
+.tag.p-high { background: var(--pine); color: #fff; }
+.tag.p-short { background: #e9e4dc; color: var(--muted); }
+.tag.walk { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+
+/* Cards */
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .cards.small, .cards.food { grid-template-columns: repeat(3, 1fr); } }
+.cards.small, .cards.food { grid-template-columns: 1fr 1fr; }
+
+.card {
+  background: var(--paper); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+  display: flex; flex-direction: column;
+}
+.card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #ddd; }
+.cards.small .card img, .cards.food .card img { aspect-ratio: 4/3; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 18px; }
+.card p { margin: 3px 0; }
+.card .big { font-size: 22px; font-weight: 800; }
+.card .sub { color: var(--muted); font-size: 15px; }
+.card ul { margin: 8px 0 0; padding-inline-start: 18px; font-size: 15px; color: var(--muted); }
+
+/* Food */
+.food .card { position: relative; }
+.food label {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; cursor: pointer;
+  font-weight: 700; color: var(--pine); user-select: none;
+}
+.food input { width: 22px; height: 22px; accent-color: var(--pine); }
+.food .card.tasted img { filter: saturate(1.1); }
+.food .card.tasted::after {
+  content: "✓ טעמנו"; position: absolute; top: 10px; inset-inline-start: 10px;
+  background: var(--pine); color: #fff; font-weight: 800; font-size: 14px;
+  padding: 3px 10px; border-radius: 999px;
+}
+
+/* Todos */
+.todos { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.todos li {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start;
+}
+.todos input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--wine); }
+.todos li.done span { text-decoration: line-through; color: var(--muted); }
+
+/* Days */
+.day { margin: 34px 0; scroll-margin-top: 60px; }
+.day-head {
+  position: relative; border-radius: var(--radius); overflow: hidden; min-height: 190px;
+  background-size: cover; background-position: center; color: #fff;
+  display: flex; align-items: flex-end; box-shadow: var(--shadow);
+}
+.day-head::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(30,10,10,.82) 100%);
+}
+.day-head .in { position: relative; padding: 16px 18px; }
+.day-head .date { font-weight: 700; color: var(--gold); }
+.day-head h2 { color: #fff; margin: 2px 0 0; font-size: 28px; }
+.day-head .city { opacity: .9; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.facts li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+.alert {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 12px;
+  background: #fbe3e5; color: var(--wine-dark); border: 1px solid #f1c2c7; font-weight: 600;
+}
+.pending {
+  margin: 12px 0 0; padding: 14px; border-radius: 12px; border: 2px dashed var(--line);
+  color: var(--muted); text-align: center; background: var(--paper);
+}
+
+.part { margin-top: 22px; }
+.part-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.part-head h3 { margin: 0; font-size: 20px; color: var(--pine); }
+.part-head .range { color: var(--muted); font-weight: 700; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stop {
+  display: grid; grid-template-columns: 96px 1fr; gap: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 640px) { .stop { grid-template-columns: 150px 1fr; } }
+.stop img { width: 100%; height: 100%; min-height: 96px; object-fit: cover; }
+.stop .info { padding: 10px 12px; }
+.stop .time { font-weight: 800; color: var(--wine); font-size: 15px; }
+.stop .what { font-weight: 700; margin: 2px 0; }
+.stop .note { color: var(--muted); font-size: 15px; margin: 2px 0; }
+.stop .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.stop.now { outline: 3px solid var(--gold); }
+.stop.now .time::after { content: " · עכשיו"; color: var(--gold); }
+.stop a.call { font-weight: 700; }
+
+/* Credits & footer */
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.credits { font-size: 13px; color: var(--muted); columns: 1; padding-inline-start: 18px; }
+@media (min-width: 640px) { .credits { columns: 2; } }
+footer { text-align: center; padding: 20px 16px 40px; color: var(--muted); font-size: 14px; }

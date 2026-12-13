@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>שווקי חג המולד 2026 · שטרסבורג, קולמר, פריז</title>
+  <meta name="description" content="תכנון הטיול של אילנה ושון, 23–29.12.2026">
+  <meta name="theme-color" content="#7a1f2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero" style="background-image:url('images/hero.jpg')">
+    <div class="hero-inner">
+      <p class="eyebrow" id="trip-dates"></p>
+      <h1 id="trip-title"></h1>
+      <p class="travelers" id="trip-travelers"></p>
+      <p class="countdown" id="countdown" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <nav class="daynav" id="daynav" aria-label="ניווט בין ימים"></nav>
+
+  <main>
+    <section class="block" id="todo">
+      <h2>✅ לסגור לפני הטיול</h2>
+      <ul class="todos" id="todos"></ul>
+    </section>
+
+    <section class="block" id="logistics">
+      <h2>✈️ טיסות</h2>
+      <div class="cards" id="flights"></div>
+      <h2>🚄 רכבות <span class="tag ok">כולן הוזמנו</span></h2>
+      <div class="cards" id="trains"></div>
+      <h2>🏨 מלונות <span class="tag ok">כולם הוזמנו ואושרו</span></h2>
+      <div class="cards" id="hotels"></div>
+    </section>
+
+    <section id="days"></section>
+
+    <section class="block" id="streets-sec">
+      <h2>✨ רחובות מקושטים בשטרסבורג</h2>
+      <p class="muted">לעבור בהם בדרך, לא עצירות.</p>
+      <div class="cards small" id="streets"></div>
+    </section>
+
+    <section class="block" id="foods-sec">
+      <h2>🥨 מאכלים לטעום <span class="tag" id="food-count"></span></h2>
+      <div class="cards food" id="foods"></div>
+    </section>
+
+    <section class="block" id="credits-sec">
+      <details>
+        <summary>קרדיט לתמונות (Wikimedia Commons)</summary>
+        <ul class="credits" id="credits"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    כל השעות בשעון מקומי (צרפת). מה שמסומן <span class="tag warn">לא אומת</span> עוד צריך בדיקה.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="credits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
