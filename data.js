@@ -192,61 +192,40 @@ window.TRIP = {
     }
   ],
 
-  // שווקים: שעות לכל יום בטיול
+  // שווקים: כל שורה שוק אחד. score: 3 חובה, 2 שווה מאוד, 1 אם יש זמן, 0 לא פתוח כשאנחנו שם (ההמלצה שלנו)
   markets: [
-    { map: "Strasbourg marché de Noël", city: "strasbourg", name: "שטרסבורג, כל המתחמים", img: "hero", link: "https://noel.strasbourg.eu/",
-      note: "8 מתחמים: Broglie, Kléber, הקתדרלה ו-Château, Carré d'Or (Temple Neuf), Petite France (Zix ו-Saint-Thomas), Terrasse Rohan, Square Louise Weiss, Marché OFF. נסגר סופית ב-24.12 ב-18:00.",
-      hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00", "25.12": "סגור", "26.12": "סגור", "27.12": "סגור", "28.12": "סגור", "29.12": "סגור" } },
-    { map: "Colmar marché de Noël", city: "colmar", name: "קולמר, ששת השווקים", img: "colmar-noel", link: "https://www.noel-colmar.com",
-      note: "פתוח גם ב-25 וב-26.12. עד 29.12.",
-      hours: { "23.12": "11:00–19:00", "24.12": "11:00–17:00", "25.12": "10:00–20:00", "26.12": "10:00–20:00", "27.12": "10:00–20:00", "28.12": "11:00–19:00", "29.12": "11:00–19:00" } },
-    { map: "Colmar marché gourmand Noël", city: "colmar", name: "קולמר, השוק הגורמה", img: "colmar-nuit", link: "https://www.noel-colmar.com",
-      note: "אוכל ויין, פתוח עד 3.1.",
-      hours: { "23.12": "11:00–22:00", "24.12": "לאמת", "25.12": "11:00–22:00", "26.12": "11:00–22:00", "27.12": "11:00–22:00", "28.12": "11:00–22:00", "29.12": "11:00–22:00" } },
-    { site: "https://ot-eguisheim.fr/En/To-Do/Events/Christmas-Market-f253000413.html", map: "Eguisheim, France", city: "colmar", name: "Eguisheim", img: "eguisheim",
-      note: "כפר ליד קולמר. סגור 24–26.12, חוזר 27–30.12. בתכנית הנוכחית עוזבים את קולמר ב-26.12 בערב, אז השוק לא יוצא.",
-      hours: { "23.12": "12:00–19:00", "24.12": "סגור", "25.12": "סגור", "26.12": "סגור", "27.12": "10:00–19:00", "28.12": "12:00–19:00", "29.12": "12:00–19:00" } },
-    { site: "https://www.noel-colmar.com/fr/ribeauville-riquewihr", site2: "https://www.kaysersberg.com/visiter/noel-dans-la-vallee-de-kaysersberg/", map: "Riquewihr, France", city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr",
-      note: "השווקים הסתיימו ב-20.12. הכפרים עצמם עדיין שווים ביקור.",
-      hours: { "23.12": "סגור", "24.12": "סגור", "25.12": "סגור", "26.12": "סגור", "27.12": "סגור", "28.12": "סגור", "29.12": "סגור" } },
-    { map: "Jardin des Tuileries, Paris", city: "paris", name: "Tuileries, La Magie de Noël", img: "tuileries", link: "https://parisjetaime.com/evenement/la-magie-de-noel-aux-tuileries-e2680",
-      note: "עד 3.1. ב-24.12 סגירה מוקדמת (בשנה שעברה 19:30).",
-      hours: { "23.12": "11:00–23:45", "24.12": "11:00–19:30", "25.12": "11:00–23:45", "26.12": "11:00–23:45", "27.12": "11:00–23:45", "28.12": "11:00–23:45", "29.12": "11:00–23:45" } },
-    { site: "https://www.paris.fr/pages/installation-d-un-marche-de-noel-sur-l-avenue-des-champs-elysees-8e-35808", map: "Rond-Point des Champs-Élysées, Paris", city: "paris", name: "Champs-Élysées", img: "champs",
-      note: "חוזר אחרי עשר שנים, עד 4.1. שעות משוערות.",
-      hours: { "23.12": "10:00–22:00", "24.12": "10:00–20:00", "25.12": "פתוח, לאמת", "26.12": "10:00–23:00", "27.12": "10:00–23:00", "28.12": "10:00–22:00", "29.12": "10:00–22:00" } },
-    { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", city: "paris", name: "נוטרדאם (Square Viviani)", img: "notredame",
-      note: "שוק אומנים קטן. היום האחרון הוא 27.12.",
-      hours: { "23.12": "10:00–20:00", "24.12": "לאמת", "25.12": "לאמת", "26.12": "10:00–21:00", "27.12": "10:00–20:00", "28.12": "סגור", "29.12": "סגור" } },
-    { map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain",
-      note: "עד תחילת ינואר, שעות לא פורסמו.",
-      hours: { "23.12": "פתוח", "24.12": "פתוח", "25.12": "פתוח", "26.12": "פתוח", "27.12": "פתוח", "28.12": "פתוח", "29.12": "פתוח" } },
-    { site: "https://www.parisladefense.com/fr/infos-pratiques/actualites/noel-en-grand-2026", map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense",
-      note: "הגדול באזור פריז, עד 31.12. מחוץ למרכז, כעשרים דקות במטרו 1.",
-      hours: { "23.12": "פתוח", "24.12": "11:00–18:00", "25.12": "15:00–23:00", "26.12": "פתוח", "27.12": "פתוח", "28.12": "פתוח", "29.12": "פתוח" } }
-  ],
+    // שטרסבורג: כל השווקים פתוחים 23.12 11:30–21:00, 24.12 11:30–18:00 ואז נסגרים סופית
+    { score: 3, site: "https://noel.strasbourg.eu/", map: "Place Broglie, Strasbourg", city: "strasbourg", name: "Christkindelsmärik, Place Broglie", img: "broglie", why: "השוק ההיסטורי והמפורסם של העיר, והגדול שבהם. מופע אור על בניין העירייה.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 3, site: "https://noel.strasbourg.eu/", map: "Place de la Cathédrale, Strasbourg", city: "strasbourg", name: "הקתדרלה ו-Place du Château", img: "chateau", why: "דוכנים למרגלות הקתדרלה ובין חזיתות מימי הביניים. הכי יפה אחרי רדת החשכה.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 3, map: "Place Kléber, Strasbourg", city: "strasbourg", name: "Place Kléber, העץ הגדול", img: "sapin", why: "לב העיר, עם עץ חג המולד הענק שהוא הסמל של שטרסבורג, ומופע אור ומוזיקה.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 3, map: "Place Benjamin Zix, Strasbourg", city: "strasbourg", name: "Petite France, Place Benjamin Zix", img: "zix", why: "שוק קטן בין בתי העץ והתעלות, התפאורה הכי ציורית. הכי נעים מיד אחרי הפתיחה.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 2, map: "Place du Marché-aux-Poissons, Strasbourg", city: "strasbourg", name: "Terrasse Rohan, Quai des Délices", img: "rohan", why: "שוק אוכל על גדת הנהר ליד ארמון Rohan: אוכל, יין חם ומוצרים מקומיים.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 2, map: "Place du Temple Neuf, Strasbourg", city: "strasbourg", name: "Carré d'Or, Place du Temple Neuf", img: "temple-neuf", why: "שוק קטן בלב הרחובות המקושטים, ליד Rue des Orfèvres.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 2, map: "Place Saint-Thomas, Strasbourg", city: "strasbourg", name: "Petite France, Place Saint-Thomas", img: "saint-thomas", why: "חלק ממתחם Petite France, ליד כנסיית Saint-Thomas.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 2, map: "Square Louise Weiss, Strasbourg", city: "strasbourg", name: "Square Louise Weiss, היצרנים הקטנים", img: "louiseweiss", why: "יצרנים מקומיים מאלזס (Les Irréductibles Petits Producteurs d'Alsace).", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
+    { score: 1, site: "https://www.strasbourg.eu/web/noel/w/marche-off-solidaire-inclusif", map: "Place Grimmeissen, Strasbourg", city: "strasbourg", name: "Marché OFF, Place Grimmeissen", img: "grimmeissen", why: "השוק האלטרנטיבי. הראשון לקיצור אם אין זמן.", hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00" } },
 
-  // מתחמי השווקים בכל עיר
-  picks: [
-    { site: "https://noel.strasbourg.eu/", map: "Place Broglie, Strasbourg", city: "strasbourg", name: "Christkindelsmärik, Place Broglie", img: "broglie", why: "השוק ההיסטורי של העיר, פועל מאז 1570, והגדול שבהם. מכאן מתחילים.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { site: "https://noel.strasbourg.eu/", map: "Place de la Cathédrale, Strasbourg", city: "strasbourg", name: "סביב הקתדרלה: Place de la Cathédrale ו-Place du Château", img: "chateau", why: "דוכנים למרגלות הקתדרלה ובין חזיתות מימי הביניים. הכי יפה אחרי רדת החשכה.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { map: "Place Kléber, Strasbourg", city: "strasbourg", name: "Place Kléber, העץ הגדול", img: "sapin", why: "לב העיר, עם עץ חג המולד בגובה כ-30 מטר שהוא הסמל של שטרסבורג.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { map: "Place Benjamin Zix, Strasbourg", city: "strasbourg", name: "Petite France: Place Benjamin Zix ו-Place Saint-Thomas", img: "zix", why: "שוק קטן בין בתי העץ והתעלות. הסמטאות צרות, הכי נעים מיד אחרי הפתיחה.", when: "24.12, 11:30–18:00" },
-    { map: "Place du Marché-aux-Poissons, Strasbourg", city: "strasbourg", name: "Quai des Délices, Terrasse Rohan", img: "rohan", why: "על גדת הנהר ליד ארמון Rohan: אוכל, יין ומוצרים מקומיים. טוב לצהריים.", when: "24.12, 11:30–18:00" },
-    { map: "Place du Temple Neuf, Strasbourg", city: "strasbourg", name: "Carré d'Or, Place du Temple Neuf", img: "temple-neuf", why: "שוק קטן בלב הרחובות המקושטים, ליד Rue des Orfèvres.", when: "24.12, 11:30–18:00" },
-    { map: "Square Louise Weiss, Strasbourg", city: "strasbourg", name: "Square Louise Weiss, היצרנים הקטנים", img: "louiseweiss", why: "יצרנים מקומיים מאלזס (Les Irréductibles Petits Producteurs d'Alsace).", when: "24.12, 11:30–18:00" },
-    { site: "https://www.strasbourg.eu/web/noel/w/marche-off-solidaire-inclusif", map: "Place Grimmeissen, Strasbourg", city: "strasbourg", name: "Marché OFF, Place Grimmeissen", img: "grimmeissen", why: "השוק האלטרנטיבי. הראשון לקיצור אם אין זמן.", when: "24.12, 11:30–18:00" },
-    { site: "https://www.noel-colmar.com", map: "Place de l'Ancienne Douane, Colmar", city: "colmar", name: "Place de l'Ancienne Douane", img: "ancienne-douane", why: "כחמישים בקתות סביב מזרקת Schwendi ולאורך התעלה, מול החזית המוארת של ה-Koïfhus.", when: "25–27.12: 10:00–20:00" },
-    { site: "https://www.noel-colmar.com", map: "Place des Dominicains, Colmar", city: "colmar", name: "Place des Dominicains", img: "dominicains", why: "כשישים בקתות למרגלות הכנסייה הגותית, שהוויטראז'ים שלה מוארים בלילה.", when: "25–27.12: 10:00–20:00", unverified: "מקור אחד ציין סגירה ב-23.12" },
-    { site: "https://www.noel-colmar.com", map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
-    { site: "https://www.noel-colmar.com", map: "Place des Six Montagnes Noires, Colmar", city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", when: "25.12: 10:00–20:00, 26–27.12 מ-11:00" },
-    { site: "https://www.noel-colmar.com", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
-    { site: "https://www.noel-colmar.com", map: "Colmar marché gourmand Noël", city: "colmar", name: "Marché gourmand", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", when: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
-    { map: "Jardin des Tuileries, Paris", city: "paris", name: "La Magie de Noël, Jardin des Tuileries", img: "tuileries", why: "הגדול במרכז העיר, בין הלובר ל-Concorde: דוכנים, מתקנים, גלגל ענק והחלקה על הקרח.", when: "כל יום 11:00–23:45" },
-    { site: "https://www.paris.fr/pages/installation-d-un-marche-de-noel-sur-l-avenue-des-champs-elysees-8e-35808", map: "Rond-Point des Champs-Élysées, Paris", city: "paris", name: "Champs-Élysées", img: "champs", why: "חוזר השנה אחרי עשר שנים: כמאתיים בקתות של אומנים ויוצרים בגנים שבתחתית השדרה.", when: "שני עד חמישי 10:00–22:00 (משוער)" },
-    { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", city: "paris", name: "Notre-Dame, Square René-Viviani", img: "notredame", why: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית. הכי טוב למתנות.", when: "נסגר ב-27.12 ב-20:00. משובץ ל-27.12 ב-11:00" },
-    { map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", when: "עד תחילת ינואר, השעות לא פורסמו" },
-    { site: "https://www.parisladefense.com/fr/infos-pratiques/actualites/noel-en-grand-2026", map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense", why: "הגדול באזור פריז, מעל שלוש מאות בקתות. מחוץ למרכז, כעשרים דקות במטרו 1.", when: "עד 31.12", unverified: "שעות רגילות" }
+    // קולמר: לפי האתר הרשמי 25–26.12 10:00–20:00
+    { score: 3, site: "https://www.noel-colmar.com/", map: "Place de l'Ancienne Douane, Colmar", city: "colmar", name: "Place de l'Ancienne Douane", img: "ancienne-douane", why: "כחמישים בקתות סביב מזרקת Schwendi ולאורך התעלה, מול החזית המוארת של ה-Koïfhus. מהמפורסמים בעיר.", hours: { "25.12": "10:00–20:00", "26.12": "10:00–20:00" } },
+    { score: 3, site: "https://www.noel-colmar.com/", map: "Place des Dominicains, Colmar", city: "colmar", name: "Place des Dominicains", img: "dominicains", why: "כשישים בקתות למרגלות הכנסייה הגותית, שהוויטראז'ים שלה מוארים בלילה. מהמפורסמים בעיר.", hours: { "25.12": "10:00–20:00", "26.12": "10:00–20:00" } },
+    { score: 3, site: "https://www.noel-colmar.com/", map: "Place des Six Montagnes Noires, Colmar", city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", hours: { "25.12": "10:00–20:00", "26.12": "10:00–20:00" }, unverified: "מקור לא רשמי כותב פתיחה ב-11:00 ב-26.12" },
+    { score: 2, site: "https://www.noel-colmar.com/", map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", hours: { "25.12": "10:00–20:00", "26.12": "10:00–20:00" }, unverified: "מקור לא רשמי כותב פתיחה ב-11:00 ב-26.12" },
+    { score: 2, site: "https://www.noel-colmar.com/", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", hours: { "25.12": "10:00–20:00", "26.12": "10:00–20:00" }, unverified: "מקור לא רשמי כותב פתיחה ב-11:00 ב-26.12" },
+    { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לארוחת ערב מוקדמת.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי האתר הרשמי, אותן שעות כמו השוק הגורמה.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 0, site: "https://ot-eguisheim.fr/En/To-Do/Events/Christmas-Market-f253000413.html", map: "Eguisheim, France", city: "colmar", name: "Eguisheim", img: "eguisheim", why: "כפר ליד קולמר, מהיפים באלזס.", note: "השוק סגור 24–26.12 וחוזר 27–30.12, כשאנחנו כבר בפריז. הכפר עצמו שווה ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
+    { score: 0, site: "https://www.noel-colmar.com/fr/ribeauville-riquewihr", site2: "https://www.kaysersberg.com/visiter/noel-dans-la-vallee-de-kaysersberg/", map: "Riquewihr, France", city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr", why: "כפרי יין ציוריים ליד קולמר.", note: "השווקים הסתיימו ב-20.12. הכפרים עצמם עדיין שווים ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
+
+    // פריז: 27.12 יום ראשון, 28.12 יום שני
+    { score: 3, link: "https://parisjetaime.com/evenement/la-magie-de-noel-aux-tuileries-e2680", map: "Jardin des Tuileries, Paris", city: "paris", name: "La Magie de Noël, Tuileries", img: "tuileries", why: "הגדול במרכז העיר, בין הלובר ל-Concorde: דוכנים, מתקנים, גלגל ענק והחלקה על הקרח.", hours: { "27.12": "11:00–23:45", "28.12": "11:00–23:45" } },
+    { score: 3, site: "https://xmaschampselysees.com/", map: "Rond-Point des Champs-Élysées, Paris", city: "paris", name: "Champs-Élysées", img: "champs", why: "חוזר השנה אחרי עשר שנים: כמאתיים בקתות בגנים שבתחתית השדרה, בין Concorde ל-Rond-Point.", hours: { "27.12": "10:00–23:00", "28.12": "10:00–22:00" } },
+    { score: 2, site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", city: "paris", name: "Notre-Dame, Square René-Viviani", img: "notredame", why: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית. הכי טוב למתנות.", note: "27.12 הוא היום האחרון.", hours: { "27.12": "10:00–20:00", "28.12": "סגור" } },
+    { score: 2, site: "https://www.paris.fr/evenements/venez-visiter-le-village-de-noel-sur-le-parvis-de-l-hotel-de-ville-127485", map: "Parvis de l'Hôtel de Ville, Paris", city: "paris", name: "כפר חג המולד, Hôtel de Ville", img: "seine", why: "כפר חג המולד ברחבה מול בניין העירייה, במרכז, קרוב ל-Marais ולנוטרדאם.", hours: { "27.12": "11:00–21:00", "28.12": "11:00–21:00" } },
+    { score: 2, site: "https://xmasparisladefense.com/marche-de-noel-de-la-defense/infos-pratiques/", map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense", why: "הגדול באזור פריז, מעל שלוש מאות בקתות ומשטח החלקה. מחוץ למרכז, כעשרים דקות במטרו 1.", hours: { "27.12": "11:00–21:30", "28.12": "11:00–21:00" } },
+    { score: 1, map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות. התאריכים (עד 6.1) עוד זמניים לפי המארגן" },
+    { score: 1, map: "Quai Branly, Paris", city: "paris", name: "השוק ליד מגדל אייפל", img: "paris", why: "שוק ליד מגדל אייפל, עד 3.1.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות ומיקום מדויק (Quai Branly או Quai Jacques-Chirac)" },
+    { score: 1, map: "Jardins du Trocadéro, Paris", city: "paris", name: "Trocadéro, כפר החורף", img: "paris", why: "משטח החלקה ודוכנים מול מגדל אייפל.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות (מקורות סותרים: 10:00 או 11:00 עד 22:00)" },
+    { score: 1, map: "Parc de la Villette, Paris", city: "paris", name: "כפר חג המולד, La Villette", img: "paris", why: "בצפון-מזרח העיר, רחוק מהמסלול שלנו.", note: "27.12 הוא היום האחרון.", hours: { "27.12": "לא פורסם", "28.12": "סגור" } }
   ],
 
   // kind: avg = ממוצע רב-שנתי (לא תחזית), forecast = תחזית

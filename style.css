@@ -339,3 +339,18 @@ table.mk.pk td.pk-when { text-align: start; white-space: normal; color: var(--mu
 a.web { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #1f6b45; text-decoration: none; }
 a.web::before { content: "🌐"; font-size: 13px; }
 a.web:hover { text-decoration: underline; }
+
+/* Markets: one market per row, ranked */
+tr.mk-city > th { text-align: start; padding: 10px 12px; font: 700 17px/1.2 var(--display); color: var(--c); background: color-mix(in srgb, var(--c) 9%, #fff); border-inline-start: 5px solid var(--c); }
+.mk-rank { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 2px; white-space: nowrap; }
+.mk-rank > b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-size: 12px; }
+.mk-stars { font-size: 11px; letter-spacing: -1px; }
+.mk-worth { font-weight: 700; padding: 1px 7px; border-radius: 99px; background: #eee; color: #555; }
+.mk-worth.w3 { background: #fbe3c0; color: #8a4b00; }
+.mk-worth.w2 { background: #e2efe6; color: #1f6b45; }
+.mk-worth.w0 { background: #f1e3e3; color: #8a2a2a; }
+.mk-note { display: block; margin-top: 6px; color: var(--muted); }
+.mk-city-h { margin: 22px 0 8px; font: 700 20px/1.2 var(--display); color: var(--c); border-inline-start: 5px solid var(--c); padding-inline-start: 10px; }
+.mk-city-h span { font: 400 14px/1 var(--body, inherit); color: #d9deea; margin-inline-start: 6px; }
+table.mk.mk-c { min-width: 0; }
+table.mk.mk-c td { width: 92px; }

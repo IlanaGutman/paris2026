@@ -342,10 +342,10 @@
     const cities = key ? [key] : Object.keys(C);
     const chips = `<div class="chips"><a class="chip txt${!key ? " on" : ""}" href="#markets">כל הערים</a>${Object.entries(C).map(([k, x]) =>
       `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#markets/${k}">${esc(x.name)}</a>`).join("")}</div>`;
-    const D = T.days;
+    const D = T.days.filter((d) => d.id !== "d29"); // 29.12: flight home, no markets
     const ncol = D.length + 1;
     // Details row (picture + location), shown only after a click on the name
-    const details = (id, x, extra) => `<tr class="mk-detail" id="${id}" hidden><td colspan="${ncol}">
+    const details = (id, x, extra, cols) => `<tr class="mk-detail" id="${id}" hidden><td colspan="${cols || ncol}">
       <div class="mk-box" style="--c:${cityColor(x.city)}">
         ${img(x.img, x.name, "mk-img")}
         <div class="mk-info">
@@ -355,31 +355,33 @@
         </div>
         ${x.map ? `<iframe class="mk-map" data-src="https://maps.google.com/maps?q=${encodeURIComponent(x.map)}&z=15&output=embed" title="מפה: ${esc(x.map)}" loading="lazy"></iframe>` : ""}
       </div></td></tr>`;
-    const nameCell = (id, x, sub) => `<th class="nm" style="--c:${cityColor(x.city)}">
-      <button class="mk-name" data-open="${id}" aria-expanded="false">${rich(x.name)}</button>
+    const nameCell = (id, x, sub, pre) => `<th class="nm" style="--c:${cityColor(x.city)}">
+      ${pre || ""}<button class="mk-name" data-open="${id}" aria-expanded="false">${rich(x.name)}</button>
       ${sub ? `<span class="mk-sub">${rich(sub)}</span>` : ""}
       <button class="mk-open" data-open="${id}" aria-expanded="false">תמונות ומיקום</button></th>`;
-    const head = `<thead><tr><th class="nm">שוק</th>${D.map((d) => `<th><b>${esc(d.n)}</b>${esc(d.weekday)}<i style="--c:${cityColor(d.city)}">${esc(C[d.city].name)}</i></th>`).join("")}</tr></thead>`;
-    const ms = T.markets.filter((m) => cities.includes(m.city));
-    const rows = ms.map((m, n) => {
-      const here = new Set(C[m.city].days.map((id) => dayById(id).date));
-      const id = `mk${n}`;
-      return `<tr class="mk-row">${nameCell(id, m, m.note)}${D.map((d) => {
-        const v = m.hours[d.date] || "";
-        return `<td class="${v === "סגור" ? "closed" : ""}${here.has(d.date) ? " here" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
-      }).join("")}</tr>` + details(id, m);
-    }).join("");
-    const picks = T.picks.filter((p) => cities.includes(p.city));
-    const prow = picks.map((p, n) => {
-      const id = `pk${n}`;
-      return `<tr class="mk-row">${nameCell(id, p, "")}<td class="pk-when" colspan="${D.length}">${rich(p.when)}</td></tr>` +
-        details(id, p, `<span class="s">${rich(p.why)}</span>${p.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(p.unverified)}</span></div>` : ""}`);
+    const WORTH = { 3: ["חובה", "⭐⭐⭐"], 2: ["שווה מאוד", "⭐⭐"], 1: ["אם יש זמן", "⭐"], 0: ["לא פתוח כשאנחנו שם", "—"] };
+    let n = 0;
+    const tables = cities.map((ck) => {
+      const list = T.markets.filter((m) => m.city === ck).sort((x, y) => (y.score || 0) - (x.score || 0));
+      if (!list.length) return "";
+      const days = D.filter((d) => d.city === ck);
+      const cols = days.length + 1;
+      const head = `<thead><tr><th class="nm">שוק</th>${days.map((d) => `<th><b>${esc(d.n)}.12</b>${esc(d.weekday)}</th>`).join("")}</tr></thead>`;
+      const rows = list.map((m, i) => {
+        const id = `mk${n++}`;
+        const w = WORTH[m.score || 0];
+        const pre = `<span class="mk-rank"><b>${i + 1}</b> <span class="mk-stars">${w[1]}</span> <span class="mk-worth w${m.score || 0}">${w[0]}</span></span>`;
+        return `<tr class="mk-row">${nameCell(id, m, "", pre)}${days.map((d) => {
+          const v = m.hours[d.date] || "לאמת";
+          return `<td class="here${v === "סגור" ? " closed" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
+        }).join("")}</tr>` + details(id, m, `${m.why ? `<span class="s">${rich(m.why)}</span>` : ""}${m.note ? `<span class="s mk-note">${rich(m.note)}</span>` : ""}${m.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(m.unverified)}</span></div>` : ""}`, cols);
+      }).join("");
+      return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>
+        <div class="tbl-wrap"><table class="mk mk-c">${head}<tbody>${rows}</tbody></table></div>`;
     }).join("");
     return chips +
-      `<h2 class="sect">🕰️ שעות פתיחה</h2><p class="hint">שעות פתיחה לכל יום בטיול. תא מודגש הוא יום שבו אנחנו באותה עיר. לוחצים על שם של שוק כדי לראות תמונות ומיקום. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
-      `<div class="tbl-wrap"><table class="mk">${head}<tbody>${rows}</tbody></table></div>` +
-      (picks.length ? `<h2 class="sect">🎄 המתחמים</h2><p class="hint">המתחמים השונים בתוך השווקים. לוחצים על שם כדי לראות תמונות ומיקום.</p>
-        <div class="tbl-wrap"><table class="mk pk"><tbody>${prow}</tbody></table></div>` : "");
+      `<h2 class="sect">🎄 השווקים ושעות הפתיחה</h2><p class="hint">כל שורה היא שוק אחד, מסודר בכל עיר לפי כמה שווה לראות אותו (הדירוג הוא ההמלצה שלנו). העמודות הן הימים שבהם אנחנו באותה עיר. לוחצים על שם של שוק כדי לראות למה כדאי, תמונה ומיקום. "לאמת" ו"לא פורסם" עוד צריכים בדיקה.</p>` +
+      tables;
   }
 
   function viewFood(key) {
