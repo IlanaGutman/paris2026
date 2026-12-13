@@ -25,6 +25,16 @@
   const cityColor = (c) => (C[c] ? C[c].color : "var(--muted)");
   const dayById = (id) => T.days.find((d) => d.id === id);
   const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const pin = (q) => (q ? `<a class="gm" href="${mapUrl(q)}" target="_blank" rel="noopener">Google Maps</a>` : "");
+  // Walking route through the places of a part / day, in order
+  function routeLink(pts, label) {
+    const p = pts.filter((q, i) => q && q !== pts[i - 1]);
+    if (p.length < 2) return "";
+    const e = encodeURIComponent;
+    const url = `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${e(p[0])}&destination=${e(p[p.length - 1])}` +
+      (p.length > 2 ? `&waypoints=${p.slice(1, -1).map(e).join("%7C")}` : "");
+    return `<a class="route-link" href="${url}" target="_blank" rel="noopener">🗺️ ${esc(label)} <small>(${p.length} עצירות)</small></a>`;
+  }
 
   // Paris local time
   function parisNow() {
@@ -91,7 +101,7 @@
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
-        ${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}
+        ${r.map || r.tel ? `<div class="links">${pin(r.map)}${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}</div>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
       </div>
       ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
@@ -125,7 +135,7 @@
         ${m.order ? `<ul>${m.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul>` : ` <span class="muted">עוד לא נבחר</span>`}
       </div>
       ${m.note ? `<div class="meal-note">${rich(m.note)}</div>` : ""}
-      <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}</div>
+      <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}${pin(m.map)}</div>
     </section>`;
   }
   // Put lunch and dinner into the timeline by their time slot (m.at)
@@ -134,10 +144,11 @@
     const ms = ["lunch", "dinner"].filter((k) => m[k] && m[k].at >= from && m[k].at < to)
       .map((k) => ({ k, m: m[k] })).sort((a, b) => a.m.at.localeCompare(b.m.at));
     let out = "";
-    const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) { const x = ms.shift(); out += `<li class="meal-row">${mealBox(x.k, x.m)}</li>`; } };
-    rows.forEach((r) => { flush(r.t || "99:99"); out += row(r, d); });
+    const pts = [];
+    const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) { const x = ms.shift(); out += `<li class="meal-row">${mealBox(x.k, x.m)}</li>`; if (x.m.map) pts.push(x.m.map); } };
+    rows.forEach((r) => { flush(r.t || "99:99"); out += row(r, d); if (r.map && r.kind !== "transport") pts.push(r.map); });
     flush(null);
-    return out;
+    return { html: out, pts };
   }
 
   function restCard(r) {
@@ -146,7 +157,7 @@
       <div class="in">
         <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
         <h3>${rich(r.name)}</h3>
-        ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+        ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
         ${r.order ? `<div class="s"><b>מה להזמין:</b><ul>${r.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul></div>` : ""}
         ${r.note ? `<span class="s">${rich(r.note)}</span>` : ""}
         ${r.hours ? `<span class="s"><b>שעות:</b> ${rich(r.hours)}</span>` : ""}
@@ -177,10 +188,14 @@
       if (d.parts) {
         rows = d.parts.map((p, i) => {
           const [from, to] = p.range.split("–");
-          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div></li>` +
-            withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to);
+          const w = withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to);
+          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` + w.html;
         }).join("");
-      } else rows = withMeals(d.items, d, "00:00", "99:99");
+      } else {
+        const w = withMeals(d.items, d, "00:00", "99:99");
+        const rl = routeLink(w.pts, "מסלול הליכה של היום");
+        rows = (rl ? `<li class="part route-only">${rl}</li>` : "") + w.html;
+      }
       body += `<ol class="rows">${rows}</ol>`;
       if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
     }
@@ -247,7 +262,7 @@
         <span class="when">${rich(p.when)}</span>
         <span class="s">${rich(p.why)}</span>
         ${p.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(p.unverified)}</span></div>` : ""}
-        <a class="lnk" href="${mapUrl(p.name.replace(/[^\x20-\x7EÀ-ÿ]+/g, " ") + " " + C[p.city].name)}" target="_blank" rel="noopener">📍 במפה</a>
+        <div class="links">${pin(p.map)}</div>
       </div></article>`;
   }
 
@@ -299,7 +314,7 @@
     html += c.days.map((id) => dayCard(dayById(id))).join("");
     if (key === "strasbourg") {
       html += `<h2 class="sect">✨ רחובות מקושטים</h2><p class="hint">לעבור בהם בדרך, לא עצירות.</p>
-        <div class="cards sm">${T.streets.map((s) => `<article class="pcard" style="--c:var(--gold)">${img(s.img, s.name)}<div class="in"><h3 dir="ltr" style="text-align:right;font-size:16px">${esc(s.name)}</h3></div></article>`).join("")}</div>`;
+        <div class="cards sm">${T.streets.map((s) => `<article class="pcard" style="--c:var(--gold)">${img(s.img, s.name)}<div class="in"><h3 dir="ltr" style="text-align:right;font-size:16px">${esc(s.name)}</h3><div class="links">${pin(s.map)}</div></div></article>`).join("")}</div>`;
       html += foodsBlock();
     }
     return html;
@@ -326,7 +341,7 @@
           <h3>${rich(m.name)}</h3>
           <span class="s">${rich(m.note)}</span>
           ${here.size ? `<span class="when">${[...here].map((dt) => `${esc(dt)}: ${rich(m.hours[dt])}`).join(" · ")}</span>` : ""}
-          ${m.link ? `<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}
+          <div class="links">${pin(m.map)}${m.link ? `<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}</div>
         </div></article>`).join("")}</div>`;
     const picks = T.picks.filter((p) => p.city === key);
     return chips +

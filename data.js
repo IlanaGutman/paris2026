@@ -66,15 +66,15 @@ window.TRIP = {
       title: "טיסה, רכבת לשטרסבורג ושוק ערב ראשון",
       note: "הערב היחיד עם שווקים מוארים בשטרסבורג.",
       items: [
-        { t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
-        { t: "13:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
+        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
+        { map: "Gare de l'Est, Paris", t: "13:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
           note: "כ-50 דקות: RER B ל-Gare du Nord (כ-35 דקות) ועוד כ-10 דקות הליכה.",
           notes: [
             "הנחיתה ב-13:00 והרכבת ב-15:55, כלומר שעתיים ו-55 דקות לביקורת דרכונים, מזוודות והדרך לתחנה. זה מספיק ביום רגיל, אבל איחור של שעה בטיסה מסכן את הרכבת.",
             "אם רואים שלא מספיקים: אפשר להחליף את כרטיס הרכבת עד 15:55 בעמלה של 19 € לאדם. אחרי 15:55 כבר אי אפשר.",
             "חלופה: מונית ישר לתחנה."
           ], img: "step-rerb" },
-        { t: "15:55", end: "17:41", kind: "transport", status: "booked", what: "TGV פריז Gare de l'Est ← שטרסבורג",
+        { map: "Gare de l'Est, Paris", t: "15:55", end: "17:41", kind: "transport", status: "booked", what: "TGV פריז Gare de l'Est ← שטרסבורג",
           note: "קרון 3, קומה תחתונה, מושבים 324, 327. הרכבת יוצאת מתחנה בפריז ולא משדה התעופה.",
           notesTitle: "תנאי שינוי",
           notes: [
@@ -82,8 +82,8 @@ window.TRIP = {
             "15:25–15:55: שינוי בעמלה של 19 € לאדם, פעם אחת בלבד, ואחר כך אין אפשרות לקבל החזר.",
             "אחרי 15:55: לא ניתן להחליף את הכרטיס."
           ], img: "tgv" },
-        { t: "18:00", kind: "stay", status: "booked", what: "צ'ק-אין במלון Mercure", note: "25 Rue Thomann", img: "strasbourg" },
-        { t: "18:30", kind: "market", status: "plan", what: "שוק ערב ב-Place Kléber והעץ הגדול", note: "ב-23.12 הדוכנים פתוחים 11:30–21:00", img: "sapin" },
+        { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "18:00", kind: "stay", status: "booked", what: "צ'ק-אין במלון Mercure", note: "25 Rue Thomann", img: "strasbourg" },
+        { map: "Place Kléber, Strasbourg", t: "18:30", kind: "market", status: "plan", what: "שוק ערב ב-Place Kléber והעץ הגדול", note: "ב-23.12 הדוכנים פתוחים 11:30–21:00", img: "sapin" },
       ]
     },
     {
@@ -96,43 +96,43 @@ window.TRIP = {
         {
           name: "חלק א'", range: "08:00–11:30", title: "אטרקציות באור יום",
           rows: [
-            { t: "08:00", end: "08:45", kind: "food", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
+            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "08:00", end: "08:45", kind: "food", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
             { t: "08:45", end: "09:00", kind: "sight", what: "יציאה מהמלון והליכה לתצפית", img: "strasbourg" },
-            { t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "בחורף 08:30–16:00", unverified: "השעות ל-24.12", img: "vauban" },
-            { t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
-            { t: "09:50", end: "10:10", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
-            { t: "10:20", end: "10:30", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
-            { t: "10:35", end: "11:15", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "3 דק'", pri: "חובה", note: "ימים רגילים 08:30–11:15 ו-12:45–17:45", unverified: "השעות ל-24.12", img: "cathedral" },
-            { t: "11:15", end: "11:30", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "צמוד", pri: "גבוהה", img: "merciere" }
+            { map: "Barrage Vauban, Strasbourg", t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "בחורף 08:30–16:00", unverified: "השעות ל-24.12", img: "vauban" },
+            { map: "Ponts Couverts, Strasbourg", t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
+            { map: "Petite France, Strasbourg", t: "09:50", end: "10:10", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
+            { map: "Place Gutenberg, Strasbourg", t: "10:20", end: "10:30", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
+            { map: "Cathédrale Notre-Dame de Strasbourg", t: "10:35", end: "11:15", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "3 דק'", pri: "חובה", note: "ימים רגילים 08:30–11:15 ו-12:45–17:45", unverified: "השעות ל-24.12", img: "cathedral" },
+            { map: "Rue Mercière, Strasbourg", t: "11:15", end: "11:30", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "צמוד", pri: "גבוהה", img: "merciere" }
           ]
         },
         {
           name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
           rows: [
-            { t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
-            { t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "אחרי השוק: ארוחת צהריים ב-La Fignette", img: "rohan" },
-            { t: "13:30", end: "13:55", kind: "market", what: "שוק Place Saint-Thomas", walk: "8 דק'", pri: "גבוהה", img: "saint-thomas" },
-            { t: "14:00", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
-            { t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
+            { map: "Place du Château, Strasbourg", t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
+            { map: "Place du Marché-aux-Poissons, Strasbourg", t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "אחרי השוק: ארוחת צהריים ב-La Fignette", img: "rohan" },
+            { map: "Place Saint-Thomas, Strasbourg", t: "13:30", end: "13:55", kind: "market", what: "שוק Place Saint-Thomas", walk: "8 דק'", pri: "גבוהה", img: "saint-thomas" },
+            { map: "Place Benjamin Zix, Strasbourg", t: "14:00", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
+            { map: "Square Louise Weiss, Strasbourg", t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
           ]
         },
         {
           name: "חלק ג'", range: "15:00–18:20", title: "שווקים, רחובות מקושטים ומופעי אור",
           rows: [
-            { t: "15:05", end: "15:30", kind: "market", what: "Marché OFF, Place Grimmeissen", walk: "4 דק'", pri: "אפשר לקצר", note: "הראשון לוויתור", img: "grimmeissen" },
-            { t: "15:40", end: "16:10", kind: "market", what: "שוק Place Kléber והעץ הגדול", walk: "7 דק'", pri: "חובה", img: "sapin" },
-            { t: "16:15", end: "16:40", kind: "market", what: "שוק Carré d'Or, Place du Temple Neuf", walk: "5 דק'", pri: "גבוהה", img: "temple-neuf" },
-            { t: "16:40", end: "16:50", kind: "sight", what: "Rue des Orfèvres והרחובות המקושטים", walk: "1 דק'", pri: "גבוהה", img: "orfevres" },
-            { t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "4 דק'", pri: "חובה", show: true, unverified: "מופע האור ל-24.12", img: "broglie" },
-            { t: "17:45", end: "18:20", kind: "sight", what: "Place Kléber, מופע האור והמוזיקה של העץ ב-18:00", walk: "5 דק'", pri: "חובה", show: true, note: "מופעי האור: כל שעה עגולה 16:00–21:00 לפי התוכנית הרשמית", unverified: "ל-24.12", img: "kleber" }
+            { map: "Place Grimmeissen, Strasbourg", t: "15:05", end: "15:30", kind: "market", what: "Marché OFF, Place Grimmeissen", walk: "4 דק'", pri: "אפשר לקצר", note: "הראשון לוויתור", img: "grimmeissen" },
+            { map: "Place Kléber, Strasbourg", t: "15:40", end: "16:10", kind: "market", what: "שוק Place Kléber והעץ הגדול", walk: "7 דק'", pri: "חובה", img: "sapin" },
+            { map: "Place du Temple Neuf, Strasbourg", t: "16:15", end: "16:40", kind: "market", what: "שוק Carré d'Or, Place du Temple Neuf", walk: "5 דק'", pri: "גבוהה", img: "temple-neuf" },
+            { map: "Rue des Orfèvres, Strasbourg", t: "16:40", end: "16:50", kind: "sight", what: "Rue des Orfèvres והרחובות המקושטים", walk: "1 דק'", pri: "גבוהה", img: "orfevres" },
+            { map: "Place Broglie, Strasbourg", t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "4 דק'", pri: "חובה", show: true, unverified: "מופע האור ל-24.12", img: "broglie" },
+            { map: "Place Kléber, Strasbourg", t: "17:45", end: "18:20", kind: "sight", what: "Place Kléber, מופע האור והמוזיקה של העץ ב-18:00", walk: "5 דק'", pri: "חובה", show: true, note: "מופעי האור: כל שעה עגולה 16:00–21:00 לפי התוכנית הרשמית", unverified: "ל-24.12", img: "kleber" }
           ]
         },
         {
           name: "חלק ד'", range: "18:20–21:30", title: "מנוחה וארוחת חג",
           rows: [
-            { t: "18:20", end: "19:00", kind: "stay", what: "חזרה למלון ומנוחה", img: "strasbourg" },
+            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "18:20", end: "19:00", kind: "stay", what: "חזרה למלון ומנוחה", img: "strasbourg" },
             { t: "21:00", end: "21:30", kind: "sight", what: "סיבוב אחרון באורות (רשות)", img: "maroquin" },
-            { t: "21:30", kind: "stay", what: "חזרה למלון ואריזה לקראת הרכבת של 07:21", img: "sxb-gare" }
+            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "21:30", kind: "stay", what: "חזרה למלון ואריזה לקראת הרכבת של 07:21", img: "sxb-gare" }
           ]
         }
       ]
@@ -142,11 +142,11 @@ window.TRIP = {
       title: "מעבר לקולמר, השווקים פתוחים בחג",
       note: "קולמר פתוחה ב-25.12, שטרסבורג כבר סגורה.",
       items: [
-        { t: "07:21", end: "07:57", kind: "transport", status: "booked", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית. לצאת מהמלון בסביבות 06:55.", img: "sxb-gare" },
-        { t: "08:05", kind: "stay", status: "booked", what: "השארת מזוודות: Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת. לוודא שאפשר להשאיר מזוודות לפני הצ'ק-אין.", img: "colmar-gare" },
-        { t: "08:45", kind: "sight", status: "plan", what: "Petite Venise", place: "Quai de la Poissonnerie", note: "הליכה לאורך התעלה לפני שהדוכנים נפתחים ב-10:00, כשהרחובות עוד ריקים. בבוקר חג המולד בתי קפה רבים סגורים, אז כדאי לאכול משהו לפני היציאה.", hours: "אזור פתוח, בלי שעות", img: "colmar" },
-        { t: "10:00", kind: "market", status: "plan", what: "שווקי קולמר: Dominicains ו-Ancienne Douane", place: "Place des Dominicains", hours: "25.12: 10:00–20:00", note: "קולמר היא החריגה באלזס: פתוח ב-25.12.", unverified: "Dominicains: מקור אחד ציין שהוא נסגר ב-23.12", img: "dominicains" },
-        { t: "16:30", kind: "market", status: "plan", what: "השוק המקורה ב-Koïfhus ו-Place Jeanne d'Arc", note: "אומנים מקומיים בבניין המכס הישן, מוצרי אזור ב-Jeanne d'Arc.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
+        { map: "Gare de Strasbourg", t: "07:21", end: "07:57", kind: "transport", status: "booked", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית. לצאת מהמלון בסביבות 06:55.", img: "sxb-gare" },
+        { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:05", kind: "stay", status: "booked", what: "השארת מזוודות: Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת. לוודא שאפשר להשאיר מזוודות לפני הצ'ק-אין.", img: "colmar-gare" },
+        { map: "Quai de la Poissonnerie, Colmar", t: "08:45", kind: "sight", status: "plan", what: "Petite Venise", place: "Quai de la Poissonnerie", note: "הליכה לאורך התעלה לפני שהדוכנים נפתחים ב-10:00, כשהרחובות עוד ריקים. בבוקר חג המולד בתי קפה רבים סגורים, אז כדאי לאכול משהו לפני היציאה.", hours: "אזור פתוח, בלי שעות", img: "colmar" },
+        { map: "Place des Dominicains, Colmar", t: "10:00", kind: "market", status: "plan", what: "שווקי קולמר: Dominicains ו-Ancienne Douane", place: "Place des Dominicains", hours: "25.12: 10:00–20:00", note: "קולמר היא החריגה באלזס: פתוח ב-25.12.", unverified: "Dominicains: מקור אחד ציין שהוא נסגר ב-23.12", img: "dominicains" },
+        { map: "Koïfhus, Colmar", t: "16:30", kind: "market", status: "plan", what: "השוק המקורה ב-Koïfhus ו-Place Jeanne d'Arc", note: "אומנים מקומיים בבניין המכס הישן, מוצרי אזור ב-Jeanne d'Arc.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
       ]
     },
     {
@@ -154,11 +154,11 @@ window.TRIP = {
       title: "יום בקולמר ורכבת ערב לפריז",
       note: "צ'ק-אאוט בבוקר, המזוודות נשארות במלון. רכבת ב-19:44, הגעה לפריז ב-22:13.",
       items: [
-        { t: "10:00", kind: "market", status: "plan", what: "בוקר בשווקי קולמר", note: "בבוקר פחות עמוס.", hours: "26.12: 10:00–20:00", img: "colmar-noel" },
-        { t: "14:00", kind: "sight", status: "idea", what: "מוזיאון Unterlinden", note: "מזבח איזנהיים.", hours: "26.12 (שבת): 09:00–18:00, כניסה אחרונה 17:30. סגור בימי שלישי וב-25.12", img: "unterlinden" },
-        { t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת בשוק הגורמה, ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
-        { t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
-        { t: "22:45", kind: "stay", status: "booked", what: "צ'ק-אין: Hotel London", note: "32 Boulevard des Italiens. לוודא שהמלון מקבל צ'ק-אין מאוחר.", img: "italiens" }
+        { map: "Place de l'Ancienne Douane, Colmar", t: "10:00", kind: "market", status: "plan", what: "בוקר בשווקי קולמר", note: "בבוקר פחות עמוס.", hours: "26.12: 10:00–20:00", img: "colmar-noel" },
+        { map: "Musée Unterlinden, Colmar", t: "14:00", kind: "sight", status: "idea", what: "מוזיאון Unterlinden", note: "מזבח איזנהיים.", hours: "26.12 (שבת): 09:00–18:00, כניסה אחרונה 17:30. סגור בימי שלישי וב-25.12", img: "unterlinden" },
+        { map: "Petite Venise, Colmar", t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת בשוק הגורמה, ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
+        { map: "Gare de Colmar", t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
+        { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:45", kind: "stay", status: "booked", what: "צ'ק-אין: Hotel London", note: "32 Boulevard des Italiens. לוודא שהמלון מקבל צ'ק-אין מאוחר.", img: "italiens" }
       ]
     },
     {
@@ -167,7 +167,7 @@ window.TRIP = {
       note: "היום האחרון של שוק נוטרדאם. שאר היום עוד פתוח לתכנון.",
       open: true,
       items: [
-        { t: "11:00", kind: "market", status: "plan", what: "שוק נוטרדאם, היום האחרון", place: "Square René-Viviani", note: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית.", hours: "27.12 (ראשון): 10:00–20:00", img: "notredame" },
+        { map: "Square René Viviani, Paris", t: "11:00", kind: "market", status: "plan", what: "שוק נוטרדאם, היום האחרון", place: "Square René-Viviani", note: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית.", hours: "27.12 (ראשון): 10:00–20:00", img: "notredame" },
       ]
     },
     {
@@ -175,11 +175,11 @@ window.TRIP = {
       title: "שווקי פריז",
       note: "Tuileries, Champs-Élysées ו-Saint-Germain.",
       items: [
-        { t: "10:00", kind: "sight", status: "plan", what: "חלונות הראווה והעץ של Galeries Lafayette", place: "Boulevard Haussmann", note: "להגיע בפתיחה, מתמלא מהר. מרפסת הגג בחינם.", hours: "28.12 (שני): 10:00–20:30", img: "lafayette" },
-        { t: "11:30", kind: "market", status: "plan", what: "La Magie de Noël", place: "Jardin des Tuileries", note: "דוכנים, מתקנים וגלגל ענק.", hours: "11:00–23:45", img: "tuileries" },
-        { t: "14:30", kind: "market", status: "plan", what: "שוק Champs-Élysées", place: "בין Concorde ל-Rond-Point", note: "חוזר השנה אחרי עשר שנים, כ-200 דוכנים.", hours: "שני עד חמישי: 10:00–22:00 (משוער)", img: "champs" },
-        { t: "17:00", kind: "market", status: "idea", what: "שוק Saint-Germain-des-Prés", place: "Boulevard Saint-Germain", note: "קטן ואלגנטי, סביב הכנסייה.", hours: "השעות לא פורסמו", img: "stgermain" },
-        { t: "19:00", kind: "sight", status: "idea", what: "אורות ערב: נוטרדאם והסיין", hours: "הקתדרלה פתוחה ביום שני 07:50–19:00, מבחוץ מוארת כל הערב", img: "seine" },
+        { map: "Galeries Lafayette Haussmann, Paris", t: "10:00", kind: "sight", status: "plan", what: "חלונות הראווה והעץ של Galeries Lafayette", place: "Boulevard Haussmann", note: "להגיע בפתיחה, מתמלא מהר. מרפסת הגג בחינם.", hours: "28.12 (שני): 10:00–20:30", img: "lafayette" },
+        { map: "Jardin des Tuileries, Paris", t: "11:30", kind: "market", status: "plan", what: "La Magie de Noël", place: "Jardin des Tuileries", note: "דוכנים, מתקנים וגלגל ענק.", hours: "11:00–23:45", img: "tuileries" },
+        { map: "Rond-Point des Champs-Élysées, Paris", t: "14:30", kind: "market", status: "plan", what: "שוק Champs-Élysées", place: "בין Concorde ל-Rond-Point", note: "חוזר השנה אחרי עשר שנים, כ-200 דוכנים.", hours: "שני עד חמישי: 10:00–22:00 (משוער)", img: "champs" },
+        { map: "Église Saint-Germain-des-Prés, Paris", t: "17:00", kind: "market", status: "idea", what: "שוק Saint-Germain-des-Prés", place: "Boulevard Saint-Germain", note: "קטן ואלגנטי, סביב הכנסייה.", hours: "השעות לא פורסמו", img: "stgermain" },
+        { map: "Cathédrale Notre-Dame de Paris", t: "19:00", kind: "sight", status: "idea", what: "אורות ערב: נוטרדאם והסיין", hours: "הקתדרלה פתוחה ביום שני 07:50–19:00, מבחוץ מוארת כל הערב", img: "seine" },
       ]
     },
     {
@@ -187,67 +187,67 @@ window.TRIP = {
       title: "טיסה הביתה",
       note: "יציאה מוקדמת לשדה.",
       items: [
-        { t: "07:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
-        { t: "11:00", end: "16:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
+        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "07:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
+        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "11:00", end: "16:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
       ]
     }
   ],
 
   // שווקים: שעות לכל יום בטיול
   markets: [
-    { city: "strasbourg", name: "שטרסבורג, כל המתחמים", img: "hero", link: "https://noel.strasbourg.eu/",
+    { map: "Strasbourg marché de Noël", city: "strasbourg", name: "שטרסבורג, כל המתחמים", img: "hero", link: "https://noel.strasbourg.eu/",
       note: "8 מתחמים: Broglie, Kléber, הקתדרלה ו-Château, Carré d'Or (Temple Neuf), Petite France (Zix ו-Saint-Thomas), Terrasse Rohan, Square Louise Weiss, Marché OFF. נסגר סופית ב-24.12 ב-18:00.",
       hours: { "23.12": "11:30–21:00", "24.12": "11:30–18:00", "25.12": "סגור", "26.12": "סגור", "27.12": "סגור", "28.12": "סגור", "29.12": "סגור" } },
-    { city: "colmar", name: "קולמר, ששת השווקים", img: "colmar-noel", link: "https://www.noel-colmar.com",
+    { map: "Colmar marché de Noël", city: "colmar", name: "קולמר, ששת השווקים", img: "colmar-noel", link: "https://www.noel-colmar.com",
       note: "פתוח גם ב-25 וב-26.12. עד 29.12.",
       hours: { "23.12": "11:00–19:00", "24.12": "11:00–17:00", "25.12": "10:00–20:00", "26.12": "10:00–20:00", "27.12": "10:00–20:00", "28.12": "11:00–19:00", "29.12": "11:00–19:00" } },
-    { city: "colmar", name: "קולמר, השוק הגורמה", img: "colmar-nuit", link: "https://www.noel-colmar.com",
+    { map: "Colmar marché gourmand Noël", city: "colmar", name: "קולמר, השוק הגורמה", img: "colmar-nuit", link: "https://www.noel-colmar.com",
       note: "אוכל ויין, פתוח עד 3.1.",
       hours: { "23.12": "11:00–22:00", "24.12": "לאמת", "25.12": "11:00–22:00", "26.12": "11:00–22:00", "27.12": "11:00–22:00", "28.12": "11:00–22:00", "29.12": "11:00–22:00" } },
-    { city: "colmar", name: "Eguisheim", img: "eguisheim",
+    { map: "Eguisheim, France", city: "colmar", name: "Eguisheim", img: "eguisheim",
       note: "כפר ליד קולמר. סגור 24–26.12, חוזר 27–30.12. בתכנית הנוכחית עוזבים את קולמר ב-26.12 בערב, אז השוק לא יוצא.",
       hours: { "23.12": "12:00–19:00", "24.12": "סגור", "25.12": "סגור", "26.12": "סגור", "27.12": "10:00–19:00", "28.12": "12:00–19:00", "29.12": "12:00–19:00" } },
-    { city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr",
+    { map: "Riquewihr, France", city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr",
       note: "השווקים הסתיימו ב-20.12. הכפרים עצמם עדיין שווים ביקור.",
       hours: { "23.12": "סגור", "24.12": "סגור", "25.12": "סגור", "26.12": "סגור", "27.12": "סגור", "28.12": "סגור", "29.12": "סגור" } },
-    { city: "paris", name: "Tuileries, La Magie de Noël", img: "tuileries", link: "https://parisjetaime.com/evenement/la-magie-de-noel-aux-tuileries-e2680",
+    { map: "Jardin des Tuileries, Paris", city: "paris", name: "Tuileries, La Magie de Noël", img: "tuileries", link: "https://parisjetaime.com/evenement/la-magie-de-noel-aux-tuileries-e2680",
       note: "עד 3.1. ב-24.12 סגירה מוקדמת (בשנה שעברה 19:30).",
       hours: { "23.12": "11:00–23:45", "24.12": "11:00–19:30", "25.12": "11:00–23:45", "26.12": "11:00–23:45", "27.12": "11:00–23:45", "28.12": "11:00–23:45", "29.12": "11:00–23:45" } },
-    { city: "paris", name: "Champs-Élysées", img: "champs",
+    { map: "Rond-Point des Champs-Élysées, Paris", city: "paris", name: "Champs-Élysées", img: "champs",
       note: "חוזר אחרי עשר שנים, עד 4.1. שעות משוערות.",
       hours: { "23.12": "10:00–22:00", "24.12": "10:00–20:00", "25.12": "פתוח, לאמת", "26.12": "10:00–23:00", "27.12": "10:00–23:00", "28.12": "10:00–22:00", "29.12": "10:00–22:00" } },
-    { city: "paris", name: "נוטרדאם (Square Viviani)", img: "notredame",
+    { map: "Square René Viviani, Paris", city: "paris", name: "נוטרדאם (Square Viviani)", img: "notredame",
       note: "שוק אומנים קטן. היום האחרון הוא 27.12.",
       hours: { "23.12": "10:00–20:00", "24.12": "לאמת", "25.12": "לאמת", "26.12": "10:00–21:00", "27.12": "10:00–20:00", "28.12": "סגור", "29.12": "סגור" } },
-    { city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain",
+    { map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain",
       note: "עד תחילת ינואר, שעות לא פורסמו.",
       hours: { "23.12": "פתוח", "24.12": "פתוח", "25.12": "פתוח", "26.12": "פתוח", "27.12": "פתוח", "28.12": "פתוח", "29.12": "פתוח" } },
-    { city: "paris", name: "La Défense", img: "ladefense",
+    { map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense",
       note: "הגדול באזור פריז, עד 31.12. מחוץ למרכז, כעשרים דקות במטרו 1.",
       hours: { "23.12": "פתוח", "24.12": "11:00–18:00", "25.12": "15:00–23:00", "26.12": "פתוח", "27.12": "פתוח", "28.12": "פתוח", "29.12": "פתוח" } }
   ],
 
   // מתחמי השווקים בכל עיר
   picks: [
-    { city: "strasbourg", name: "Christkindelsmärik, Place Broglie", img: "broglie", why: "השוק ההיסטורי של העיר, פועל מאז 1570, והגדול שבהם. מכאן מתחילים.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { city: "strasbourg", name: "סביב הקתדרלה: Place de la Cathédrale ו-Place du Château", img: "chateau", why: "דוכנים למרגלות הקתדרלה ובין חזיתות מימי הביניים. הכי יפה אחרי רדת החשכה.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { city: "strasbourg", name: "Place Kléber, העץ הגדול", img: "sapin", why: "לב העיר, עם עץ חג המולד בגובה כ-30 מטר שהוא הסמל של שטרסבורג.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
-    { city: "strasbourg", name: "Petite France: Place Benjamin Zix ו-Place Saint-Thomas", img: "zix", why: "שוק קטן בין בתי העץ והתעלות. הסמטאות צרות, הכי נעים מיד אחרי הפתיחה.", when: "24.12, 11:30–18:00" },
-    { city: "strasbourg", name: "Quai des Délices, Terrasse Rohan", img: "rohan", why: "על גדת הנהר ליד ארמון Rohan: אוכל, יין ומוצרים מקומיים. טוב לצהריים.", when: "24.12, 11:30–18:00" },
-    { city: "strasbourg", name: "Carré d'Or, Place du Temple Neuf", img: "temple-neuf", why: "שוק קטן בלב הרחובות המקושטים, ליד Rue des Orfèvres.", when: "24.12, 11:30–18:00" },
-    { city: "strasbourg", name: "Square Louise Weiss, היצרנים הקטנים", img: "louiseweiss", why: "יצרנים מקומיים מאלזס (Les Irréductibles Petits Producteurs d'Alsace).", when: "24.12, 11:30–18:00" },
-    { city: "strasbourg", name: "Marché OFF, Place Grimmeissen", img: "grimmeissen", why: "השוק האלטרנטיבי. הראשון לקיצור אם אין זמן.", when: "24.12, 11:30–18:00" },
-    { city: "colmar", name: "Place de l'Ancienne Douane", img: "ancienne-douane", why: "כחמישים בקתות סביב מזרקת Schwendi ולאורך התעלה, מול החזית המוארת של ה-Koïfhus.", when: "25–27.12: 10:00–20:00" },
-    { city: "colmar", name: "Place des Dominicains", img: "dominicains", why: "כשישים בקתות למרגלות הכנסייה הגותית, שהוויטראז'ים שלה מוארים בלילה.", when: "25–27.12: 10:00–20:00", unverified: "מקור אחד ציין סגירה ב-23.12" },
-    { city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
-    { city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", when: "25.12: 10:00–20:00, 26–27.12 מ-11:00" },
-    { city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
-    { city: "colmar", name: "Marché gourmand", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", when: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
-    { city: "paris", name: "La Magie de Noël, Jardin des Tuileries", img: "tuileries", why: "הגדול במרכז העיר, בין הלובר ל-Concorde: דוכנים, מתקנים, גלגל ענק והחלקה על הקרח.", when: "כל יום 11:00–23:45" },
-    { city: "paris", name: "Champs-Élysées", img: "champs", why: "חוזר השנה אחרי עשר שנים: כמאתיים בקתות של אומנים ויוצרים בגנים שבתחתית השדרה.", when: "שני עד חמישי 10:00–22:00 (משוער)" },
-    { city: "paris", name: "Notre-Dame, Square René-Viviani", img: "notredame", why: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית. הכי טוב למתנות.", when: "נסגר ב-27.12 ב-20:00. משובץ ל-27.12 ב-11:00" },
-    { city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", when: "עד תחילת ינואר, השעות לא פורסמו" },
-    { city: "paris", name: "La Défense", img: "ladefense", why: "הגדול באזור פריז, מעל שלוש מאות בקתות. מחוץ למרכז, כעשרים דקות במטרו 1.", when: "עד 31.12", unverified: "שעות רגילות" }
+    { map: "Place Broglie, Strasbourg", city: "strasbourg", name: "Christkindelsmärik, Place Broglie", img: "broglie", why: "השוק ההיסטורי של העיר, פועל מאז 1570, והגדול שבהם. מכאן מתחילים.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
+    { map: "Place de la Cathédrale, Strasbourg", city: "strasbourg", name: "סביב הקתדרלה: Place de la Cathédrale ו-Place du Château", img: "chateau", why: "דוכנים למרגלות הקתדרלה ובין חזיתות מימי הביניים. הכי יפה אחרי רדת החשכה.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
+    { map: "Place Kléber, Strasbourg", city: "strasbourg", name: "Place Kléber, העץ הגדול", img: "sapin", why: "לב העיר, עם עץ חג המולד בגובה כ-30 מטר שהוא הסמל של שטרסבורג.", when: "23.12 עד 21:00, 24.12 עד 18:00" },
+    { map: "Place Benjamin Zix, Strasbourg", city: "strasbourg", name: "Petite France: Place Benjamin Zix ו-Place Saint-Thomas", img: "zix", why: "שוק קטן בין בתי העץ והתעלות. הסמטאות צרות, הכי נעים מיד אחרי הפתיחה.", when: "24.12, 11:30–18:00" },
+    { map: "Place du Marché-aux-Poissons, Strasbourg", city: "strasbourg", name: "Quai des Délices, Terrasse Rohan", img: "rohan", why: "על גדת הנהר ליד ארמון Rohan: אוכל, יין ומוצרים מקומיים. טוב לצהריים.", when: "24.12, 11:30–18:00" },
+    { map: "Place du Temple Neuf, Strasbourg", city: "strasbourg", name: "Carré d'Or, Place du Temple Neuf", img: "temple-neuf", why: "שוק קטן בלב הרחובות המקושטים, ליד Rue des Orfèvres.", when: "24.12, 11:30–18:00" },
+    { map: "Square Louise Weiss, Strasbourg", city: "strasbourg", name: "Square Louise Weiss, היצרנים הקטנים", img: "louiseweiss", why: "יצרנים מקומיים מאלזס (Les Irréductibles Petits Producteurs d'Alsace).", when: "24.12, 11:30–18:00" },
+    { map: "Place Grimmeissen, Strasbourg", city: "strasbourg", name: "Marché OFF, Place Grimmeissen", img: "grimmeissen", why: "השוק האלטרנטיבי. הראשון לקיצור אם אין זמן.", when: "24.12, 11:30–18:00" },
+    { map: "Place de l'Ancienne Douane, Colmar", city: "colmar", name: "Place de l'Ancienne Douane", img: "ancienne-douane", why: "כחמישים בקתות סביב מזרקת Schwendi ולאורך התעלה, מול החזית המוארת של ה-Koïfhus.", when: "25–27.12: 10:00–20:00" },
+    { map: "Place des Dominicains, Colmar", city: "colmar", name: "Place des Dominicains", img: "dominicains", why: "כשישים בקתות למרגלות הכנסייה הגותית, שהוויטראז'ים שלה מוארים בלילה.", when: "25–27.12: 10:00–20:00", unverified: "מקור אחד ציין סגירה ב-23.12" },
+    { map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
+    { map: "Place des Six Montagnes Noires, Colmar", city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", when: "25.12: 10:00–20:00, 26–27.12 מ-11:00" },
+    { map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", when: "25.12: 10:00–20:00, 26.12 מ-11:00" },
+    { map: "Colmar marché gourmand Noël", city: "colmar", name: "Marché gourmand", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", when: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
+    { map: "Jardin des Tuileries, Paris", city: "paris", name: "La Magie de Noël, Jardin des Tuileries", img: "tuileries", why: "הגדול במרכז העיר, בין הלובר ל-Concorde: דוכנים, מתקנים, גלגל ענק והחלקה על הקרח.", when: "כל יום 11:00–23:45" },
+    { map: "Rond-Point des Champs-Élysées, Paris", city: "paris", name: "Champs-Élysées", img: "champs", why: "חוזר השנה אחרי עשר שנים: כמאתיים בקתות של אומנים ויוצרים בגנים שבתחתית השדרה.", when: "שני עד חמישי 10:00–22:00 (משוער)" },
+    { map: "Square René Viviani, Paris", city: "paris", name: "Notre-Dame, Square René-Viviani", img: "notredame", why: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית. הכי טוב למתנות.", when: "נסגר ב-27.12 ב-20:00. משובץ ל-27.12 ב-11:00" },
+    { map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", when: "עד תחילת ינואר, השעות לא פורסמו" },
+    { map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense", why: "הגדול באזור פריז, מעל שלוש מאות בקתות. מחוץ למרכז, כעשרים דקות במטרו 1.", when: "עד 31.12", unverified: "שעות רגילות" }
   ],
 
   // kind: avg = ממוצע רב-שנתי (לא תחזית), forecast = תחזית
@@ -308,11 +308,11 @@ window.TRIP = {
       unverified: "שעת ההושבה ב-24.12",
       menuTitle: "תפריט חג (Menu de Noël), 89 € לאדם, נבדק באתר ב-13.12",
       menu: ["מנה ראשונה: אופרה של כבד אווז עם קונפי תאנים", "מנה שנייה: גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "עיקרית: תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קינוח: קפה או תה גורמה מיוחד לחג"] },
-    { city: "strasbourg", name: "La Fignette", type: "ארוחת צהריים", img: "spatzle",
+    { map: "La Fignette, Strasbourg", city: "strasbourg", name: "La Fignette", type: "ארוחת צהריים", img: "spatzle",
       when: "24.12, צהריים", status: "plan",
       order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
       unverified: "כתובת, שעות ושפתוח ב-24.12" },
-    { city: "strasbourg", name: "La Cloche à Fromage", type: "חלופה לצהריים", img: "raclette",
+    { map: "La Cloche à Fromage, Strasbourg", city: "strasbourg", name: "La Cloche à Fromage", type: "חלופה לצהריים", img: "raclette",
       when: "24.12, צהריים (חלופה ל-La Fignette)", status: "idea",
       unverified: "כתובת, שעות ושפתוח ב-24.12" },
     { city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
@@ -328,7 +328,7 @@ window.TRIP = {
       status: "idea",
       note: "היה מתוכנן לערב 26.12, אבל הרכבת לפריז יוצאת ב-19:44 והמסעדה נפתחת לערב רק ב-19:00. אפשר לשבץ לצהריים. להזמין מראש.",
       hours: "לפי לשכת התיירות: צהריים 12:00–16:00, ערב 19:00–22:00.", unverified: "שפתוח ב-26.12" },
-    { city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
+    { map: "Colmar marché gourmand Noël", city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
       when: "חלופה ל-25.12 בערב, צהריים 26.12", status: "idea",
       note: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", hours: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
     { city: "paris", name: "Angelina", type: "שוקו חם", addr: "226 Rue de Rivoli, Paris", img: "angelina",
@@ -343,14 +343,14 @@ window.TRIP = {
   meals: {
     d23: {
       lunch: { at: "13:30", img: "flight", where: "עוד לא נקבע", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55." },
-      dinner: { at: "20:30", img: "tarte-binchstub", where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
+      dinner: { map: "La Binchstub, 6 Rue du Tonnelet Rouge, Strasbourg", at: "20:30", img: "tarte-binchstub", where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
         note: "6 Rue du Tonnelet Rouge. לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות" }
     },
     d24: {
-      lunch: { at: "13:20", img: "spatzle", where: "La Fignette", status: "plan",
+      lunch: { map: "La Fignette, Strasbourg", at: "13:20", img: "spatzle", where: "La Fignette", status: "plan",
         order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
         alt: "או La Cloche à Fromage", unverified: "כתובת, שעות ושפתוח ב-24.12" },
-      dinner: { at: "19:15", img: "faisan", where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
+      dinner: { map: "Le Bistrot des Cocottes, 5 Rue du Saumon, Strasbourg", at: "19:15", img: "faisan", where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
         orderTitle: "תפריט חג (Menu de Noël), 89 € לאדם",
         order: ["אופרה של כבד אווז עם קונפי תאנים", "גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קפה או תה גורמה מיוחד לחג"],
         note: "5 Rue du Saumon. עוד לא הוזמן: טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי." }
@@ -361,9 +361,9 @@ window.TRIP = {
         note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש.", alt: "חלופה: Marché gourmand, פתוח עד 22:00" }
     },
     d26: {
-      lunch: { at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
+      lunch: { map: "Colmar marché gourmand Noël", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
         alt: "או Wistub Brenner (1 Rue Turenne): צהריים 12:00–16:00 לפי לשכת התיירות, להזמין מראש", unverified: "ש-Wistub Brenner פתוח ב-26.12" },
-      dinner: { at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
+      dinner: { map: "Colmar marché gourmand Noël", at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
         note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
     },
     d27: {
@@ -371,7 +371,7 @@ window.TRIP = {
       dinner: { at: "20:30", img: "opera", where: "עוד לא נבחרה מסעדה", time: "20:30", status: "idea", alt: "רעיון מהרשימה: Bouillon Chartier (בלי הזמנות)" }
     },
     d28: {
-      lunch: { at: "13:00", img: "angelina", where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
+      lunch: { map: "Angelina, 226 Rue de Rivoli, Paris", at: "13:00", img: "angelina", where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
       dinner: { at: "20:30", img: "seine", where: "עוד לא נבחרה מסעדה", time: "20:30", status: "tobook", note: "ארוחת הערב האחרונה. להזמין מקום." }
     },
     d29: {
@@ -381,12 +381,12 @@ window.TRIP = {
   },
 
   streets: [
-    { name: "Grand'Rue", img: "grandrue" },
-    { name: "Rue du Maroquin", img: "maroquin" },
-    { name: "Rue Mercière", img: "merciere" },
-    { name: "Rue des Grandes Arcades", img: "grandesarcades" },
-    { name: "Rue des Orfèvres", img: "orfevres" },
-    { name: "Rue du Chaudron", img: "hero" }
+    { map: "Grand'Rue, Strasbourg", name: "Grand'Rue", img: "grandrue" },
+    { map: "Rue du Maroquin, Strasbourg", name: "Rue du Maroquin", img: "maroquin" },
+    { map: "Rue Mercière, Strasbourg", name: "Rue Mercière", img: "merciere" },
+    { map: "Rue des Grandes Arcades, Strasbourg", name: "Rue des Grandes Arcades", img: "grandesarcades" },
+    { map: "Rue des Orfèvres, Strasbourg", name: "Rue des Orfèvres", img: "orfevres" },
+    { map: "Rue du Chaudron, Strasbourg", name: "Rue du Chaudron", img: "hero" }
   ],
 
   foods: [
