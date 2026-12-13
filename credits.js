@@ -44,7 +44,7 @@ window.CREDITS = [
  {
   "k": "tgv",
   "file": "TGV_Duplex_238_Strasbourg.JPG",
-  "author": "Hoff1980",
+  "author": "Commons contributor",
   "license": "CC BY-SA 4.0"
  },
  {
@@ -242,7 +242,97 @@ window.CREDITS = [
  {
   "k": "colmar-gare",
   "file": "Gare-de-Colmar-IMG_4769.jpg",
-  "author": "Poudou99",
+  "author": "Commons contributor",
   "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "ancienne-douane",
+  "file": "Colmar_(Haut-Rhin)_-_Koïfhus_(ancienne_douane)_(façade_ouest).jpg",
+  "author": "Morio60",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "k": "dominicains",
+  "file": "Colmar,_ancienne_église_des_Dominicains.jpg",
+  "author": "Russ Bowling from USA",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "unterlinden",
+  "file": "Musée_d'Unterlinden_Colmar.jpg",
+  "author": "– Wladyslaw [Disk.].\n\nTaxiarchos228",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "eguisheim",
+  "file": "Street-in-Eguisheim.jpg",
+  "author": "No machine-readable author provided. Mschlindwein assumed (based on copyright cl",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "riquewihr",
+  "file": "0_Riquewihr_(1).jpg",
+  "author": "Jean-Pol GRANDMONT",
+  "license": "CC BY 4.0"
+ },
+ {
+  "k": "colmar-nuit",
+  "file": "Illuminations_de_noël_colmar.JPG",
+  "author": "0x010C",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "tuileries",
+  "file": "Crowd_in_the_Jardin_des_Tuileries,_Paris_July_2014.jpg",
+  "author": "Guilhem Vellut from Tokyo, Japan",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "champs",
+  "file": "Illuminations_de_Noël_2024_des_Champs-Élysées.jpg",
+  "author": "Tangopaso",
+  "license": "Public domain"
+ },
+ {
+  "k": "notredame",
+  "file": "Notre-Dame_de_Paris,_4_October_2017.jpg",
+  "author": "Ali Sabbagh",
+  "license": "CC0"
+ },
+ {
+  "k": "stgermain",
+  "file": "Abbaye_de_Saint-Germain-des-Prés_140131_1.jpg",
+  "author": "DXR",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "ladefense",
+  "file": "Marché_de_noël_à_La_Défense_5.jpg",
+  "author": "JJ Georges",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "lafayette",
+  "file": "Christmas_tree_at_Galeries_Lafayette_Haussmann_in_Paris,_2025.jpg",
+  "author": "José-Raphaël1980",
+  "license": "CC0"
+ },
+ {
+  "k": "angelina",
+  "file": "AngelinaParis.JPG",
+  "author": "Robert Schediwy",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "seine",
+  "file": "Bercy,_Paris_01.jpg",
+  "author": "Mortimer62",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "k": "opera",
+  "file": "Paris_Opera_full_frontal_architecture,_May_2009.jpg",
+  "author": "Peter Rivera",
+  "license": "CC BY 2.0"
  }
 ];

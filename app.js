@@ -2,13 +2,13 @@
   const T = window.TRIP;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const img = (k, alt) => `<img src="images/${esc(k)}.jpg" alt="${esc(alt)}" loading="lazy">`;
   const ltr = (s) => `<span class="ltr">${esc(s)}</span>`;
+
   // Isolate Latin names and number ranges so they read correctly inside Hebrew text
-  const L = "A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF";
+  const L = "A-Za-zÀ-ÖØ-öø-ÿ";
   const RICH = new RegExp(
-    `((?:\\d+\\s)?[${L}][${L}0-9'\u2019.,&/ -]*[${L}0-9])` +
-    `|(\\d+(?:[:.]\\d+)*(?:\\s?[\u2013-]\\s?\\d+(?:[:.]\\d+)*)+)` +
+    `((?:\\d+\\s)?[${L}][${L}0-9'’.,&/ -]*[${L}0-9])` +
+    `|(\\d+(?:[:.]\\d+)+(?:\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)*|\\d+\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)` +
     `|(\\d\\d(?: \\d\\d){4})`, "g");
   const rich = (s) => {
     s = String(s ?? ""); let out = "", last = 0, m;
@@ -16,153 +16,341 @@
     while ((m = RICH.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr">${esc(m[0])}</bdi>`; last = m.index + m[0].length; }
     return out + esc(s.slice(last));
   };
+  const img = (k, alt, cls = "") => `<img src="images/${esc(k)}.jpg" alt="${esc(alt)}" loading="lazy"${cls ? ` class="${cls}"` : ""}>`;
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem("trip26:" + k) || "{}"); } catch { return {}; } },
     set: (k, v) => { try { localStorage.setItem("trip26:" + k, JSON.stringify(v)); } catch {} }
   };
-
-  // Hero
-  $("trip-title").textContent = T.title;
-  $("trip-dates").innerHTML = ltr(T.dates);
-  $("trip-travelers").textContent = "נוסעים: " + T.travelers;
+  const C = T.cities;
+  const cityColor = (c) => (C[c] ? C[c].color : "var(--muted)");
+  const dayById = (id) => T.days.find((d) => d.id === id);
+  const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
   // Paris local time
   function parisNow() {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hour12: false
-    }).formatToParts(new Date());
-    const g = (t) => parts.find((p) => p.type === t).value;
-    return { ymd: `${g("year")}-${g("month")}-${g("day")}`, dm: `${g("day")}.${g("month")}`, min: (+g("hour") % 24) * 60 + +g("minute") };
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    const g = (t) => p.find((x) => x.type === t).value;
+    return { year: g("year"), dm: `${g("day")}.${g("month")}`, min: (+g("hour") % 24) * 60 + +g("minute") };
   }
   const now = parisNow();
+  const isToday = (dm) => now.year === "2026" && now.dm === dm;
   const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
 
-  // Countdown
+  /* ---------- Header ---------- */
+  $("h1").innerHTML = `${esc(T.title)} <em>${esc(T.titleEm)}</em>`;
   const diff = new Date(T.start) - new Date();
   const days = Math.ceil(diff / 86400000);
-  $("countdown").textContent =
-    diff > 0 ? (days === 1 ? "עוד יום אחד לטיסה ✈️" : `עוד ${days} ימים לטיסה ✈️`)
-    : now.ymd <= "2026-12-29" ? "אנחנו בטיול! 🎄" : "הטיול הסתיים. היה מדהים ✨";
+  const countdown = diff > 0 ? (days === 1 ? "מחר טסים ✈️" : `עוד ${days} ימים לטיסה`) : (now.year === "2026" && now.dm <= "29.12" ? "אנחנו בטיול 🎄" : "הטיול הסתיים ✨");
+  $("sub").innerHTML = `<span>${rich(T.dates)}</span><span>${esc(T.travelers)}</span><span>${esc(countdown)}</span>`;
+  $("route").innerHTML = Object.entries(C).map(([k, c]) =>
+    `<li><a href="#${k}" style="--c:${c.color}"><b>${esc(c.name)}</b><span>${ltr(c.dates)} · ${esc(c.nights)}</span></a></li>`).join("");
 
-  // Day nav
-  $("daynav").innerHTML =
-    T.days.map((d) => `<a href="#${d.id}" class="${d.date === now.dm && now.ymd.startsWith("2026") ? "today" : ""}">${esc(d.date)} · ${esc(d.city)}</a>`).join("") +
-    `<a href="#logistics">טיסות ומלונות</a><a href="#foods-sec">מאכלים</a>`;
-
-  // Todos
   const todoState = store.get("todos");
-  $("todos").innerHTML = T.todos.map((t) =>
-    `<li class="${todoState[t.id] ? "done" : ""}"><input type="checkbox" id="todo-${t.id}" data-id="${t.id}" ${todoState[t.id] ? "checked" : ""}><label for="todo-${t.id}"><span>${rich(t.text)}</span></label></li>`
-  ).join("");
-  $("todos").addEventListener("change", (e) => {
-    const id = e.target.dataset.id; if (!id) return;
-    todoState[id] = e.target.checked; store.set("todos", todoState);
-    e.target.closest("li").classList.toggle("done", e.target.checked);
-  });
+  function renderStats() {
+    const open = T.todos.filter((t) => !todoState[t.id]).length;
+    const all = T.days.flatMap((d) => d.items || d.parts.flatMap((p) => p.rows));
+    const booked = all.filter((i) => i.status === "booked").length;
+    const tobook = all.filter((i) => i.status === "tobook").length;
+    $("stats").innerHTML =
+      `<span>7 ימים · 3 ערים</span><span class="g"><strong>${booked}</strong> הוזמנו</span>` +
+      `<span class="w"><strong>${tobook}</strong> להזמין</span><span><strong>${open}</strong> משימות פתוחות</span>`;
+  }
+  renderStats();
 
-  // Logistics
-  $("flights").innerHTML = T.flights.map((f) => `
-    <article class="card">${img("flight", "מטוס אל על")}
-      <div class="body">
-        <h3>${esc(f.date)} · אל על ${ltr(f.no)}</h3>
-        <p class="big">${ltr(f.dep)} ← ${ltr(f.arr)}</p>
-        <p class="sub">${esc(f.from)} ← ${esc(f.to)}</p>
-        <p class="sub">המראה ${ltr(f.dep)} · נחיתה ${ltr(f.arr)}</p>
-      </div></article>`).join("");
+  /* ---------- Tabs ---------- */
+  const TABS = [
+    ["days", "תכנון ימים"], ["strasbourg", "שטרסבורג"], ["colmar", "קולמר"], ["paris", "פריז"],
+    ["markets", "שווקים"], ["stay", "לינה"], ["weather", "מזג אוויר"]
+  ];
 
-  $("trains").innerHTML = T.trains.map((r) => `
-    <article class="card">${img(r.img, "רכבת " + r.type)}
-      <div class="body">
-        <h3>${esc(r.date)} · ${ltr(r.type)} <span class="tag ok">הוזמן</span></h3>
-        <p class="big">${ltr(r.dep)} ← ${ltr(r.arr)}</p>
-        <p class="sub">${ltr(r.from)} ← ${ltr(r.to)}</p>
-        <p>${rich(r.seat)}</p>
-        ${r.notes ? `<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}
-      </div></article>`).join("");
+  /* ---------- Pieces ---------- */
+  const priTag = { "חובה": "must", "גבוהה": "high" };
+  const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"] };
+  const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל" };
 
-  $("hotels").innerHTML = T.hotels.map((h) => `
-    <article class="card">${img(h.img, h.city)}
-      <div class="body">
-        <h3>${esc(h.city)} · ${ltr(h.dates)} <span class="tag">${esc(h.nights)}</span></h3>
-        <p class="big" dir="ltr" style="text-align:right">${esc(h.name)}</p>
-        <p class="sub"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ", " + h.addr)}" target="_blank" rel="noopener">${ltr(h.addr)} 📍</a></p>
-        <p><span class="tag ok">הוזמן ואושר</span></p>
-      </div></article>`).join("");
-
-  // Stops
-  const priClass = { "חובה": "p-must", "גבוהה": "p-high", "אפשר לקצר": "p-short" };
-  function stop(r, dayDate) {
+  function row(r, d) {
     let isNow = false;
-    if (dayDate === now.dm && now.ymd.startsWith("2026") && r.t) {
-      const [a, b] = r.t.split("–");
-      const s = toMin(a), e = b ? toMin(b) : s + 30;
+    if (isToday(d.date) && r.t) {
+      const s = toMin(r.t), e = r.end ? toMin(r.end) : s + 30;
       isNow = now.min >= s && now.min < e;
     }
+    const st = statusTag[r.status];
     const tags = [
-      r.pri ? `<span class="tag ${priClass[r.pri] || ""}">עדיפות: ${esc(r.pri)}</span>` : "",
-      r.walk ? `<span class="tag walk">🚶 ${esc(r.walk)}</span>` : "",
-      r.status ? `<span class="tag todo">${esc(r.status)}</span>` : "",
+      st ? `<span class="tag ${st[0]}">${st[1]}</span>` : "",
+      r.pri ? `<span class="tag ${priTag[r.pri] || ""}">${esc(r.pri)}</span>` : "",
+      r.show ? `<span class="tag show">מופע אור</span>` : "",
+      r.walk ? `<span class="tag">🚶 ${esc(r.walk)}</span>` : "",
       r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""
     ].join("");
-    return `<li class="stop${isNow ? " now" : ""}">
-      ${img(r.img, r.what)}
-      <div class="info">
-        ${r.t ? `<div class="time">${ltr(r.t)}</div>` : ""}
-        <div class="what">${rich(r.what)}</div>
-        ${r.note ? `<div class="note">${rich(r.note)}</div>` : ""}
-        ${r.tel ? `<div class="note"><a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a></div>` : ""}
+    return `<li class="row${isNow ? " now" : ""}">
+      <div class="t">${r.t ? ltr(r.t) : ""}${r.end ? `<span class="t-end">${ltr("עד " + r.end)}</span>` : ""}</div>
+      <div class="body">
+        <div class="ttl">${r.kind ? `<span class="kind ${r.kind}">${kindName[r.kind]}</span>` : ""}${rich(r.what)}</div>
+        ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
+        ${r.note ? `<div class="nts">${rich(r.note)}</div>` : ""}
+        ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
+        ${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
-      </div></li>`;
+      </div>
+      ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
+    </li>`;
   }
 
-  // Days
-  $("days").innerHTML = T.days.map((d) => {
+  function dayHead(d, link) {
+    const cities = [d.city, d.city2].filter(Boolean).map((c) => C[c].name).join(" ← ");
+    const inner = `
+      <div class="day-date"><span class="n">${esc(d.n)}</span><span class="w">${esc(d.weekday)}</span></div>
+      <div class="day-meta">
+        <span class="city-tag">${esc(cities)}${isToday(d.date) ? " · היום" : ""}</span>
+        <h2>${rich(d.title)}</h2>
+        ${d.note ? `<p>${rich(d.note)}</p>` : ""}
+      </div>`;
+    return link ? `<a class="day-head" href="#days/${d.id}">${inner}<span class="day-more">לתכנון המלא ←</span></a>` : `<div class="day-head">${inner}</div>`;
+  }
+
+  function dayCard(d, opts = {}) {
     let body = "";
-    if (d.facts) body += `<ul class="facts">${d.facts.map((f) => `<li>${rich(f)}</li>`).join("")}</ul>`;
-    if (d.warning) body += `<div class="alert">⚠️ חשוב: ${rich(d.warning)}</div>`;
-    if (d.parts) {
-      body += d.parts.map((p) => `
-        <div class="part">
-          <div class="part-head"><h3>${esc(p.name)}: ${esc(p.title)}</h3><span class="range">${ltr(p.range)}</span></div>
-          <ol class="timeline">${p.rows.map((r) => stop(r, d.date)).join("")}</ol>
-        </div>`).join("");
+    if (!opts.compact) {
+      if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
+      if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
+      let rows = "";
+      if (d.parts) {
+        rows = d.parts.map((p) => `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div></li>` + p.rows.map((r) => row(r, d)).join("")).join("");
+      } else rows = d.items.map((r) => row(r, d)).join("");
+      body += `<ol class="rows">${rows}</ol>`;
+      if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
     }
-    if (d.items && d.items.length) body += `<ol class="timeline" style="margin-top:14px">${d.items.map((r) => stop(r, d.date)).join("")}</ol>`;
-    if (d.todo) body += `<div class="pending">🗺️ היום הזה עוד לא תוכנן בפירוט</div>`;
-    return `<section class="day" id="${d.id}">
-      <div class="day-head" style="background-image:url('images/${esc(d.img)}.jpg')">
-        <div class="in"><div class="date">${esc(d.weekday)} · ${esc(d.date)}</div><h2>${rich(d.title)}</h2><div class="city">${esc(d.city)}</div></div>
-      </div>${body}</section>`;
-  }).join("");
+    return `<article class="day" id="${d.id}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${body}</article>`;
+  }
 
-  // Streets
-  $("streets").innerHTML = T.streets.map((s) => `
-    <article class="card">${img(s.img, s.name)}<div class="body"><h3 dir="ltr" style="text-align:right">${esc(s.name)}</h3></div></article>`).join("");
+  function todosCard() {
+    const items = T.todos.map((t) => `
+      <div class="todo${todoState[t.id] ? " done" : ""}">
+        <input type="checkbox" id="td-${t.id}" data-todo="${t.id}" ${todoState[t.id] ? "checked" : ""}>
+        <label for="td-${t.id}">${rich(t.text)}</label>
+        ${t.due ? `<span class="due">${ltr("עד " + t.due)}</span>` : ""}
+      </div>`).join("");
+    return `<section class="card todos"><h3>✅ לסגור לפני הטיול</h3>${items}</section>`;
+  }
 
-  // Foods
-  const tasted = store.get("foods");
-  const renderCount = () => {
+  function weatherCard(w) {
+    const d = T.days.find((x) => x.date === w.date);
+    const kind = w.kind === "forecast"
+      ? `<span class="tag warn">תחזית${w.updated ? " מ-" + esc(w.updated) : ""}</span>`
+      : `<span class="tag">ממוצע רב-שנתי, לא תחזית</span>`;
+    let extra = "";
+    if (w.caveat || w.wear || w.rainplan) {
+      extra = `<div class="wx-extra">
+        ${w.caveat ? `<p class="wx-note">${rich(w.caveat)}</p>` : ""}
+        ${w.wear ? `<b>מה ללבוש</b><ul>${w.wear.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
+        ${w.rainplan ? `<b>אם יורד גשם</b><ul>${w.rainplan.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
+      </div>`;
+    }
+    return `<article class="day" style="--c:${cityColor(w.city)}">
+      <div class="wx-top">
+        <div class="day-date"><span class="n">${esc(d ? d.n : "")}</span><span class="w">${esc(d ? d.weekday : "")}</span></div>
+        <div class="wx-body">
+          <span class="city-tag">${esc(C[w.city].name)}</span>
+          <p>${rich(w.cond)}</p>
+          <div class="tags">${kind}</div>
+        </div>
+        <div class="wx-t">${w.hi}°<span> / ${w.lo}°</span></div>
+      </div>
+      <div class="wx-cells">
+        <div class="wx-cell"><small>סיכוי לגשם</small><b>${ltr(w.rain + "%")}</b></div>
+        <div class="wx-cell"><small>אור יום</small><b>${ltr(w.light)}</b></div>
+        <div class="wx-cell"><small>מעלות</small><b>${ltr(w.lo + "° – " + w.hi + "°")}</b></div>
+      </div>${extra}
+    </article>`;
+  }
+
+  function hotelCard(h) {
+    const c = C[h.city];
+    return `<article class="pcard" style="--c:${c.color}">${img(h.img, h.name)}
+      <div class="in">
+        <span class="when">${esc(c.name)} · ${ltr(h.dates)} · ${esc(h.nights)}</span>
+        <h3 dir="ltr" style="text-align:right">${esc(h.name)}</h3>
+        <a class="lnk" href="${mapUrl(h.name + ", " + h.addr)}" target="_blank" rel="noopener">📍 ${ltr(h.addr)}</a>
+        <div class="tags"><span class="tag booked">הוזמן ואושר</span></div>
+        ${h.notes ? `<ul>${h.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}
+      </div></article>`;
+  }
+
+  function pickCard(p) {
+    return `<article class="pcard" style="--c:${cityColor(p.city)}">${img(p.img, p.name)}
+      <div class="in">
+        <h3>${rich(p.name)}</h3>
+        <span class="when">${rich(p.when)}</span>
+        <span class="s">${rich(p.why)}</span>
+        ${p.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(p.unverified)}</span></div>` : ""}
+        <a class="lnk" href="${mapUrl(p.name.replace(/[^\x20-\x7EÀ-ÿ]+/g, " ") + " " + C[p.city].name)}" target="_blank" rel="noopener">📍 במפה</a>
+      </div></article>`;
+  }
+
+  function foodsBlock() {
+    const tasted = store.get("foods");
     const n = T.foods.filter((f) => tasted[f.id]).length;
-    $("food-count").textContent = `טעמנו ${n} מתוך ${T.foods.length}`;
-  };
-  $("foods").innerHTML = T.foods.map((f) => `
-    <article class="card${tasted[f.id] ? " tasted" : ""}">${img(f.img, f.name)}
-      <div class="body">
-        <h3 dir="ltr" style="text-align:right">${esc(f.name)}</h3>
-        <p class="sub">${esc(f.he)}</p>
-        <label><input type="checkbox" data-id="${f.id}" ${tasted[f.id] ? "checked" : ""}> טעמנו</label>
-      </div></article>`).join("");
-  $("foods").addEventListener("change", (e) => {
-    const id = e.target.dataset.id; if (!id) return;
-    tasted[id] = e.target.checked; store.set("foods", tasted);
-    e.target.closest(".card").classList.toggle("tasted", e.target.checked);
-    renderCount();
+    return `<h2 class="sect">🥨 מאכלים לטעום <span class="tag" style="background:var(--surface)">טעמנו ${n} מתוך ${T.foods.length}</span></h2>
+      <div class="cards sm food">${T.foods.map((f) => `
+        <article class="pcard${tasted[f.id] ? " tasted" : ""}" style="--c:var(--colmar)">${img(f.img, f.name)}
+          <div class="in">
+            <h3 dir="ltr" style="text-align:right;font-size:16px">${esc(f.name)}</h3>
+            <span class="s">${esc(f.he)}</span>
+            <label class="chk"><input type="checkbox" data-food="${f.id}" ${tasted[f.id] ? "checked" : ""}> טעמנו</label>
+          </div></article>`).join("")}</div>`;
+  }
+
+  /* ---------- Views ---------- */
+  function viewDays(sel) {
+    const chips = `<div class="chips">
+      <a class="chip txt${!sel ? " on" : ""}" href="#days">כל הימים</a>
+      ${T.days.map((d) => `<a class="chip${sel === d.id ? " on" : ""}" style="--c:${cityColor(d.city)}" href="#days/${d.id}"><b>${esc(d.n)}</b>${esc(d.weekday)}</a>`).join("")}
+    </div>`;
+    if (!sel) {
+      return chips + `<p class="hint">לוחצים על יום כדי לראות את התכנון שלו בנפרד.</p>` +
+        T.days.map((d) => dayCard(d, { compact: true })).join("") + todosCard();
+    }
+    const i = T.days.findIndex((d) => d.id === sel);
+    const d = T.days[i];
+    const prev = T.days[i - 1], next = T.days[i + 1];
+    const pager = `<div class="pager">
+      <a class="btn" href="#days/${prev ? prev.id : ""}" aria-disabled="${!prev}">→ ${prev ? esc(prev.date) : ""}</a>
+      <a class="btn" href="#days/${next ? next.id : ""}" aria-disabled="${!next}">${next ? esc(next.date) : ""} ←</a>
+    </div>`;
+    return chips + pager + dayCard(d);
+  }
+
+  function viewCity(key) {
+    const c = C[key];
+    const hotel = T.hotels.find((h) => h.city === key);
+    const wx = T.weather.filter((w) => c.days.some((id) => dayById(id).date === w.date));
+    let html = `<section class="banner" style="--c:${c.color};background-image:url('images/${c.img}.jpg')">
+        <div class="in"><h2>${esc(c.name)}</h2><p>${ltr(c.dates)} · ${esc(c.nights)}</p></div>
+      </section>
+      <div class="minirow" style="--c:${c.color}">
+        <a class="mini" href="#stay"><b>🏨 <span dir="ltr">${esc(hotel.name)}</span></b><span>${ltr(hotel.addr)}</span></a>
+        ${wx.map((w) => `<a class="mini" href="#weather"><b>${esc(w.date)} · ${ltr(w.hi + "° / " + w.lo + "°")}</b><span>${rich(w.cond)}</span></a>`).join("")}
+        <a class="mini" href="#markets/${key}"><b>🎄 שווקים ב${esc(c.name)}</b><span>שעות פתיחה ותמונות</span></a>
+      </div>`;
+    html += c.days.map((id) => dayCard(dayById(id))).join("");
+    if (key === "strasbourg") {
+      html += `<h2 class="sect">✨ רחובות מקושטים</h2><p class="hint">לעבור בהם בדרך, לא עצירות.</p>
+        <div class="cards sm">${T.streets.map((s) => `<article class="pcard" style="--c:var(--gold)">${img(s.img, s.name)}<div class="in"><h3 dir="ltr" style="text-align:right;font-size:16px">${esc(s.name)}</h3></div></article>`).join("")}</div>`;
+      html += foodsBlock();
+    }
+    return html;
+  }
+
+  function viewMarkets(key) {
+    key = C[key] ? key : "strasbourg";
+    const c = C[key];
+    const dates = T.days.map((d) => d);
+    const here = new Set(c.days.map((id) => dayById(id).date));
+    const ms = T.markets.filter((m) => m.city === key);
+    const chips = `<div class="chips">${Object.entries(C).map(([k, x]) =>
+      `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#markets/${k}">${esc(x.name)}</a>`).join("")}</div>`;
+    const table = `<div class="tbl-wrap" style="--c:${c.color}"><table class="mk">
+      <thead><tr><th class="nm">שוק</th>${dates.map((d) => `<th><b>${esc(d.n)}</b>${esc(d.weekday)}${here.has(d.date) ? `<br><i>אנחנו כאן</i>` : ""}</th>`).join("")}</tr></thead>
+      <tbody>${ms.map((m) => `<tr><th class="nm">${rich(m.name)}</th>${dates.map((d) => {
+        const v = m.hours[d.date] || "";
+        const closed = v === "סגור";
+        return `<td class="${closed ? "closed" : ""}${here.has(d.date) ? " here" : ""}">${rich(v)}</td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const cards = `<div class="cards">${ms.map((m) => `
+      <article class="pcard" style="--c:${c.color}">${img(m.img, m.name)}
+        <div class="in">
+          <h3>${rich(m.name)}</h3>
+          <span class="s">${rich(m.note)}</span>
+          ${here.size ? `<span class="when">${[...here].map((dt) => `${esc(dt)}: ${rich(m.hours[dt])}`).join(" · ")}</span>` : ""}
+          ${m.link ? `<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}
+        </div></article>`).join("")}</div>`;
+    const picks = T.picks.filter((p) => p.city === key);
+    return chips +
+      `<h2 class="sect">🕰️ שעות פתיחה ב${esc(c.name)}</h2><p class="hint">הימים שבהם אנחנו ב${esc(c.name)} מודגשים. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
+      table + cards +
+      `<h2 class="sect">🎄 המתחמים ב${esc(c.name)}</h2><div class="cards">${picks.map(pickCard).join("")}</div>`;
+  }
+
+  function viewStay() {
+    const flights = T.flights.map((f) => `
+      <article class="pcard" style="--c:var(--paris)">${img("flight", "מטוס אל על")}
+        <div class="in"><span class="when">${esc(f.date)} · אל על ${ltr(f.no)}</span>
+        <h3>${esc(f.from)} ← ${esc(f.to)}</h3><span class="big">${ltr(f.dep)} ← ${ltr(f.arr)}</span>
+        <div class="tags"><span class="tag booked">הוזמן</span></div></div></article>`).join("");
+    const trains = T.trains.map((r) => `
+      <article class="pcard" style="--c:var(--paris)">${img(r.img, "רכבת " + r.type)}
+        <div class="in"><span class="when">${esc(r.date)} · ${ltr(r.type)}</span>
+        <h3>${ltr(r.from)} ← ${ltr(r.to)}</h3><span class="big">${ltr(r.dep)} ← ${ltr(r.arr)}</span>
+        <span class="s">${rich(r.seat)}</span>
+        <div class="tags"><span class="tag booked">הוזמן</span></div>
+        ${r.notes ? `<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}</div></article>`).join("");
+    return `<h2 class="sect">🏨 לינה</h2><p class="hint">כל המלונות הוזמנו ואושרו.</p>
+      <div class="cards">${T.hotels.map(hotelCard).join("")}</div>
+      <h2 class="sect">🚄 רכבות</h2><div class="cards">${trains}</div>
+      <h2 class="sect">✈️ טיסות</h2><div class="cards">${flights}</div>`;
+  }
+
+  function viewWeather() {
+    return `<h2 class="sect">🌨️ מזג אוויר</h2>
+      <p class="hint">ל-24.12 יש תחזית ראשונית לטווח ארוך. לשאר הימים מוצג ממוצע רב-שנתי לעונה, לא תחזית.</p>` +
+      T.weather.map(weatherCard).join("");
+  }
+
+  /* ---------- Router ---------- */
+  function render() {
+    const [tab, sub] = (location.hash.slice(1) || "days").split("/");
+    const active = TABS.some(([k]) => k === tab) ? tab : "days";
+    $("tabs").innerHTML = TABS.map(([k, n]) => `<a href="#${k}"${k === active ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+    const v = $("view");
+    if (active === "days") v.innerHTML = viewDays(dayById(sub) ? sub : "");
+    else if (C[active]) v.innerHTML = viewCity(active);
+    else if (active === "markets") v.innerHTML = viewMarkets(sub);
+    else if (active === "stay") v.innerHTML = viewStay();
+    else if (active === "weather") v.innerHTML = viewWeather();
+    const cur = $("tabs").querySelector('[aria-current]');
+    if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+  window.addEventListener("hashchange", () => {
+    render();
+    const nav = document.querySelector("nav.tabs");
+    if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
   });
-  renderCount();
+
+  // Checkboxes (todos and foods), stored per device
+  $("view").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.todo) {
+      todoState[t.dataset.todo] = t.checked; store.set("todos", todoState);
+      t.closest(".todo").classList.toggle("done", t.checked); renderStats();
+    } else if (t.dataset.food) {
+      const s = store.get("foods"); s[t.dataset.food] = t.checked; store.set("foods", s);
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+    }
+  });
+
+  render();
 
   // Credits
   $("credits").innerHTML = (window.CREDITS || []).map((c) =>
-    `<li dir="ltr"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file)}" target="_blank" rel="noopener">${esc(c.file.replace(/_/g, " "))}</a> · ${esc(c.author)} · ${esc(c.license)}</li>`
-  ).join("");
+    `<li dir="ltr"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file)}" target="_blank" rel="noopener">${esc(c.file.replace(/_/g, " "))}</a> · ${esc(c.author)} · ${esc(c.license)}</li>`).join("");
+
+  // Snow
+  (function snow() {
+    const c = $("snow"), x = c.getContext("2d"), F = [];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H;
+    const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+    size(); addEventListener("resize", () => { size(); if (still) draw(0); });
+    for (let i = 0; i < 70; i++) F.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2, v: .00025 + Math.random() * .0006, d: Math.random() * 6 });
+    function draw(t) {
+      x.clearRect(0, 0, W, H); x.fillStyle = "#fff";
+      F.forEach((f) => {
+        if (!still) { f.y += f.v * 16; if (f.y > 1.02) f.y = -.02; }
+        x.globalAlpha = .3 + f.r / 6; x.beginPath();
+        x.arc((f.x + Math.sin((t || 0) / 2600 + f.d) * .012) * W, f.y * H, f.r, 0, 6.3); x.fill();
+      });
+      if (!still) requestAnimationFrame(draw);
+    }
+    draw(0);
+  })();
 })();
