@@ -335,33 +335,48 @@
   }
 
   function viewMarkets(key) {
-    key = C[key] ? key : "strasbourg";
-    const c = C[key];
-    const dates = T.days.map((d) => d);
-    const here = new Set(c.days.map((id) => dayById(id).date));
-    const ms = T.markets.filter((m) => m.city === key);
-    const chips = `<div class="chips">${Object.entries(C).map(([k, x]) =>
+    key = C[key] ? key : "";
+    const cities = key ? [key] : Object.keys(C);
+    const chips = `<div class="chips"><a class="chip txt${!key ? " on" : ""}" href="#markets">כל הערים</a>${Object.entries(C).map(([k, x]) =>
       `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#markets/${k}">${esc(x.name)}</a>`).join("")}</div>`;
-    const table = `<div class="tbl-wrap" style="--c:${c.color}"><table class="mk">
-      <thead><tr><th class="nm">שוק</th>${dates.map((d) => `<th><b>${esc(d.n)}</b>${esc(d.weekday)}${here.has(d.date) ? `<br><i>אנחנו כאן</i>` : ""}</th>`).join("")}</tr></thead>
-      <tbody>${ms.map((m, j) => `<tr class="mk-row" data-mk="${j}" tabindex="0" aria-expanded="false"><th class="nm">${rich(m.name)} <span class="mk-more">📷</span></th>${dates.map((d) => {
+    const D = T.days;
+    const ncol = D.length + 1;
+    // Details row (picture + location), shown only after a click on the name
+    const details = (id, x, extra) => `<tr class="mk-detail" id="${id}" hidden><td colspan="${ncol}">
+      <div class="mk-box" style="--c:${cityColor(x.city)}">
+        ${img(x.img, x.name, "mk-img")}
+        <div class="mk-info">
+          <h3>${rich(x.name)}</h3>
+          ${extra || ""}
+          <div class="links">${pin(x.map)}${x.link ? `<a class="lnk" href="${esc(x.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}</div>
+        </div>
+        ${x.map ? `<iframe class="mk-map" data-src="https://maps.google.com/maps?q=${encodeURIComponent(x.map)}&z=15&output=embed" title="מפה: ${esc(x.map)}" loading="lazy"></iframe>` : ""}
+      </div></td></tr>`;
+    const nameCell = (id, x, sub) => `<th class="nm" style="--c:${cityColor(x.city)}">
+      <button class="mk-name" data-open="${id}" aria-expanded="false">${rich(x.name)}</button>
+      ${sub ? `<span class="mk-sub">${rich(sub)}</span>` : ""}
+      <button class="mk-open" data-open="${id}" aria-expanded="false">תמונות ומיקום</button></th>`;
+    const head = `<thead><tr><th class="nm">שוק</th>${D.map((d) => `<th><b>${esc(d.n)}</b>${esc(d.weekday)}<i style="--c:${cityColor(d.city)}">${esc(C[d.city].name)}</i></th>`).join("")}</tr></thead>`;
+    const ms = T.markets.filter((m) => cities.includes(m.city));
+    const rows = ms.map((m, n) => {
+      const here = new Set(C[m.city].days.map((id) => dayById(id).date));
+      const id = `mk${n}`;
+      return `<tr class="mk-row">${nameCell(id, m, m.note)}${D.map((d) => {
         const v = m.hours[d.date] || "";
-        const closed = v === "סגור";
-        return `<td class="${closed ? "closed" : ""}${here.has(d.date) ? " here" : ""}">${rich(v)}</td>`;
-      }).join("")}</tr>`).join("")}</tbody></table></div>`;
-    const cards = `<div class="mk-details">${ms.map((m, j) => `
-      <article class="pcard mk-card" data-mkcard="${j}" hidden style="--c:${c.color}">${img(m.img, m.name)}
-        <div class="in">
-          <h3>${rich(m.name)}</h3>
-          <span class="s">${rich(m.note)}</span>
-          ${here.size ? `<span class="when">${[...here].map((dt) => `${esc(dt)}: ${rich(m.hours[dt])}`).join(" · ")}</span>` : ""}
-          <div class="links">${pin(m.map)}${m.link ? `<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}</div>
-        </div></article>`).join("")}</div>`;
-    const picks = T.picks.filter((p) => p.city === key);
+        return `<td class="${v === "סגור" ? "closed" : ""}${here.has(d.date) ? " here" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
+      }).join("")}</tr>` + details(id, m);
+    }).join("");
+    const picks = T.picks.filter((p) => cities.includes(p.city));
+    const prow = picks.map((p, n) => {
+      const id = `pk${n}`;
+      return `<tr class="mk-row">${nameCell(id, p, "")}<td class="pk-when" colspan="${D.length}">${rich(p.when)}</td></tr>` +
+        details(id, p, `<span class="s">${rich(p.why)}</span>${p.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(p.unverified)}</span></div>` : ""}`);
+    }).join("");
     return chips +
-      `<h2 class="sect">🕰️ שעות פתיחה ב${esc(c.name)}</h2><p class="hint">לוחצים על שם של שוק כדי לראות תמונה ופרטים. הימים שבהם אנחנו ב${esc(c.name)} מודגשים. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
-      table + cards +
-      `<h2 class="sect">🎄 המתחמים ב${esc(c.name)}</h2><div class="cards">${picks.map(pickCard).join("")}</div>`;
+      `<h2 class="sect">🕰️ שעות פתיחה</h2><p class="hint">שעות פתיחה לכל יום בטיול. תא מודגש הוא יום שבו אנחנו באותה עיר. לוחצים על שם של שוק כדי לראות תמונות ומיקום. "לאמת" ו"משוער" עוד צריכים בדיקה.</p>` +
+      `<div class="tbl-wrap"><table class="mk">${head}<tbody>${rows}</tbody></table></div>` +
+      (picks.length ? `<h2 class="sect">🎄 המתחמים</h2><p class="hint">המתחמים השונים בתוך השווקים. לוחצים על שם כדי לראות תמונות ומיקום.</p>
+        <div class="tbl-wrap"><table class="mk pk"><tbody>${prow}</tbody></table></div>` : "");
   }
 
   function viewFood(key) {
@@ -424,16 +439,17 @@
     if (window.scrollY > top) window.scrollTo({ top });
   });
 
-  // Markets table: click a row to show that market's picture and details
-  function toggleMarket(tr) {
-    const j = tr.dataset.mk, card = $("view").querySelector(`[data-mkcard="${j}"]`);
-    const open = tr.getAttribute("aria-expanded") !== "true";
-    $("view").querySelectorAll(".mk-row").forEach((r) => r.setAttribute("aria-expanded", "false"));
-    $("view").querySelectorAll(".mk-card").forEach((c) => (c.hidden = true));
-    if (open) { tr.setAttribute("aria-expanded", "true"); card.hidden = false; card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-  }
-  $("view").addEventListener("click", (e) => { const tr = e.target.closest(".mk-row"); if (tr) toggleMarket(tr); });
-  $("view").addEventListener("keydown", (e) => { const tr = e.target.closest(".mk-row"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleMarket(tr); } });
+  // Markets: click a name to show its pictures and map
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    const row = document.getElementById(b.dataset.open);
+    const open = row.hidden;
+    row.hidden = !open;
+    row.previousElementSibling.classList.toggle("open", open);
+    row.previousElementSibling.querySelectorAll("[data-open]").forEach((x) => x.setAttribute("aria-expanded", open));
+    const f = row.querySelector("iframe[data-src]");
+    if (open && f && !f.src) f.src = f.dataset.src;
+  });
 
   // Expand / collapse the airport guide
   $("view").addEventListener("click", (e) => {
