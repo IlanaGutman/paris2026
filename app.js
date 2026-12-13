@@ -25,6 +25,8 @@
   const cityColor = (c) => (C[c] ? C[c].color : "var(--muted)");
   const dayById = (id) => T.days.find((d) => d.id === id);
   const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  // Official website link
+  const web = (u, label) => (u ? `<a class="web" href="${esc(u)}" target="_blank" rel="noopener">${label || "אתר רשמי"}</a>` : "");
   const pin = (q) => (q ? `<a class="gm" href="${mapUrl(q)}" target="_blank" rel="noopener">Google Maps</a>` : "");
   // Walking route through the places of a part / day, in order
   function routeLink(pts, label) {
@@ -114,7 +116,7 @@
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
-        ${r.map || r.tel ? `<div class="links">${pin(r.map)}${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}</div>` : ""}
+        ${r.map || r.tel || r.site ? `<div class="links">${pin(r.map)}${web(r.site)}${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}</div>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
       </div>
       ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
@@ -148,7 +150,7 @@
         ${m.order ? `<ul>${m.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul>` : ` <span class="muted">עוד לא נבחר</span>`}
       </div>
       ${m.note ? `<div class="meal-note">${rich(m.note)}</div>` : ""}
-      <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}${pin(m.map)}</div>
+      <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}${pin(m.map)}${web(m.site)}</div>
     </section>`;
   }
   // Put lunch and dinner into the timeline by their time slot (m.at)
@@ -176,7 +178,7 @@
         ${r.hours ? `<span class="s"><b>שעות:</b> ${rich(r.hours)}</span>` : ""}
         ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
         <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${r.slot ? `<span class="tag">משבצת פתוחה</span>` : ""}${r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""}</div>
-        <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${r.link ? `<a class="lnk" href="${esc(r.link)}" target="_blank" rel="noopener">לאתר ←</a>` : ""}</div>
+        <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${web(r.site)}${r.link && r.link !== r.site ? `<a class="lnk" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.linkLabel || "לתפריט ←")}</a>` : ""}</div>
       </div></article>`;
   }
 
@@ -263,6 +265,7 @@
         <span class="when">${esc(c.name)} · ${ltr(h.dates)} · ${esc(h.nights)}</span>
         <h3 dir="ltr" style="text-align:right">${esc(h.name)}</h3>
         <a class="lnk" href="${mapUrl(h.name + ", " + h.addr)}" target="_blank" rel="noopener">📍 ${ltr(h.addr)}</a>
+        ${h.site ? `<div class="links">${web(h.site, "אתר המלון")}</div>` : ""}
         <div class="tags"><span class="tag booked">הוזמן ואושר</span></div>
         ${h.notes ? `<ul>${h.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}
       </div></article>`;
@@ -348,7 +351,7 @@
         <div class="mk-info">
           <h3>${rich(x.name)}</h3>
           ${extra || ""}
-          <div class="links">${pin(x.map)}${x.link ? `<a class="lnk" href="${esc(x.link)}" target="_blank" rel="noopener">לאתר הרשמי ←</a>` : ""}</div>
+          <div class="links">${pin(x.map)}${web(x.site || x.link, x.site2 ? "Riquewihr" : "")}${web(x.site2, "Kaysersberg")}</div>
         </div>
         ${x.map ? `<iframe class="mk-map" data-src="https://maps.google.com/maps?q=${encodeURIComponent(x.map)}&z=15&output=embed" title="מפה: ${esc(x.map)}" loading="lazy"></iframe>` : ""}
       </div></td></tr>`;

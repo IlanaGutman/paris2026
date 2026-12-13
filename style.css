@@ -334,3 +334,8 @@ table.mk.pk td.pk-when { text-align: start; white-space: normal; color: var(--mu
 @media (max-width: 620px) {
   .mk-box { grid-template-columns: 1fr; position: sticky; inset-inline-start: 0; max-width: calc(100vw - 48px); }
 }
+
+/* Official website link */
+a.web { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #1f6b45; text-decoration: none; }
+a.web::before { content: "🌐"; font-size: 13px; }
+a.web:hover { text-decoration: underline; }
