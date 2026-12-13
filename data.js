@@ -110,9 +110,8 @@ window.TRIP = {
           name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
           rows: [
             { map: "Place du Château, Strasbourg", t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
-            { map: "Place du Marché-aux-Poissons, Strasbourg", t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "אחרי השוק: ארוחת צהריים ב-La Fignette", img: "rohan" },
-            { map: "Place Saint-Thomas, Strasbourg", t: "13:30", end: "13:55", kind: "market", what: "שוק Place Saint-Thomas", walk: "8 דק'", pri: "גבוהה", img: "saint-thomas" },
-            { map: "Place Benjamin Zix, Strasbourg", t: "14:00", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
+            { map: "Place Saint-Thomas, Strasbourg", t: "13:40", end: "14:00", kind: "market", what: "שוק Place Saint-Thomas", walk: "קרוב למסעדה", pri: "גבוהה", img: "saint-thomas" },
+            { map: "Place Benjamin Zix, Strasbourg", t: "14:05", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
             { map: "Square Louise Weiss, Strasbourg", t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
           ]
         },
@@ -120,10 +119,10 @@ window.TRIP = {
           name: "חלק ג'", range: "15:00–18:20", title: "שווקים, רחובות מקושטים ומופעי אור",
           rows: [
             { site: "https://www.strasbourg.eu/web/noel/w/marche-off-solidaire-inclusif", map: "Place Grimmeissen, Strasbourg", t: "15:05", end: "15:30", kind: "market", what: "Marché OFF, Place Grimmeissen", walk: "4 דק'", pri: "אפשר לקצר", note: "הראשון לוויתור", img: "grimmeissen" },
-            { map: "Place Kléber, Strasbourg", t: "15:40", end: "16:10", kind: "market", what: "שוק Place Kléber והעץ הגדול", walk: "7 דק'", pri: "חובה", img: "sapin" },
-            { map: "Place du Temple Neuf, Strasbourg", t: "16:15", end: "16:40", kind: "market", what: "שוק Carré d'Or, Place du Temple Neuf", walk: "5 דק'", pri: "גבוהה", img: "temple-neuf" },
-            { map: "Rue des Orfèvres, Strasbourg", t: "16:40", end: "16:50", kind: "sight", what: "Rue des Orfèvres והרחובות המקושטים", walk: "1 דק'", pri: "גבוהה", img: "orfevres" },
-            { map: "Place Broglie, Strasbourg", t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "4 דק'", pri: "חובה", show: true, unverified: "מופע האור ל-24.12", img: "broglie" },
+            { map: "Place du Temple Neuf, Strasbourg", t: "15:40", end: "16:00", kind: "market", what: "שוק Carré d'Or, Place du Temple Neuf", walk: "כ-10 דק'", pri: "גבוהה", img: "temple-neuf" },
+            { map: "Rue des Orfèvres, Strasbourg", t: "16:00", end: "16:10", kind: "sight", what: "Rue des Orfèvres והרחובות המקושטים", walk: "1 דק'", pri: "גבוהה", img: "orfevres" },
+            { site: "https://noel.strasbourg.eu/", map: "Place du Marché-aux-Poissons, Strasbourg", t: "16:15", end: "16:40", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל: יין חם ונשנושים", walk: "כ-5 דק'", pri: "גבוהה", note: "לצאת בזמן: כ-10–12 דק' הליכה ל-Broglie למופע של 17:00. ב-24.12 השווקים נסגרים ב-18:00.", img: "rohan" },
+            { map: "Place Broglie, Strasbourg", t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "כ-10–12 דק'", pri: "חובה", show: true, unverified: "מופע האור ל-24.12", img: "broglie" },
             { map: "Place Kléber, Strasbourg", t: "17:45", end: "18:20", kind: "sight", what: "Place Kléber, מופע האור והמוזיקה של העץ ב-18:00", walk: "5 דק'", pri: "חובה", show: true, note: "מופעי האור: כל שעה עגולה 16:00–21:00 לפי התוכנית הרשמית", unverified: "ל-24.12", img: "kleber" }
           ]
         },
@@ -310,14 +309,14 @@ window.TRIP = {
       menu: ["מנה ראשונה: אופרה של כבד אווז עם קונפי תאנים", "מנה שנייה: גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "עיקרית: תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קינוח: קפה או תה גורמה מיוחד לחג"] },
     { site: "https://lafignette.com/", map: "La Fignette, 5 Rue de la Vignette, Strasbourg", city: "strasbourg", name: "La Fignette", type: "ארוחת צהריים", img: "spatzle",
       note: "שני סניפים לפי האתר: Petite France, 5 Rue de la Vignette (03 88 32 91 82), ו-15 Rue du Vieux-Marché-aux-Vins (06 89 09 32 73).",
-      when: "24.12, צהריים", status: "plan",
+      when: "24.12, 12:35–13:35, סניף Petite France", status: "plan",
       order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
-      unverified: "איזה סניף, שעות ושפתוח ב-24.12" },
+      unverified: "שעות ושפתוח ב-24.12" },
     { site: "https://www.fromagerie-tourrette.com/le-restaurant-la-cloche-a-fromage/", map: "La Cloche à Fromage, 27 Rue des Tonneliers, Strasbourg", city: "strasbourg", name: "La Cloche à Fromage", type: "חלופה לצהריים", img: "raclette", addr: "27 Rue des Tonneliers, Strasbourg", tel: "+33388231319",
       when: "24.12, צהריים (חלופה ל-La Fignette)", status: "idea",
       unverified: "שעות ושפתוח ב-24.12" },
     { site: "https://noel.strasbourg.eu/", city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
-      when: "24.12, 12:20–13:20 (ביקור בשוק)", status: "plan", link: "https://noel.strasbourg.eu/",
+      when: "24.12, 16:15–16:40 (נשנוש של אחר הצהריים)", status: "plan", link: "https://noel.strasbourg.eu/",
       note: "שוק האוכל על גדת הנהר ליד ארמון Rohan. תקציב: 20–35 € לאדם.",
       hours: "24.12: 11:30–18:00 לפי התוכנית הרשמית של העירייה, ואז סגירה סופית.", unverified: "מקור רשמי אחר כותב פתיחה ב-11:00" },
     { site: "https://www.letirebouchon.fr/", city: "strasbourg", name: "Le Tire-Bouchon", type: "ויינשטוב", addr: "5 Rue des Tailleurs de Pierre, Strasbourg", img: "cathedral",
@@ -348,9 +347,9 @@ window.TRIP = {
         note: "6 Rue du Tonnelet Rouge. לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות" }
     },
     d24: {
-      lunch: { site: "https://lafignette.com/", map: "La Fignette, Strasbourg", at: "13:20", img: "spatzle", where: "La Fignette", status: "plan",
+      lunch: { site: "https://lafignette.com/", map: "La Fignette, 5 Rue de la Vignette, Strasbourg", at: "12:35", time: "12:35–13:35", tel: "+33388329182", img: "spatzle", where: "La Fignette, סניף Petite France (5 Rue de la Vignette)", status: "plan",
         order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
-        alt: "או La Cloche à Fromage", note: "שני סניפים: 5 Rue de la Vignette (Petite France) או 15 Rue du Vieux-Marché-aux-Vins.", unverified: "איזה סניף, שעות ושפתוח ב-24.12" },
+        alt: "או La Cloche à Fromage", note: "אחרי הצהריים השווקים Saint-Thomas ו-Zix ממש ליד.", unverified: "שעות ושפתוח ב-24.12" },
       dinner: { site: "https://www.lebistrotdescocottes.fr/", map: "Le Bistrot des Cocottes, 5 Rue du Saumon, Strasbourg", at: "19:15", img: "faisan", where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
         orderTitle: "תפריט חג (Menu de Noël), 89 € לאדם",
         order: ["אופרה של כבד אווז עם קונפי תאנים", "גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קפה או תה גורמה מיוחד לחג"],
