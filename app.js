@@ -269,8 +269,15 @@
       LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
       const col = getComputedStyle(box.closest(".day") || box).getPropertyValue("--c").trim() || "#b3282d";
       const r = ROUTES[id];
-      let line = null;
-      if (r && r.poly) line = LF.polyline(decodePoly(r.poly), { color: "#1f4e8c", weight: 4, opacity: 0.75 }).addTo(map);
+      // The saved walking route is used only if it was made for exactly these stops;
+      // otherwise (the schedule changed) draw straight lines between the stops in order.
+      const inCity = on.filter((x) => !r || !r.city || near(G[x.map], r.city));
+      const seq = inCity.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]);
+      if (r && r.poly && r.stops && r.stops.join("|") === seq.join("|")) {
+        LF.polyline(decodePoly(r.poly), { color: "#1f4e8c", weight: 4, opacity: 0.75 }).addTo(map);
+      } else if (seq.length > 1) {
+        LF.polyline(seq.map((m) => G[m]), { color: "#1f4e8c", weight: 3, opacity: 0.7, dashArray: "6 8" }).addTo(map);
+      }
       const markers = {}, byPlace = {};
       on.forEach((x) => (byPlace[x.map] = byPlace[x.map] || []).push(x));
       Object.values(byPlace).forEach((g) => {

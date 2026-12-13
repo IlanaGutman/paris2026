@@ -127,9 +127,8 @@ window.TRIP = {
           ]
         },
         {
-          name: "חלק ד'", range: "18:20–21:30", title: "מנוחה וארוחת חג",
+          name: "חלק ד'", range: "18:20–21:30", title: "ארוחת חג וסיבוב אחרון",
           rows: [
-            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "18:20", end: "19:00", kind: "stay", what: "חזרה למלון ומנוחה", img: "strasbourg" },
             { t: "21:00", end: "21:30", kind: "sight", what: "סיבוב אחרון באורות (רשות)", img: "maroquin" },
             { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "21:30", kind: "stay", what: "חזרה למלון ואריזה לקראת הרכבת של 07:21", img: "sxb-gare" }
           ]
