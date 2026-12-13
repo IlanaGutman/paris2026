@@ -322,3 +322,4 @@ table.mk tr.mk-row[aria-expanded="true"] > * { background: #fff3d6; }
 .mk-details { margin-top: 12px; }
 .mk-details .mk-card { max-width: 520px; }
 .mk-card[hidden] { display: none !important; }
+.btn.back-all { display: flex; justify-content: center; width: 100%; margin-bottom: 10px; background: var(--gold); color: var(--night); font-weight: 800; border-color: var(--gold); }

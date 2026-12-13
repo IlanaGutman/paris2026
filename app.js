@@ -300,14 +300,15 @@
     </div>`;
     if (!sel) {
       return chips + `<p class="hint">לוחצים על יום כדי לראות את התכנון שלו בנפרד.</p>` +
-        T.days.map((d) => dayCard(d, { compact: true })).join("") + todosCard();
+        T.days.map((d) => `<div id="all-${d.id}">${dayCard(d, { compact: true })}</div>`).join("") + todosCard();
     }
     const i = T.days.findIndex((d) => d.id === sel);
     const d = T.days[i];
     const prev = T.days[i - 1], next = T.days[i + 1];
-    const pager = `<div class="pager">
-      ${prev ? `<a class="btn" href="#days/${prev.id}">→ יום קודם: ${esc(prev.date)}</a>` : `<a class="btn" href="#days">→ לכל הימים</a>`}
-      ${next ? `<a class="btn" href="#days/${next.id}">יום הבא: ${esc(next.date)} ←</a>` : `<a class="btn" href="#days">לכל הימים ←</a>`}
+    const pager = `<a class="btn back-all" href="#days" data-from="${d.id}">→ חזרה לכל הימים</a>
+    <div class="pager">
+      ${prev ? `<a class="btn" href="#days/${prev.id}">→ יום קודם: ${esc(prev.date)}</a>` : "<span></span>"}
+      ${next ? `<a class="btn" href="#days/${next.id}">יום הבא: ${esc(next.date)} ←</a>` : "<span></span>"}
     </div>`;
     return chips + pager + dayCard(d);
   }
@@ -416,8 +417,11 @@
   }
   window.addEventListener("hashchange", () => {
     render();
+
+    // Start each view at its top, just under the sticky tabs
     const nav = document.querySelector("nav.tabs");
-    if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
+    const top = $("view").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
+    if (window.scrollY > top) window.scrollTo({ top });
   });
 
   // Markets table: click a row to show that market's picture and details
