@@ -84,7 +84,6 @@ window.TRIP = {
           ], img: "tgv" },
         { t: "18:00", kind: "stay", status: "booked", what: "צ'ק-אין במלון Mercure", note: "25 Rue Thomann", img: "strasbourg" },
         { t: "18:30", kind: "market", status: "plan", what: "שוק ערב ב-Place Kléber והעץ הגדול", note: "ב-23.12 הדוכנים פתוחים 11:30–21:00", img: "sapin" },
-        { t: "20:30", kind: "food", status: "idea", what: "ארוחת ערב: טארט פלמבה ב-La Binchstub", note: "6 Rue du Tonnelet Rouge. רעיון שעוד לא הוחלט. בלי הזמנות בתקופת השוק.", unverified: "שעות", img: "tarte-binchstub" }
       ]
     },
     {
@@ -111,7 +110,7 @@ window.TRIP = {
           name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
           rows: [
             { t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
-            { t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "ארוחת הצהריים היום: La Fignette (ראו למעלה)", img: "rohan" },
+            { t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "אחרי השוק: ארוחת צהריים ב-La Fignette", img: "rohan" },
             { t: "13:30", end: "13:55", kind: "market", what: "שוק Place Saint-Thomas", walk: "8 דק'", pri: "גבוהה", img: "saint-thomas" },
             { t: "14:00", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
             { t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
@@ -132,7 +131,6 @@ window.TRIP = {
           name: "חלק ד'", range: "18:20–21:30", title: "מנוחה וארוחת חג",
           rows: [
             { t: "18:20", end: "19:00", kind: "stay", what: "חזרה למלון ומנוחה", img: "strasbourg" },
-            { t: "19:15", end: "21:00", kind: "food", status: "tobook", what: "ארוחת חג: Le Bistrot des Cocottes, 5 Rue du Saumon", note: "טל' 03 67 07 09 38. תפריט חג 89 € לאדם. נדרשת ערבות בכרטיס אשראי. עוד לא הוזמן.", tel: "+33367070938", img: "faisan" },
             { t: "21:00", end: "21:30", kind: "sight", what: "סיבוב אחרון באורות (רשות)", img: "maroquin" },
             { t: "21:30", kind: "stay", what: "חזרה למלון ואריזה לקראת הרכבת של 07:21", img: "sxb-gare" }
           ]
@@ -149,7 +147,6 @@ window.TRIP = {
         { t: "08:45", kind: "sight", status: "plan", what: "Petite Venise", place: "Quai de la Poissonnerie", note: "הליכה לאורך התעלה לפני שהדוכנים נפתחים ב-10:00, כשהרחובות עוד ריקים. בבוקר חג המולד בתי קפה רבים סגורים, אז כדאי לאכול משהו לפני היציאה.", hours: "אזור פתוח, בלי שעות", img: "colmar" },
         { t: "10:00", kind: "market", status: "plan", what: "שווקי קולמר: Dominicains ו-Ancienne Douane", place: "Place des Dominicains", hours: "25.12: 10:00–20:00", note: "קולמר היא החריגה באלזס: פתוח ב-25.12.", unverified: "Dominicains: מקור אחד ציין שהוא נסגר ב-23.12", img: "dominicains" },
         { t: "16:30", kind: "market", status: "plan", what: "השוק המקורה ב-Koïfhus ו-Place Jeanne d'Arc", note: "אומנים מקומיים בבניין המכס הישן, מוצרי אזור ב-Jeanne d'Arc.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
-        { t: "19:30", kind: "food", status: "tobook", what: "ארוחת ערב בקולמר", note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש. חלופה: השוק הגורמה פתוח עד 22:00.", hours: "השוק הגורמה: 11:00–22:00. מסעדות: לבדוק כל אחת", img: "colmar-noel" }
       ]
     },
     {
@@ -158,7 +155,6 @@ window.TRIP = {
       note: "צ'ק-אאוט בבוקר, המזוודות נשארות במלון. רכבת ב-19:44, הגעה לפריז ב-22:13.",
       items: [
         { t: "10:00", kind: "market", status: "plan", what: "בוקר בשווקי קולמר", note: "בבוקר פחות עמוס.", hours: "26.12: 10:00–20:00", img: "colmar-noel" },
-        { t: "12:30", kind: "food", status: "idea", what: "צהריים בשוק הגורמה", hours: "11:00–22:00", img: "colmar" },
         { t: "14:00", kind: "sight", status: "idea", what: "מוזיאון Unterlinden", note: "מזבח איזנהיים.", hours: "26.12 (שבת): 09:00–18:00, כניסה אחרונה 17:30. סגור בימי שלישי וב-25.12", img: "unterlinden" },
         { t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת בשוק הגורמה, ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
         { t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
@@ -172,7 +168,6 @@ window.TRIP = {
       open: true,
       items: [
         { t: "11:00", kind: "market", status: "plan", what: "שוק נוטרדאם, היום האחרון", place: "Square René-Viviani", note: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית.", hours: "27.12 (ראשון): 10:00–20:00", img: "notredame" },
-        { t: "20:30", kind: "food", status: "idea", what: "ארוחת ערב ראשונה בפריז", img: "opera" }
       ]
     },
     {
@@ -182,11 +177,9 @@ window.TRIP = {
       items: [
         { t: "10:00", kind: "sight", status: "plan", what: "חלונות הראווה והעץ של Galeries Lafayette", place: "Boulevard Haussmann", note: "להגיע בפתיחה, מתמלא מהר. מרפסת הגג בחינם.", hours: "28.12 (שני): 10:00–20:30", img: "lafayette" },
         { t: "11:30", kind: "market", status: "plan", what: "La Magie de Noël", place: "Jardin des Tuileries", note: "דוכנים, מתקנים וגלגל ענק.", hours: "11:00–23:45", img: "tuileries" },
-        { t: "13:00", kind: "food", status: "idea", what: "שוקו חם ב-Angelina", place: "Rue de Rivoli", hours: "שני עד חמישי: 08:00–19:00", img: "angelina" },
         { t: "14:30", kind: "market", status: "plan", what: "שוק Champs-Élysées", place: "בין Concorde ל-Rond-Point", note: "חוזר השנה אחרי עשר שנים, כ-200 דוכנים.", hours: "שני עד חמישי: 10:00–22:00 (משוער)", img: "champs" },
         { t: "17:00", kind: "market", status: "idea", what: "שוק Saint-Germain-des-Prés", place: "Boulevard Saint-Germain", note: "קטן ואלגנטי, סביב הכנסייה.", hours: "השעות לא פורסמו", img: "stgermain" },
         { t: "19:00", kind: "sight", status: "idea", what: "אורות ערב: נוטרדאם והסיין", hours: "הקתדרלה פתוחה ביום שני 07:50–19:00, מבחוץ מוארת כל הערב", img: "seine" },
-        { t: "20:30", kind: "food", status: "tobook", what: "ארוחת ערב אחרונה", note: "להזמין מקום.", img: "opera" }
       ]
     },
     {
@@ -349,41 +342,41 @@ window.TRIP = {
   // צהריים וערב בכל יום: איפה אוכלים ומה להזמין
   meals: {
     d23: {
-      lunch: { where: "עוד לא נקבע", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55." },
-      dinner: { where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
+      lunch: { at: "13:30", img: "flight", where: "עוד לא נקבע", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55." },
+      dinner: { at: "20:30", img: "tarte-binchstub", where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
         note: "6 Rue du Tonnelet Rouge. לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות" }
     },
     d24: {
-      lunch: { where: "La Fignette", status: "plan",
+      lunch: { at: "13:20", img: "spatzle", where: "La Fignette", status: "plan",
         order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
         alt: "או La Cloche à Fromage", unverified: "כתובת, שעות ושפתוח ב-24.12" },
-      dinner: { where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
+      dinner: { at: "19:15", img: "faisan", where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
         orderTitle: "תפריט חג (Menu de Noël), 89 € לאדם",
         order: ["אופרה של כבד אווז עם קונפי תאנים", "גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קפה או תה גורמה מיוחד לחג"],
         note: "5 Rue du Saumon. עוד לא הוזמן: טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי." }
     },
     d25: {
-      lunch: { where: "עוד לא נקבע", note: "השווקים פתוחים 10:00–20:00. בבוקר החג בתי קפה רבים סגורים." },
-      dinner: { where: "עוד לא נבחרה מסעדה", time: "19:30", status: "tobook",
+      lunch: { at: "12:30", img: "colmar", where: "עוד לא נקבע", note: "השווקים פתוחים 10:00–20:00. בבוקר החג בתי קפה רבים סגורים." },
+      dinner: { at: "19:30", img: "colmar-noel", where: "עוד לא נבחרה מסעדה", time: "19:30", status: "tobook",
         note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש.", alt: "חלופה: Marché gourmand, פתוח עד 22:00" }
     },
     d26: {
-      lunch: { where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
+      lunch: { at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
         alt: "או Wistub Brenner (1 Rue Turenne): צהריים 12:00–16:00 לפי לשכת התיירות, להזמין מראש", unverified: "ש-Wistub Brenner פתוח ב-26.12" },
-      dinner: { where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
+      dinner: { at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
         note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
     },
     d27: {
-      lunch: { where: "עוד לא נקבע", note: "בבוקר: שוק נוטרדאם ב-11:00." },
-      dinner: { where: "עוד לא נבחרה מסעדה", time: "20:30", status: "idea", alt: "רעיון מהרשימה: Bouillon Chartier (בלי הזמנות)" }
+      lunch: { at: "13:00", img: "notredame", where: "עוד לא נקבע", note: "בבוקר: שוק נוטרדאם ב-11:00." },
+      dinner: { at: "20:30", img: "opera", where: "עוד לא נבחרה מסעדה", time: "20:30", status: "idea", alt: "רעיון מהרשימה: Bouillon Chartier (בלי הזמנות)" }
     },
     d28: {
-      lunch: { where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
-      dinner: { where: "עוד לא נבחרה מסעדה", time: "20:30", status: "tobook", note: "ארוחת הערב האחרונה. להזמין מקום." }
+      lunch: { at: "13:00", img: "angelina", where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
+      dinner: { at: "20:30", img: "seine", where: "עוד לא נבחרה מסעדה", time: "20:30", status: "tobook", note: "ארוחת הערב האחרונה. להזמין מקום." }
     },
     d29: {
-      lunch: { where: "עוד לא נקבע", note: "יציאה לשדה ב-07:30, טיסה ב-11:00." },
-      dinner: { where: "בארץ", note: "נחיתה בתל אביב ב-16:30." }
+      lunch: { at: "12:00", img: "flight", where: "עוד לא נקבע", note: "יציאה לשדה ב-07:30, טיסה ב-11:00." },
+      dinner: { at: "18:00", where: "בארץ", note: "נחיתה בתל אביב ב-16:30." }
     }
   },
 

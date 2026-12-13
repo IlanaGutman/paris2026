@@ -116,7 +116,8 @@
     if (!m) return "";
     const st = statusTag[m.status];
     const label = kind === "lunch" ? "☀️ ארוחת צהריים" : "🌙 ארוחת ערב";
-    return `<section class="meal ${kind}">
+    return `<section class="meal ${kind}${m.img ? " has-img" : ""}">
+      ${m.img ? img(m.img, m.where, "meal-img") : ""}
       <div class="meal-h"><span>${label}</span>${m.time ? ltr(m.time) : ""}</div>
       <div class="meal-where">${rich(m.where)}</div>
       ${m.alt ? `<div class="meal-alt">${rich(m.alt)}</div>` : ""}
@@ -127,7 +128,17 @@
       <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}</div>
     </section>`;
   }
-  const mealsBlock = (m) => `<div class="meals">${mealBox("lunch", m.lunch)}${mealBox("dinner", m.dinner)}</div>`;
+  // Put lunch and dinner into the timeline by their time slot (m.at)
+  function withMeals(rows, d, from, to) {
+    const m = (T.meals || {})[d.id] || {};
+    const ms = ["lunch", "dinner"].filter((k) => m[k] && m[k].at >= from && m[k].at < to)
+      .map((k) => ({ k, m: m[k] })).sort((a, b) => a.m.at.localeCompare(b.m.at));
+    let out = "";
+    const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) { const x = ms.shift(); out += `<li class="meal-row">${mealBox(x.k, x.m)}</li>`; } };
+    rows.forEach((r) => { flush(r.t || "99:99"); out += row(r, d); });
+    flush(null);
+    return out;
+  }
 
   function restCard(r) {
     const st = statusTag[r.status];
@@ -162,11 +173,14 @@
     if (!opts.compact) {
       if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
-      if (T.meals && T.meals[d.id]) body += mealsBlock(T.meals[d.id]);
       let rows = "";
       if (d.parts) {
-        rows = d.parts.map((p) => `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div></li>` + p.rows.map((r) => row(r, d)).join("")).join("");
-      } else rows = d.items.map((r) => row(r, d)).join("");
+        rows = d.parts.map((p, i) => {
+          const [from, to] = p.range.split("–");
+          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div></li>` +
+            withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to);
+        }).join("");
+      } else rows = withMeals(d.items, d, "00:00", "99:99");
       body += `<ol class="rows">${rows}</ol>`;
       if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
     }
