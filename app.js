@@ -154,14 +154,35 @@
     </section>`;
   }
   // Put lunch and dinner into the timeline by their time slot (m.at)
-  function withMeals(rows, d, from, to) {
+  // Numbered stops for the day map: one per place (consecutive repeats merged)
+  const STOPS = {};
+  function addStop(S, d, map, info) {
+    if (!S || !map) return "";
+    const last = S[S.length - 1];
+    if (last && last.map === map) return last.id;
+    const id = `${d.id}-st${S.length + 1}`;
+    S.push(Object.assign({ id, n: S.length + 1, map, day: d.id }, info));
+    return id;
+  }
+  const tagId = (html, id) => (id ? html.replace("<li", `<li id="${id}"`) : html);
+
+  function withMeals(rows, d, from, to, S) {
     const m = (T.meals || {})[d.id] || {};
     const ms = ["lunch", "dinner"].filter((k) => m[k] && m[k].at >= from && m[k].at < to)
       .map((k) => ({ k, m: m[k] })).sort((a, b) => a.m.at.localeCompare(b.m.at));
     let out = "";
     const pts = [];
-    const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) { const x = ms.shift(); out += `<li class="meal-row">${mealBox(x.k, x.m)}</li>`; if (x.m.map) pts.push(x.m.map); } };
-    rows.forEach((r) => { flush(r.t || "99:99"); out += row(r, d); if (r.map && r.kind !== "transport") pts.push(r.map); });
+    const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) {
+      const x = ms.shift();
+      const sid = addStop(S, d, x.m.map, { t: x.m.time || x.m.at, kind: x.k, label: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, note: x.m.note, site: x.m.site });
+      out += tagId(`<li class="meal-row">${mealBox(x.k, x.m)}</li>`, sid); if (x.m.map) pts.push(x.m.map);
+    } };
+    rows.forEach((r) => {
+      flush(r.t || "99:99");
+      const sid = r.map && r.kind !== "transport" ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: r.kind, label: r.what, note: r.note, site: r.site }) : "";
+      out += tagId(row(r, d), sid);
+      if (r.map && r.kind !== "transport") pts.push(r.map);
+    });
     flush(null);
     return { html: out, pts };
   }
@@ -182,6 +203,93 @@
       </div></article>`;
   }
 
+  /* ---------- Day map ---------- */
+  const notes = store.get("notes");
+  const G = window.GEO || {}, ROUTES = window.ROUTES || {};
+  const stopsOnMap = (S) => S.filter((x) => G[x.map]);
+  function dayMapBox(d, S) {
+    const on = stopsOnMap(S);
+    if (!on.length) return "";
+    const off = S.filter((x) => !G[x.map]);
+    return `<section class="daymap" data-day="${d.id}">
+      <h3>🗺️ המסלול של היום</h3>
+      <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
+      <div class="dm-map" id="map-${d.id}"></div>
+      <div class="dm-detail" hidden></div>
+      <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
+      ${off.length ? `<p class="hint">לא על המפה: ${off.map((x) => rich(x.label)).join(", ")}</p>` : ""}
+    </section>`;
+  }
+  function stopDetail(x) {
+    return `<div class="dm-box" style="--c:${cityColor(dayById(x.day).city)}">
+      <div class="dm-head"><b class="dm-n">${x.n}</b><div><span class="dm-t">${ltr(x.t || "")}</span><h4>${rich(x.label)}</h4></div>
+        <button type="button" class="dm-x" data-close aria-label="סגירה">✕</button></div>
+      ${x.note ? `<p class="s">${rich(x.note)}</p>` : ""}
+      <div class="links">${pin(x.map)}${web(x.site)}</div>
+      <label class="dm-note-l" for="note-${x.id}">📝 ההערה שלי</label>
+      <textarea id="note-${x.id}" class="dm-note" rows="3" placeholder="לכתוב כאן הערה...">${esc(notes[x.id] || "")}</textarea>
+      <div class="dm-acts">
+        <button type="button" class="btn dm-save" data-save="${x.id}">שמירה</button>
+        <a class="btn dm-jump" href="#${x.id}" data-jump="${x.id}">↑ לשורה בלו"ז</a>
+        <span class="dm-saved" hidden>נשמר ✓</span>
+      </div>
+      <p class="dm-hint">ההערות נשמרות בדפדפן במכשיר הזה בלבד.</p>
+    </div>`;
+  }
+  function decodePoly(str) {
+    let i = 0, lat = 0, lng = 0; const out = [];
+    while (i < str.length) {
+      for (const k of [0, 1]) {
+        let b, shift = 0, res = 0;
+        do { b = str.charCodeAt(i++) - 63; res |= (b & 31) << shift; shift += 5; } while (b >= 32);
+        const v = res & 1 ? ~(res >> 1) : res >> 1;
+        if (k === 0) lat += v; else lng += v;
+      }
+      out.push([lat / 1e5, lng / 1e5]);
+    }
+    return out;
+  }
+  const MAPS = {};
+  function initMaps() {
+    const LF = window.L; if (!LF || !LF.map) return;
+    document.querySelectorAll(".daymap").forEach((box) => {
+      const id = box.dataset.day, el = box.querySelector(".dm-map");
+      if (!el || el._leaflet_id) return;
+      const on = stopsOnMap(STOPS[id] || []);
+      const map = LF.map(el, { scrollWheelZoom: false, tap: true });
+      LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+      const col = getComputedStyle(box.closest(".day") || box).getPropertyValue("--c").trim() || "#b3282d";
+      const r = ROUTES[id];
+      let line = null;
+      if (r && r.poly) line = LF.polyline(decodePoly(r.poly), { color: "#1f4e8c", weight: 4, opacity: 0.75 }).addTo(map);
+      const markers = {}, byPlace = {};
+      on.forEach((x) => (byPlace[x.map] = byPlace[x.map] || []).push(x));
+      Object.values(byPlace).forEach((g) => {
+        const lbl = g.map((x) => x.n).join("·"), w = Math.max(28, 10 + lbl.length * 8);
+        const m = LF.marker(G[g[0].map], { icon: LF.divIcon({ className: "dm-pin", html: `<span style="width:${w}px">${lbl}</span>`, iconSize: [w, 28], iconAnchor: [w / 2, 14] }), title: g.map((x) => x.label).join(" / ") });
+        let k = 0;
+        m.on("click", () => { openStop(box, g[k % g.length].id); k++; });
+        m.addTo(map); g.forEach((x) => (markers[x.id] = m));
+      });
+      const pts = on.filter((x) => !r || !r.city || near(G[x.map], r.city)).map((x) => G[x.map]);
+      const bounds = LF.latLngBounds(pts.length ? pts : on.map((x) => G[x.map]));
+      const fit = () => { map.invalidateSize(); if (pts.length > 1) map.fitBounds(bounds, { padding: [20, 20], maxZoom: 17 }); else map.setView(bounds.getCenter(), 16); };
+      fit(); setTimeout(fit, 250);
+      MAPS[id] = { map, markers };
+    });
+  }
+  const CITY_C = { strasbourg: [48.5839, 7.7455], colmar: [48.0794, 7.3585], paris: [48.8566, 2.3522] };
+  const near = (p, c) => Math.hypot(p[0] - CITY_C[c][0], p[1] - CITY_C[c][1]) < 0.25;
+  function openStop(box, sid) {
+    const day = box.dataset.day;
+    const x = (STOPS[day] || []).find((s) => s.id === sid); if (!x) return;
+    const det = box.querySelector(".dm-detail");
+    det.innerHTML = stopDetail(x); det.hidden = false;
+    box.querySelectorAll(".dm-stop").forEach((b) => b.classList.toggle("on", b.dataset.stop === sid));
+    const mm = MAPS[day]; if (mm && mm.markers[sid]) mm.map.panTo(G[x.map]);
+    det.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
   function dayHead(d, link) {
     const cities = [d.city, d.city2].filter(Boolean).map((c) => C[c].name).join(" ← ");
     const inner = `
@@ -200,19 +308,21 @@
       if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
       let rows = "";
+      const S = (STOPS[d.id] = []);
       if (d.parts) {
         rows = d.parts.map((p, i) => {
           const [from, to] = p.range.split("–");
-          const w = withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to);
+          const w = withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to, S);
           return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` + w.html;
         }).join("");
       } else {
-        const w = withMeals(d.items, d, "00:00", "99:99");
+        const w = withMeals(d.items, d, "00:00", "99:99", S);
         const rl = routeLink(w.pts, "מסלול הליכה של היום");
         rows = (rl ? `<li class="part route-only">${rl}</li>` : "") + w.html;
       }
       body += `<ol class="rows">${rows}</ol>`;
       if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
+      body += dayMapBox(d, S);
     }
     return `<article class="day" id="${d.id}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${body}</article>`;
   }
@@ -397,7 +507,7 @@
       </div>
       ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
       ${r.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(r.unverified)}</span></div>` : ""}
-      <div class="acts">${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}${web(r.site)}</div>
+      <div class="acts">${r.addr ? pin(r.name + ", " + r.addr) : ""}${web(r.site)}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
     </article>`;
   }
 
@@ -459,6 +569,8 @@
     else if (active === "weather") v.innerHTML = viewWeather();
     const cur = $("tabs").querySelector('[aria-current]');
     if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+    initMaps();
+    Object.keys(notes).forEach((id) => { const el = document.getElementById(id); if (el) showRowNote(el, notes[id]); });
   }
   window.addEventListener("hashchange", () => {
     render();
@@ -468,6 +580,39 @@
     const top = $("view").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
     if (window.scrollY > top) window.scrollTo({ top });
   });
+
+  // Day map: open a stop, save a note, jump to its row in the timeline
+  $("view").addEventListener("click", (e) => {
+    const st = e.target.closest("[data-stop]");
+    if (st) { openStop(st.closest(".daymap"), st.dataset.stop); return; }
+    const cl = e.target.closest("[data-close]");
+    if (cl) { const det = cl.closest(".dm-detail"); det.hidden = true; det.closest(".daymap").querySelectorAll(".dm-stop.on").forEach((b) => b.classList.remove("on")); return; }
+    const sv = e.target.closest("[data-save]");
+    if (sv) {
+      const id = sv.dataset.save, ta = document.getElementById("note-" + id);
+      const txt = ta.value.trim();
+      if (txt) notes[id] = txt; else delete notes[id];
+      store.set("notes", notes);
+      const ok = sv.parentNode.querySelector(".dm-saved"); ok.hidden = false; setTimeout(() => (ok.hidden = true), 1800);
+      document.querySelectorAll(`[data-stop="${id}"]`).forEach((b) => b.classList.toggle("has-note", !!txt));
+      const rowEl = document.getElementById(id); if (rowEl) showRowNote(rowEl, txt);
+      return;
+    }
+    const jp = e.target.closest("[data-jump]");
+    if (jp) {
+      e.preventDefault();
+      const rowEl = document.getElementById(jp.dataset.jump); if (!rowEl) return;
+      const nav = document.querySelector("nav.tabs");
+      window.scrollTo({ top: rowEl.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 12, behavior: "smooth" });
+      rowEl.classList.remove("flash"); void rowEl.offsetWidth; rowEl.classList.add("flash");
+    }
+  });
+  function showRowNote(rowEl, txt) {
+    let n = rowEl.querySelector(":scope > .my-note");
+    if (!txt) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement("div"); n.className = "my-note"; rowEl.appendChild(n); }
+    n.textContent = "📝 " + txt;
+  }
 
   // Markets: click a name to show its pictures and map
   $("view").addEventListener("click", (e) => {

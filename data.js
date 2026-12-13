@@ -307,7 +307,7 @@ window.TRIP = {
       when: "26.12, צהריים (חלופה)", status: "idea",
       note: "היה מתוכנן לערב 26.12, אבל הרכבת לפריז יוצאת ב-19:44 והמסעדה נפתחת לערב רק ב-19:00. אפשר לשבץ לצהריים. להזמין מראש.",
       hours: "לפי לשכת התיירות: צהריים 12:00–16:00, ערב 19:00–22:00.", unverified: "שפתוח ב-26.12" },
-    { site: "https://www.noel-colmar.com", map: "Colmar marché gourmand Noël", city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
+    { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
       when: "חלופה ל-25.12 בערב, צהריים 26.12", status: "idea",
       note: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", hours: "כל יום 11:00–22:00", unverified: "מיקום ושעות ל-24.12" },
     { site: "https://www.angelina-paris.fr/", city: "paris", name: "Angelina", type: "שוקו חם", addr: "226 Rue de Rivoli, Paris", img: "angelina",
@@ -459,9 +459,9 @@ window.TRIP = {
         note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש.", alt: "חלופה: Marché gourmand, פתוח עד 22:00" }
     },
     d26: {
-      lunch: { site: "https://www.noel-colmar.com", map: "Colmar marché gourmand Noël", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
+      lunch: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
         alt: "או Wistub Brenner (1 Rue Turenne): צהריים 12:00–16:00 לפי לשכת התיירות, להזמין מראש", unverified: "ש-Wistub Brenner פתוח ב-26.12" },
-      dinner: { site: "https://www.noel-colmar.com", map: "Colmar marché gourmand Noël", at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
+      dinner: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
         note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
     },
     d27: {
