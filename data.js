@@ -102,8 +102,8 @@ window.TRIP = {
             { map: "Ponts Couverts, Strasbourg", t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
             { map: "Petite France, Strasbourg", t: "09:50", end: "10:10", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
             { map: "Place Gutenberg, Strasbourg", t: "10:20", end: "10:30", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
-            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "10:35", end: "11:15", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "3 דק'", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הקתדרלה סגורה אחר הצהריים (לפי אתר הקתדרלה). מיסות ב-24.12: 09:00, 17:00, 23:30 וחצות.", unverified: "שאפשר לבקר בבוקר 24.12 (לא כתוב במפורש)", img: "cathedral" },
-            { map: "Rue Mercière, Strasbourg", t: "11:15", end: "11:30", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "צמוד", pri: "גבוהה", img: "merciere" }
+            { map: "Rue Mercière, Strasbourg", t: "10:30", end: "10:45", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "2 דק'", pri: "גבוהה", img: "merciere" },
+            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "10:45", end: "11:25", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "צמוד", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הקתדרלה סגורה אחר הצהריים (לפי אתר הקתדרלה). מיסות ב-24.12: 09:00, 17:00, 23:30 וחצות.", unverified: "שאפשר לבקר בבוקר 24.12 (לא כתוב במפורש)", img: "cathedral" }
           ]
         },
         {
