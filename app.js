@@ -85,7 +85,7 @@
   /* ---------- Tabs ---------- */
   const TABS = [
     ["days", "תכנון ימים"], ["strasbourg", "שטרסבורג"], ["colmar", "קולמר"], ["paris", "פריז"],
-    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה"], ["weather", "מזג אוויר"]
+    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה"], ["weather", "מזג אוויר"], ["pack", "מה לארוז"]
   ];
 
   // Notes as numbered points: one sentence per line
@@ -552,6 +552,51 @@
       <h2 class="sect">✈️ טיסות</h2><div class="cards">${flights}</div>`;
   }
 
+  /* ---------- Packing ---------- */
+  const BAGS = [["back", "🎒 תיק גב", "עולה איתנו למטוס: מסמכים, אלקטרוניקה, תרופות ומה שצריך בדרך"], ["case", "🧳 מזוודה", "נכנסת לבטן המטוס"]];
+  function packItems() {
+    const own = store.get("packOwn");
+    const base = T.packing.flatMap((c) => c.items.map((it) => ({ key: "b:" + it.t, t: it.t, bag: it.bag, cat: c.cat })));
+    const mine = Object.entries(own).map(([k, it]) => ({ key: k, t: it.t, bag: it.bag, cat: it.cat, own: true }));
+    return base.concat(mine);
+  }
+  function viewPack() {
+    const done = store.get("pack");
+    const all = packItems();
+    const n = all.filter((x) => done[x.key]).length;
+    const cats = T.packing.map((c) => c.cat).concat(all.some((x) => x.cat === "אחר") ? ["אחר"] : []);
+    const icon = (c) => (T.packing.find((x) => x.cat === c) || { icon: "📦" }).icon;
+    const pct = all.length ? Math.round((n / all.length) * 100) : 0;
+    const form = `<form class="pack-add" id="pack-add">
+      <h3>➕ להוסיף פריט</h3>
+      <input type="text" name="t" required maxlength="80" placeholder="מה להוסיף? למשל: משקפי שמש" aria-label="שם הפריט">
+      <div class="pack-sel">
+        <select name="bag" aria-label="איפה">${BAGS.map(([k, nm]) => `<option value="${k}">${nm}</option>`).join("")}</select>
+        <select name="cat" aria-label="קטגוריה">${T.packing.map((c) => `<option>${esc(c.cat)}</option>`).join("")}<option>אחר</option></select>
+        <button type="submit" class="btn">הוספה</button>
+      </div>
+    </form>`;
+    const bagSec = ([k, nm, sub]) => {
+      const items = all.filter((x) => x.bag === k);
+      const bn = items.filter((x) => done[x.key]).length;
+      const groups = cats.map((c) => {
+        const list = items.filter((x) => x.cat === c);
+        if (!list.length) return "";
+        return `<div class="pack-cat"><h4>${icon(c)} ${esc(c)}</h4><ul>${list.map((x) => `
+          <li class="${done[x.key] ? "done" : ""}">
+            <label><input type="checkbox" data-pack="${esc(x.key)}" ${done[x.key] ? "checked" : ""}> <span>${rich(x.t)}</span></label>
+            ${x.own ? `<button type="button" class="pack-del" data-pack-del="${esc(x.key)}" aria-label="מחיקה">✕</button>` : ""}
+          </li>`).join("")}</ul></div>`;
+      }).join("");
+      return `<section class="pack-bag"><div class="pack-bag-h"><h3>${nm}</h3><span>${bn} / ${items.length}</span></div><p class="hint2">${esc(sub)}</p>${groups}</section>`;
+    };
+    return `<h2 class="sect">🧳 מה לארוז</h2>
+      <p class="hint">מסמנים כל פריט כשהוא נכנס לתיק. אפשר להוסיף פריטים משלכם. הסימונים והפריטים שהוספתם נשמרים בדפדפן במכשיר הזה בלבד.</p>
+      <div class="pack-prog"><div class="bar"><i style="width:${pct}%"></i></div><b>נארזו ${n} מתוך ${all.length}</b>${n ? `<button type="button" class="pack-reset" data-pack-reset>לאפס סימונים</button>` : ""}</div>
+      ${form}
+      <div class="pack-grid">${BAGS.map(bagSec).join("")}</div>`;
+  }
+
   function viewWeather() {
     return `<h2 class="sect">🌨️ מזג אוויר</h2>
       <p class="hint">ל-24.12 יש תחזית ראשונית לטווח ארוך. לשאר הימים מוצג ממוצע רב-שנתי לעונה, לא תחזית.</p>` +
@@ -570,6 +615,7 @@
     else if (active === "food") v.innerHTML = viewFood(sub);
     else if (active === "stay") v.innerHTML = viewStay();
     else if (active === "weather") v.innerHTML = viewWeather();
+    else if (active === "pack") v.innerHTML = viewPack();
     const cur = $("tabs").querySelector('[aria-current]');
     if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
     initMaps();
@@ -582,6 +628,26 @@
     const nav = document.querySelector("nav.tabs");
     const top = $("view").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
     if (window.scrollY > top) window.scrollTo({ top });
+  });
+
+  // Packing: check items, add your own, delete your own
+  const keepScroll = (fn) => { const y = window.scrollY; fn(); render(); window.scrollTo(0, y); };
+  $("view").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-pack]"); if (!c) return;
+    const d = store.get("pack"); if (c.checked) d[c.dataset.pack] = 1; else delete d[c.dataset.pack];
+    keepScroll(() => store.set("pack", d));
+  });
+  $("view").addEventListener("submit", (e) => {
+    if (e.target.id !== "pack-add") return;
+    e.preventDefault();
+    const f = new FormData(e.target), t = String(f.get("t") || "").trim(); if (!t) return;
+    const own = store.get("packOwn"); own["o:" + Date.now()] = { t, bag: f.get("bag"), cat: f.get("cat") };
+    keepScroll(() => store.set("packOwn", own));
+  });
+  $("view").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-pack-del]");
+    if (del) { const own = store.get("packOwn"), d = store.get("pack"); delete own[del.dataset.packDel]; delete d[del.dataset.packDel]; keepScroll(() => { store.set("packOwn", own); store.set("pack", d); }); return; }
+    if (e.target.closest("[data-pack-reset]") && confirm("לאפס את כל הסימונים? הפריטים שהוספתם יישארו.")) keepScroll(() => store.set("pack", {}));
   });
 
   // Day map: open a stop, save a note, jump to its row in the timeline

@@ -404,3 +404,29 @@ ol.pts > li { margin: 3px 0; padding-inline-start: 2px; line-height: 1.45; }
 ol.pts > li::marker { font-weight: 700; color: var(--c, #8a4b00); }
 .pt1 { margin: 4px 0; line-height: 1.45; }
 .day-meta ol.pts, .day-meta .pt1 { margin: 4px 0 0; }
+
+/* Packing */
+.pack-prog { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--on-night); margin-bottom: 14px; }
+.pack-prog .bar { flex: 1 1 200px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; }
+.pack-prog .bar i { display: block; height: 100%; background: linear-gradient(90deg, #e0b866, #f3d37a); transition: width .3s; }
+.pack-reset { all: unset; cursor: pointer; font-size: 13px; text-decoration: underline; opacity: .85; }
+.pack-add { background: #fff; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.pack-add h3 { margin: 0 0 8px; font: 700 17px/1.2 var(--display); }
+.pack-add input[type=text], .pack-add select { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; box-sizing: border-box; }
+.pack-add input[type=text] { width: 100%; margin-bottom: 8px; }
+.pack-sel { display: flex; gap: 8px; flex-wrap: wrap; }
+.pack-sel select { flex: 1 1 130px; }
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.pack-bag { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.pack-bag-h { display: flex; justify-content: space-between; align-items: baseline; }
+.pack-bag-h h3 { margin: 0; font: 700 21px/1.2 var(--display); }
+.pack-bag-h span { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint2 { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
+.pack-cat h4 { margin: 12px 0 4px; font-size: 15px; color: #8a4b00; }
+.pack-cat ul { list-style: none; margin: 0; padding: 0; }
+.pack-cat li { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
+.pack-cat li:last-child { border-bottom: 0; }
+.pack-cat label { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 2px; cursor: pointer; font-size: 15px; }
+.pack-cat input[type=checkbox] { width: 20px; height: 20px; accent-color: #1f6b45; flex: none; }
+.pack-cat li.done span { text-decoration: line-through; color: var(--muted); }
+.pack-del { all: unset; cursor: pointer; color: var(--muted); padding: 4px 8px; font-size: 14px; }
