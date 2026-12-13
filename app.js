@@ -7,7 +7,7 @@
   // Isolate Latin names and number ranges so they read correctly inside Hebrew text
   const L = "A-Za-zÀ-ÖØ-öø-ÿ";
   const RICH = new RegExp(
-    `((?:\\d+\\s)?[${L}][${L}0-9'’.,&/ –-]*[${L}0-9])` +
+    `((?:\\d+\\s)?[${L}][${L}0-9'’.,&/ –€-]*[${L}0-9])` +
     `|(\\d+(?:[:.]\\d+)+(?:\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)*|\\d+\\s?[–-]\\s?\\d+(?:[:.]\\d+)*)` +
     `|(\\d\\d(?: \\d\\d){4})`, "g");
   const rich = (s) => {
@@ -112,6 +112,23 @@
     </div>`;
   }
 
+  function mealBox(kind, m) {
+    if (!m) return "";
+    const st = statusTag[m.status];
+    const label = kind === "lunch" ? "☀️ ארוחת צהריים" : "🌙 ארוחת ערב";
+    return `<section class="meal ${kind}">
+      <div class="meal-h"><span>${label}</span>${m.time ? ltr(m.time) : ""}</div>
+      <div class="meal-where">${rich(m.where)}</div>
+      ${m.alt ? `<div class="meal-alt">${rich(m.alt)}</div>` : ""}
+      <div class="meal-order"><b>${m.orderTitle ? rich(m.orderTitle) : "מה להזמין"}:</b>
+        ${m.order ? `<ul>${m.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul>` : ` <span class="muted">עוד לא נבחר</span>`}
+      </div>
+      ${m.note ? `<div class="meal-note">${rich(m.note)}</div>` : ""}
+      <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${m.unverified ? `<span class="tag warn">לא אומת: ${rich(m.unverified)}</span>` : ""}${m.tel ? `<a class="call" href="tel:${esc(m.tel)}">📞 להתקשר</a>` : ""}</div>
+    </section>`;
+  }
+  const mealsBlock = (m) => `<div class="meals">${mealBox("lunch", m.lunch)}${mealBox("dinner", m.dinner)}</div>`;
+
   function restCard(r) {
     const st = statusTag[r.status];
     return `<article class="pcard" style="--c:${cityColor(r.city)}">${img(r.img, r.name)}
@@ -119,6 +136,7 @@
         <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
         <h3>${rich(r.name)}</h3>
         ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+        ${r.order ? `<div class="s"><b>מה להזמין:</b><ul>${r.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul></div>` : ""}
         ${r.note ? `<span class="s">${rich(r.note)}</span>` : ""}
         ${r.hours ? `<span class="s"><b>שעות:</b> ${rich(r.hours)}</span>` : ""}
         ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
@@ -144,6 +162,7 @@
     if (!opts.compact) {
       if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
+      if (T.meals && T.meals[d.id]) body += mealsBlock(T.meals[d.id]);
       let rows = "";
       if (d.parts) {
         rows = d.parts.map((p) => `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div></li>` + p.rows.map((r) => row(r, d)).join("")).join("");

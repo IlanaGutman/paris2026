@@ -111,7 +111,7 @@ window.TRIP = {
           name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
           rows: [
             { t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
-            { t: "12:20", end: "13:20", kind: "food", what: "Terrasse Rohan (Quai des Délices), שוק וארוחת צהריים", walk: "4 דק'", pri: "גבוהה", note: "20–35 € לאדם", img: "rohan" },
+            { t: "12:20", end: "13:20", kind: "market", what: "Terrasse Rohan (Quai des Délices), שוק האוכל", walk: "4 דק'", pri: "גבוהה", note: "ארוחת הצהריים היום: La Fignette (ראו למעלה)", img: "rohan" },
             { t: "13:30", end: "13:55", kind: "market", what: "שוק Place Saint-Thomas", walk: "8 דק'", pri: "גבוהה", img: "saint-thomas" },
             { t: "14:00", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
             { t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
@@ -315,8 +315,15 @@ window.TRIP = {
       unverified: "שעת ההושבה ב-24.12",
       menuTitle: "תפריט חג (Menu de Noël), 89 € לאדם, נבדק באתר ב-13.12",
       menu: ["מנה ראשונה: אופרה של כבד אווז עם קונפי תאנים", "מנה שנייה: גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "עיקרית: תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קינוח: קפה או תה גורמה מיוחד לחג"] },
-    { city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "צהריים מהדוכנים", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
-      when: "24.12, צהריים 12:20–13:20", status: "plan", link: "https://noel.strasbourg.eu/",
+    { city: "strasbourg", name: "La Fignette", type: "ארוחת צהריים", img: "spatzle",
+      when: "24.12, צהריים", status: "plan",
+      order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
+      unverified: "כתובת, שעות ושפתוח ב-24.12" },
+    { city: "strasbourg", name: "La Cloche à Fromage", type: "חלופה לצהריים", img: "raclette",
+      when: "24.12, צהריים (חלופה ל-La Fignette)", status: "idea",
+      unverified: "כתובת, שעות ושפתוח ב-24.12" },
+    { city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
+      when: "24.12, 12:20–13:20 (ביקור בשוק)", status: "plan", link: "https://noel.strasbourg.eu/",
       note: "שוק האוכל על גדת הנהר ליד ארמון Rohan. תקציב: 20–35 € לאדם.",
       hours: "24.12: 11:30–18:00 לפי התוכנית הרשמית של העירייה, ואז סגירה סופית.", unverified: "מקור רשמי אחר כותב פתיחה ב-11:00" },
     { city: "strasbourg", name: "Le Tire-Bouchon", type: "ויינשטוב", addr: "5 Rue des Tailleurs de Pierre, Strasbourg", img: "cathedral",
@@ -338,6 +345,47 @@ window.TRIP = {
     { city: "paris", name: "ארוחת ערב ראשונה בפריז", type: "עוד לא נבחרה מסעדה", img: "opera", slot: true, when: "27.12, 20:30", status: "idea" },
     { city: "paris", name: "ארוחת ערב אחרונה", type: "עוד לא נבחרה מסעדה", img: "seine", slot: true, when: "28.12, 20:30", status: "tobook", note: "להזמין מקום." }
   ],
+
+  // צהריים וערב בכל יום: איפה אוכלים ומה להזמין
+  meals: {
+    d23: {
+      lunch: { where: "עוד לא נקבע", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55." },
+      dinner: { where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
+        note: "6 Rue du Tonnelet Rouge. לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות" }
+    },
+    d24: {
+      lunch: { where: "La Fignette", status: "plan",
+        order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
+        alt: "או La Cloche à Fromage", unverified: "כתובת, שעות ושפתוח ב-24.12" },
+      dinner: { where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
+        orderTitle: "תפריט חג (Menu de Noël), 89 € לאדם",
+        order: ["אופרה של כבד אווז עם קונפי תאנים", "גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קפה או תה גורמה מיוחד לחג"],
+        note: "5 Rue du Saumon. עוד לא הוזמן: טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי." }
+    },
+    d25: {
+      lunch: { where: "עוד לא נקבע", note: "השווקים פתוחים 10:00–20:00. בבוקר החג בתי קפה רבים סגורים." },
+      dinner: { where: "עוד לא נבחרה מסעדה", time: "19:30", status: "tobook",
+        note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש.", alt: "חלופה: Marché gourmand, פתוח עד 22:00" }
+    },
+    d26: {
+      lunch: { where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
+        alt: "או Wistub Brenner (1 Rue Turenne): צהריים 12:00–16:00 לפי לשכת התיירות, להזמין מראש", unverified: "ש-Wistub Brenner פתוח ב-26.12" },
+      dinner: { where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
+        note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
+    },
+    d27: {
+      lunch: { where: "עוד לא נקבע", note: "בבוקר: שוק נוטרדאם ב-11:00." },
+      dinner: { where: "עוד לא נבחרה מסעדה", time: "20:30", status: "idea", alt: "רעיון מהרשימה: Bouillon Chartier (בלי הזמנות)" }
+    },
+    d28: {
+      lunch: { where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
+      dinner: { where: "עוד לא נבחרה מסעדה", time: "20:30", status: "tobook", note: "ארוחת הערב האחרונה. להזמין מקום." }
+    },
+    d29: {
+      lunch: { where: "עוד לא נקבע", note: "יציאה לשדה ב-07:30, טיסה ב-11:00." },
+      dinner: { where: "בארץ", note: "נחיתה בתל אביב ב-16:30." }
+    }
+  },
 
   streets: [
     { name: "Grand'Rue", img: "grandrue" },
