@@ -343,7 +343,7 @@ window.TRIP = {
   // צהריים וערב בכל יום: איפה אוכלים ומה להזמין
   meals: {
     d23: {
-      lunch: { at: "13:30", img: "flight", where: "עוד לא נקבע", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55." },
+      lunch: { at: "13:30", img: "gare-est", where: "על הדרך: לקנות משהו ולקחת", status: "plan", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55, אז אוכלים משהו קטן בדרך מהשדה או ב-Gare de l'Est." },
       dinner: { site: "https://www.binchstub.fr/", map: "La Binchstub, 6 Rue du Tonnelet Rouge, Strasbourg", at: "20:30", img: "tarte-binchstub", where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
         note: "6 Rue du Tonnelet Rouge. לא מקבלים הזמנות בתקופת השוק, להגיע מוקדם או לחכות בתור.", unverified: "שעות" }
     },
