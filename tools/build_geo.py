@@ -1,6 +1,6 @@
 """Rebuild geo.js (coordinates + walking routes for the day maps).
 
-Usage: python3 -I tools/build_geo.py stops.json
+Usage: python3 -I tools/build_geo.py stops.json   (only the days in stops.json are rebuilt)
 stops.json: {"d24": ["<map query>", ...], ...} in timeline order, as the site computes them
 (read from the page: rows with id "dXX-stN" and their Google Maps link).
 Existing coordinates in geo.js are kept; new places are looked up on OpenStreetMap (Nominatim).
@@ -19,6 +19,7 @@ def curl_json(url):
 
 src = open(GEO, encoding="utf-8").read()
 G = json.loads(re.search(r"window\.GEO = (\{.*?\});", src, re.S).group(1))
+OLD = json.loads(re.search(r"window\.ROUTES = (\{.*?\});", src, re.S).group(1))
 stops = json.load(open(sys.argv[1], encoding="utf-8"))
 
 for q in sorted({q for qs in stops.values() for q in qs if q}):
@@ -29,7 +30,7 @@ for q in sorted({q for qs in stops.values() for q in qs if q}):
     time.sleep(1.1)
 
 def city(p): return min(CC, key=lambda c: (p[0]-CC[c][0])**2 + (p[1]-CC[c][1])**2)
-routes = {}
+routes = dict(OLD)  # days not in stops.json keep their saved route
 for d, qs in stops.items():
     qs = [q for q in qs if q in G]
     if not qs: continue

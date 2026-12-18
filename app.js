@@ -100,8 +100,8 @@
 
   /* ---------- Pieces ---------- */
   const priTag = { "חובה": "must", "גבוהה": "high" };
-  const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"] };
-  const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל" };
+  const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"], opt: ["opt", "רשות"] };
+  const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל", walk: "הליכה", photo: "צילום" };
 
   function row(r, d) {
     let isNow = false;
@@ -113,6 +113,10 @@
     const tags = [
       st ? `<span class="tag ${st[0]}">${st[1]}</span>` : "",
       r.pri ? `<span class="tag ${priTag[r.pri] || ""}">${esc(r.pri)}</span>` : "",
+      r.mk ? `<span class="tag mk">🎄 שוק ${r.mk} מתוך 6</span>` : "",
+      r.extra ? `<span class="tag">🎠 אטרקציה, לא אחד מששת השווקים</span>` : "",
+      r.night ? `<span class="tag night">🌙 ביקור בחושך</span>` : "",
+      r.dur ? `<span class="tag">⏱️ ${esc(r.dur)}</span>` : "",
       r.show ? `<span class="tag show">מופע אור</span>` : "",
       r.walk ? `<span class="tag">🚶 ${esc(r.walk)}</span>` : "",
       r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""
@@ -124,6 +128,7 @@
         ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
         ${r.note ? pts([r.note], "nts") : ""}
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
+        ${r.photo ? `<div class="photo-tip">📷 ${rich(r.photo)}</div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
         ${r.map || r.tel || r.site ? `<div class="links">${pin(r.map)}${web(r.site)}${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}</div>` : ""}
@@ -176,7 +181,10 @@
   }
   const tagId = (html, id) => (id ? html.replace("<li", `<li id="${id}"`) : html);
 
+  const LIVE = {}, RID = {};
   function withMeals(rows, d, from, to, S) {
+    const LV = (LIVE[d.id] = LIVE[d.id] || []);
+    const rid = () => `${d.id}-r${(RID[d.id] = (RID[d.id] || 0) + 1)}`;
     const m = (T.meals || {})[d.id] || {};
     const ms = ["lunch", "dinner"].filter((k) => m[k] && m[k].at >= from && m[k].at < to)
       .map((k) => ({ k, m: m[k] })).sort((a, b) => a.m.at.localeCompare(b.m.at));
@@ -185,13 +193,18 @@
     const flush = (t) => { while (ms.length && (t === null || ms[0].m.at < t)) {
       const x = ms.shift();
       const sid = addStop(S, d, x.m.map, { t: x.m.time || x.m.at, kind: x.k, label: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, note: x.m.note, site: x.m.site });
-      out += tagId(`<li class="meal-row">${mealBox(x.k, x.m)}</li>`, sid); if (x.m.map) pts.push(x.m.map);
+      const aid = sid || rid();
+      LV.push({ key: x.k + "@" + x.m.at, t: x.m.at, end: (x.m.time || "").split("–")[1] || "", what: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, map: x.m.map, anchor: aid });
+      out += tagId(`<li class="meal-row">${mealBox(x.k, x.m)}</li>`, aid); if (x.m.map) pts.push(x.m.map);
     } };
     rows.forEach((r) => {
       flush(r.t || "99:99");
-      const sid = r.map && r.kind !== "transport" ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: r.kind, label: r.what, note: r.note, site: r.site }) : "";
-      out += tagId(row(r, d), sid);
-      if (r.map && r.kind !== "transport") pts.push(r.map);
+      const sk = r.stopKind || r.kind;
+      const sid = r.map && sk !== "transport" || r.stopKind ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: sk, label: r.what, note: r.note, site: r.site }) : "";
+      const aid = sid || rid();
+      if (d.live && r.t) LV.push({ key: r.t + "|" + r.what, t: r.t, end: r.end || "", what: r.what, map: r.map, opt: r.status === "opt", anchor: aid });
+      out += tagId(row(r, d), aid);
+      if (r.map && (sk !== "transport" || r.stopKind)) pts.push(r.map);
     });
     flush(null);
     return { html: out, pts };
@@ -224,6 +237,7 @@
       <h3>🗺️ המסלול של היום</h3>
       <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
       <div class="dm-map" id="map-${d.id}"></div>
+      ${d.live ? `<div class="dm-legend">${[["sight", "אטרקציה"], ["market", "שוק"], ["food", "אוכל"], ["stay", "לינה"], ["transport", "תחבורה"], ["photo", "צילום"]].map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""}
       <div class="dm-detail" hidden></div>
       <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
       ${off.length ? `<p class="hint">לא על המפה: ${off.map((x) => rich(x.label)).join(", ")}</p>` : ""}
@@ -268,7 +282,10 @@
       const map = LF.map(el, { scrollWheelZoom: false, tap: true });
       LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
       const col = getComputedStyle(box.closest(".day") || box).getPropertyValue("--c").trim() || "#b3282d";
-      const r = ROUTES[id];
+      // Saved walking routes: "d25" and variants like "d25-B" (dinner choice); use the one made for exactly these stops
+      const inC0 = on.filter((x) => !ROUTES[id] || !ROUTES[id].city || near(G[x.map], ROUTES[id].city));
+      const seq0 = inC0.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]).join("|");
+      const r = Object.keys(ROUTES).filter((k) => k === id || k.startsWith(id + "-")).map((k) => ROUTES[k]).find((x) => x.stops && x.stops.join("|") === seq0) || ROUTES[id];
       // The saved walking route is used only if it was made for exactly these stops;
       // otherwise (the schedule changed) draw straight lines between the stops in order.
       const inCity = on.filter((x) => !r || !r.city || near(G[x.map], r.city));
@@ -282,7 +299,7 @@
       on.forEach((x) => (byPlace[x.map] = byPlace[x.map] || []).push(x));
       Object.values(byPlace).forEach((g) => {
         const lbl = g.map((x) => x.n).join("·"), w = Math.max(28, 10 + lbl.length * 8);
-        const m = LF.marker(G[g[0].map], { icon: LF.divIcon({ className: "dm-pin", html: `<span style="width:${w}px">${lbl}</span>`, iconSize: [w, 28], iconAnchor: [w / 2, 14] }), title: g.map((x) => x.label).join(" / ") });
+        const m = LF.marker(G[g[0].map], { icon: LF.divIcon({ className: "dm-pin k-" + (g[0].kind || "sight"), html: `<span style="width:${w}px">${lbl}</span>`, iconSize: [w, 28], iconAnchor: [w / 2, 14] }), title: g.map((x) => x.label).join(" / ") });
         let k = 0;
         m.on("click", () => { openStop(box, g[k % g.length].id); k++; });
         m.addTo(map); g.forEach((x) => (markers[x.id] = m));
@@ -306,6 +323,129 @@
     det.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
+  /* ---------- Dinner choice (saved per device) ---------- */
+  const dinnerSel = store.get("dinner");
+  function dinnerOpt(d) {
+    const id = dinnerSel[d.id] || d.dinner.def;
+    return d.dinner.options.find((o) => o.id === id) || d.dinner.options[0];
+  }
+  const ul = (a) => (a && a.length ? `<ul>${a.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : "");
+  function dinnerPicker(d) {
+    const cur = dinnerOpt(d).id;
+    const card = (o) => {
+      const st = statusTag[o.status];
+      return `<article class="dn${o.id === cur ? " on" : ""}">
+        ${img(o.img, o.title, "dn-img")}
+        <div class="in">
+          <span class="when">אפשרות ${esc(o.label)} · ${ltr(o.time)}</span>
+          <h3>${rich(o.title)}</h3>
+          <div class="s">📍 ${rich(o.where)}</div>
+          ${o.swap ? `<div class="dn-swap">⚠️ ${rich(o.swap)}</div>` : ""}
+          ${ul(o.desc)}
+          ${o.dishes ? `<details class="menu"><summary>מנות ומחירים (תפריט החג)</summary>${ul(o.dishes)}</details>` : ""}
+          <div class="dn-pc"><div><b>✅ יתרונות</b>${ul(o.pros)}</div><div><b>⚠️ חסרונות</b>${ul(o.cons)}</div></div>
+          <div class="s"><b>תקציב:</b> ${rich(o.budget)}</div>
+          ${o.book ? `<div class="s"><b>הזמנה:</b> ${rich(o.book)}</div>` : ""}
+          ${o.alt ? `<div class="meal-alt">${rich(o.alt)}</div>` : ""}
+          <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${o.unverified ? `<span class="tag warn">לא אומת: ${rich(o.unverified)}</span>` : ""}</div>
+          <div class="acts">${o.tel ? `<a class="lnk" href="tel:${esc(o.tel)}">📞 להתקשר</a>` : ""}${web(o.site)}${o.link ? `<a class="lnk" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel)}</a>` : ""}</div>
+          <button type="button" class="btn dn-pick" data-dinner="${d.id}:${o.id}" ${o.id === cur ? "disabled" : ""}>${o.id === cur ? "✓ האפשרות שנבחרה" : "לבחור באפשרות הזו"}</button>
+        </div></article>`;
+    };
+    return `<section class="dinner-pick"><h3>🍽️ ארוחת הערב: בוחרים אחת משתי אפשרויות</h3>
+      <p class="hint">רק האפשרות שנבחרה מופיעה בלו"ז, במפה ובמסלול. הבחירה נשמרת במכשיר הזה. שום דבר לא מוזמן אוטומטית.</p>
+      <div class="dn-grid">${d.dinner.options.map(card).join("")}</div></section>`;
+  }
+
+  /* ---------- Extra sections of a detailed day ---------- */
+  function dayExtras(d) {
+    let h = "";
+    const sel = d.dinner ? dinnerOpt(d).id : null;
+    if (d.routes) {
+      const rs = d.routes.filter((r) => !r.opt || r.opt === sel);
+      h += `<section class="xsec"><h3>🚶 מסלולי הליכה ב-Google Maps</h3>
+        <p class="hint">מרחק וזמן הליכה לפי מסלול הולכי רגל של OpenStreetMap, בלי העצירות עצמן.</p>
+        <ol class="rts">${rs.map((r) => `<li>${routeLink(r.stops, r.name)}${r.km ? `<span class="rt-m">${ltr(r.km + " ק\"מ")} · כ-${ltr(r.min + " דק'")} הליכה</span>` : ""}
+          <div class="rt-s">${r.stops.map((q) => esc(q.replace(/, Colmar$/, "").replace(/^(.*?), \d.*$/, "$1"))).join(" ← ")}</div></li>`).join("")}</ol></section>`;
+    }
+    if (d.streets) {
+      const st = d.streets;
+      h += `<section class="xsec"><h3>📸 ${esc(st.title)}</h3>
+        <div class="ph-times">${st.times.map(([a, b]) => `<span><b>${esc(a)}</b> ${ltr(b)}</span>`).join("")}</div>
+        <div class="streets">${st.list.map((x) => `<article class="street">${img(x.img, x.name)}
+          <div class="in"><h4>${ltr(x.name)}</h4><p>${rich(x.what)}</p><div class="s">🕒 ${rich(x.when)}</div>${pin(x.map)}</div></article>`).join("")}</div></section>`;
+    }
+    if (d.taste) {
+      const tz = d.taste, done = store.get("taste");
+      const n = tz.list.filter((f) => done[d.id + ":" + f.id]).length;
+      h += `<section class="xsec"><h3>🥨 ${esc(tz.title)} <span class="tag" style="background:var(--surface)">טעמנו ${n} מתוך ${tz.list.length}</span></h3>
+        <div class="phrase"><b>להזמנה בלי חזיר:</b><p dir="ltr" lang="fr">${esc(tz.phrase.fr)}</p><p>${esc(tz.phrase.he)}</p></div>
+        <div class="taste">${tz.list.map((f) => { const k = d.id + ":" + f.id; return `<label class="tst${done[k] ? " done" : ""}">
+          ${f.img ? img(f.img, f.fr) : `<span class="tst-e">${f.emoji || "🍽️"}</span>`}
+          <span class="tst-t"><b dir="ltr">${esc(f.fr)}</b><span>${rich(f.he)}</span></span>
+          <input type="checkbox" data-taste="${esc(k)}" ${done[k] ? "checked" : ""} aria-label="טעמנו"></label>`; }).join("")}</div>
+        <h4 class="sub4">איפה לטעום</h4><ul class="where">${tz.where.map(([a, b]) => `<li><b dir="ltr">${esc(a)}</b>: ${rich(b)}</li>`).join("")}</ul></section>`;
+    }
+    if (d.mkSum) {
+      h += `<section class="xsec"><h3>🎄 סיכום השווקים של היום</h3>
+        <p class="hint">ששת השווקים הרשמיים, ובנפרד Noël Féérique, שהוא אזור אטרקציות ולא שוק.</p>
+        <div class="tbl-wrap"><table class="mksum"><thead><tr><th>#</th><th>שוק</th><th>שעות 25.12</th><th>מתי אנחנו שם</th><th>סה"כ</th><th>מה יש</th></tr></thead>
+        <tbody>${d.mkSum.map((m) => `<tr class="${m.extra ? "extra" : ""}"><td>${m.extra ? "🎠" : `<b class="mk-n">${m.mk}</b>`}</td>
+          <td><b>${ltr(m.name)}</b>${m.place ? `<div class="s">${ltr(m.place)}</div>` : ""}${m.extra ? `<div class="s">אטרקציה, לא שוק רשמי</div>` : ""}</td>
+          <td>${ltr(m.hours)}</td><td>${m.visits.map((v) => `<div>${rich(v)}</div>`).join("")}</td><td>${rich(m.total)}</td><td>${rich(m.what)}</td></tr>`).join("")}</tbody></table></div></section>`;
+    }
+    const todos = T.todos.filter((t) => t.day === d.id);
+    if (todos.length) {
+      h += `<section class="xsec todos"><h3>✅ להכין לפני ${esc(d.date)}</h3>${todos.map((t) => `
+        <div class="todo${todoState[t.id] ? " done" : ""}"><input type="checkbox" id="tdd-${t.id}" data-todo="${t.id}" ${todoState[t.id] ? "checked" : ""}>
+        <label for="tdd-${t.id}">${rich(t.text)}</label>${t.due ? `<span class="due">${ltr("עד " + t.due)}</span>` : ""}</div>`).join("")}
+        <p class="hint">אותן משימות מופיעות גם ברשימה הכללית בעמוד "כל הימים". הסימון נשמר במכשיר הזה.</p></section>`;
+    }
+    return h;
+  }
+
+  /* ---------- "What now?" live view (France time) ---------- */
+  const liveState = store.get("live");
+  function liveClock() {
+    const q = new URLSearchParams(location.search).get("now"); // for testing: ?now=25.12T14:10
+    if (q && /^\d\d\.\d\dT\d\d:\d\d$/.test(q)) { const [dm, hm] = q.split("T"); return { dm, min: toMin(hm) }; }
+    const n = parisNow(); return { dm: n.year === "2026" ? n.dm : "", min: n.min };
+  }
+  const navUrl = (q) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(q)}`;
+  const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} שע' ${m % 60 ? (m % 60) + " דק'" : ""}` : `${m} דק'`);
+  function liveHtml(d) {
+    const L0 = (LIVE[d.id] || []).filter((x) => x.t).slice().sort((a, b) => a.t.localeCompare(b.t));
+    const st = (x) => liveState[d.id + "|" + x.key];
+    const open = L0.filter((x) => !st(x));
+    const c = liveClock(), today = c.dm === d.date;
+    const [dd, mm] = d.date.split(".").map(Number), [cd, cm] = (c.dm || "00.00").split(".").map(Number);
+    const after = c.dm && (cm > mm || (cm === mm && cd > dd));
+    let cur = null, next = null;
+    if (today) {
+      cur = open.find((x) => toMin(x.t) <= c.min && c.min < toMin(x.end || x.t) + (x.end ? 0 : 30)) || null;
+      next = open.find((x) => toMin(x.t) > c.min && x !== cur) || null;
+      if (!cur && !next) next = null;
+    } else if (!after) next = open[0] || null;
+    const target = [next, ...open.slice(next ? open.indexOf(next) + 1 : 0)].find((x) => x && x.map) || (cur && cur.map ? cur : null);
+    const dn = d.dinner ? dinnerOpt(d) : null;
+    const item = (x, lbl) => x ? `<div class="lv-item"><span class="lv-lbl">${lbl}</span>
+        <a href="#${x.anchor}" data-jump="${x.anchor}"><b>${ltr(x.t + (x.end ? "–" + x.end : ""))}</b> ${rich(x.what)}</a>
+        <div class="lv-acts"><button type="button" data-live="${d.id}|${esc(x.key)}|done">✓ בוצע</button>${x.opt ? `<button type="button" data-live="${d.id}|${esc(x.key)}|skip">⏭ דילוג</button>` : ""}</div></div>` : "";
+    const head = today ? `עכשיו ${ltr(String(Math.floor(c.min / 60)).padStart(2, "0") + ":" + String(c.min % 60).padStart(2, "0"))} בצרפת`
+      : after ? "היום הזה כבר עבר" : `המצב החי יפעל ב-${esc(d.date)} לפי שעון צרפת. בינתיים: תחילת היום`;
+    const left = today && next ? `<div class="lv-left">⏳ עוד ${ltr(dur(toMin(next.t) - c.min))} לפעילות הבאה</div>` : "";
+    const rest = open.filter((x) => x !== cur && x !== next && (!today || toMin(x.end || x.t) > c.min));
+    const doneL = L0.filter((x) => st(x));
+    return `<div class="lv-h"><h3>📍 מה עכשיו?</h3><span>${head}</span></div>
+      ${target ? `<a class="btn lv-nav" href="${navUrl(target.map)}" target="_blank" rel="noopener">🧭 נווט ליעד הבא: ${rich(target.what)}</a>
+        <p class="lv-hint">נפתח ב-Google Maps, שמחשב את הדרך מהמיקום הנוכחי שלך. האתר עצמו לא מבקש גישה למיקום.</p>` : ""}
+      ${item(cur, "עכשיו")}${item(next, "הבא")}${left}
+      ${!cur && !next && today ? `<p>אין עוד פעילויות פתוחות להיום ✨</p>` : ""}
+      ${dn ? `<div class="lv-dn">🍽️ ארוחת הערב שנבחרה: <b>${rich(dn.title)}</b> (${ltr(dn.time)})</div>` : ""}
+      ${rest.length ? `<details class="lv-rest"><summary>עוד ${rest.length} פעילויות להיום</summary><ol>${rest.map((x) => `<li><a href="#${x.anchor}" data-jump="${x.anchor}">${ltr(x.t)} ${rich(x.what)}</a>${x.opt ? ` <span class="tag opt">רשות</span>` : ""}</li>`).join("")}</ol></details>` : ""}
+      ${doneL.length ? `<details class="lv-rest"><summary>בוצע או דולג: ${doneL.length}</summary><ol>${doneL.map((x) => `<li>${st(x) === "skip" ? "⏭" : "✓"} ${ltr(x.t)} ${rich(x.what)} <button type="button" class="lv-undo" data-live="${d.id}|${esc(x.key)}|undo">ביטול</button></li>`).join("")}</ol></details>` : ""}`;
+  }
+
   function dayHead(d, link) {
     const cities = [d.city, d.city2].filter(Boolean).map((c) => C[c].name).join(" ← ");
     const inner = `
@@ -325,11 +465,14 @@
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
       let rows = "";
       const S = (STOPS[d.id] = []);
+      LIVE[d.id] = []; RID[d.id] = 0;
       if (d.parts) {
         rows = d.parts.map((p, i) => {
           const [from, to] = p.range.split("–");
-          const w = withMeals(p.rows, d, from, i === d.parts.length - 1 ? "99:99" : to, S);
-          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` + w.html;
+          const prow = p.dinner ? dinnerOpt(d).rows : p.rows;
+          const w = withMeals(prow, d, from, i === d.parts.length - 1 ? "99:99" : to, S);
+          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` +
+            (p.dinner ? `<li class="dn-li">${dinnerPicker(d)}</li>` : "") + w.html;
         }).join("");
       } else {
         const w = withMeals(d.items, d, "00:00", "99:99", S);
@@ -339,8 +482,10 @@
       body += `<ol class="rows">${rows}</ol>`;
       if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
       body += dayMapBox(d, S);
+      body += dayExtras(d);
     }
-    return `<article class="day" id="${d.id}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${body}</article>`;
+    const live = !opts.compact && d.live ? `<section class="live" data-live="${d.id}">${liveHtml(d)}</section>` : "";
+    return `<article class="day" id="${d.id}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${live}${body}</article>`;
   }
 
   function todosCard() {
@@ -521,11 +666,40 @@
     </article>`;
   }
 
-  function viewFood(key) {
+  /* ---------- Must-taste dishes ---------- */
+  const PORK = { no: ["ok", "בלי חזיר"], yes: ["warn", "יש חזיר"], usually: ["warn", "בדרך כלל עם חזיר"], varies: ["maybe", "תלוי בגרסה"] };
+  function dishCard(f, i) {
+    const tasted = store.get("dishes");
+    const pk = PORK[f.pork] || null;
+    const best = (f.best || []).map((b) => `<li><b>${rich(b.name)}</b>${b.addr ? ` <span class="s">· ${rich(b.addr)}</span>` : ""}${b.why ? `<div class="s">${rich(b.why)}</div>` : ""}
+        <div class="dish-act">${pin(b.name + (b.addr ? ", " + b.addr : ""))}${b.src ? `<a href="${esc(b.src)}" target="_blank" rel="noopener">מקור</a>` : ""}</div></li>`).join("");
+    return `<article class="dish" style="--c:${C[f.city].color}">
+      ${f.img ? img(f.img, f.name, "dish-img") : ""}
+      <div class="in">
+        <div class="dish-h"><span class="dish-n">${i + 1}</span><div><h3>${esc(f.he)}</h3><span class="when">${ltr(f.name)}</span></div></div>
+        ${pts([f.what, kv("עונה", f.season)], "s")}
+        ${pk ? `<div class="dish-pork ${pk[0]}">🐖 ${esc(pk[1])}${f.porkNote ? `: ${rich(f.porkNote)}` : ""}</div>` : ""}
+        ${best ? `<div class="dish-best"><h4>📍 איפה הכי טוב לטעום</h4><ul>${best}</ul></div>` : ""}
+        <label class="chk"><input type="checkbox" data-dish="${esc(f.id)}" ${tasted[f.id] ? "checked" : ""}> טעמנו</label>
+      </div></article>`;
+  }
+  function viewDishes(key) {
+    const list = (T.dishes || []).filter((f) => f.city === key);
+    const tasted = store.get("dishes");
+    const n = list.filter((f) => tasted[f.id]).length;
+    return `<h2 class="sect">🥨 מאכלים שחייב לטעום ב${esc(C[key].name)} <span class="tag" style="background:var(--surface)">טעמנו ${n} מתוך ${list.length}</span></h2>
+      <p class="hint">מסודר מהחשוב ביותר לפחות, לפי מה שמדריכי אוכל ולשכות התיירות ממליצים. לכל מאכל: מה זה, אם יש בו חזיר, ואיפה הכי ממליצים לטעום אותו (כשיש מקור שממליץ על מקום). את "טעמנו" אפשר לסמן, והסימון נשמר במכשיר הזה.</p>
+      <div class="dishes">${list.map(dishCard).join("")}</div>`;
+  }
+
+  function viewFood(key, mode) {
     key = C[key] ? key : "strasbourg";
     const c = C[key];
+    const dishes = mode === "dishes";
     const chips = `<div class="chips">${Object.entries(C).map(([k, x]) =>
-      `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#food/${k}">${esc(x.name)}</a>`).join("")}</div>`;
+      `<a class="chip txt${k === key ? " on" : ""}" style="--c:${x.color}" href="#food/${k}${dishes ? "/dishes" : ""}">${esc(x.name)}</a>`).join("")}</div>
+      <div class="seg"><a class="${dishes ? "" : "on"}" href="#food/${key}">🍽️ מסעדות</a><a class="${dishes ? "on" : ""}" href="#food/${key}/dishes">🥨 מאכלים שחייב לטעום</a></div>`;
+    if (dishes) return chips + viewDishes(key);
     const all = T.restaurants.filter((r) => r.city === key);
     const sched = all.filter((r) => r.when);
     const extra = all.filter((r) => !r.when);
@@ -612,14 +786,14 @@
 
   /* ---------- Router ---------- */
   function render() {
-    const [tab, sub] = (location.hash.slice(1) || "days").split("/");
+    const [tab, sub, sub2] = (location.hash.slice(1) || "days").split("/");
     const active = TABS.some(([k]) => k === tab) ? tab : "days";
     $("tabs").innerHTML = TABS.map(([k, n]) => `<a href="#${k}"${k === active ? ' aria-current="page"' : ""}>${n}</a>`).join("");
     const v = $("view");
     if (active === "days") v.innerHTML = viewDays(dayById(sub) ? sub : "");
     else if (C[active]) v.innerHTML = viewCity(active);
     else if (active === "markets") v.innerHTML = viewMarkets(sub);
-    else if (active === "food") v.innerHTML = viewFood(sub);
+    else if (active === "food") v.innerHTML = viewFood(sub, sub2);
     else if (active === "stay") v.innerHTML = viewStay();
     else if (active === "weather") v.innerHTML = viewWeather();
     else if (active === "pack") v.innerHTML = viewPack();
@@ -635,6 +809,32 @@
     const nav = document.querySelector("nav.tabs");
     const top = $("view").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
     if (window.scrollY > top) window.scrollTo({ top });
+  });
+
+  // 25.12: dinner choice, live view, tasting checklist
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dinner]");
+    if (b) { const [day, id] = b.dataset.dinner.split(":"); dinnerSel[day] = id; keepScroll(() => store.set("dinner", dinnerSel)); return; }
+    const lv = e.target.closest("[data-live]");
+    if (lv && lv.tagName === "BUTTON") {
+      const parts = lv.dataset.live.split("|"), act = parts.pop(), key = parts.join("|");
+      if (act === "undo") delete liveState[key]; else liveState[key] = act;
+      keepScroll(() => store.set("live", liveState));
+    }
+  });
+  $("view").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-taste]"); if (!c) return;
+    const d = store.get("taste"); if (c.checked) d[c.dataset.taste] = 1; else delete d[c.dataset.taste];
+    keepScroll(() => store.set("taste", d));
+  });
+  // Refresh the live box every minute
+  setInterval(() => { document.querySelectorAll("section.live[data-live]").forEach((el) => { const d = dayById(el.dataset.live); if (d) el.innerHTML = liveHtml(d); }); }, 60000);
+
+  // Must-taste dishes: "tasted" checkbox
+  $("view").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-dish]"); if (!c) return;
+    const d = store.get("dishes"); if (c.checked) d[c.dataset.dish] = 1; else delete d[c.dataset.dish];
+    keepScroll(() => store.set("dishes", d));
   });
 
   // Packing: check items, add your own, delete your own

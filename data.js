@@ -48,7 +48,18 @@ window.TRIP = {
     { id: "cocottes", text: "להזמין שולחן לשניים ב-Le Bistrot des Cocottes ל-24.12 ב-19:15 (טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי)", due: "15.12" },
     { id: "cocottes-menu", text: "לוודא מול המסעדה את תפריט החג והמחיר (באתר ב-13.12: 89 € לאדם)", due: "15.12" },
     { id: "dinner23", text: "להחליט על ארוחת ערב ב-23.12 (רעיון: La Binchstub)" },
-    { id: "dinner25", text: "להזמין ארוחת ערב ל-25.12 בקולמר", due: "10.12" },
+    { id: "c25-luggage", day: "d25", text: "לאשר מול Grand Hôtel Bristol שאפשר להשאיר מזוודות לפני הצ'ק-אין (25.12 ב-08:05)", due: "22.12" },
+    { id: "c25-checkin", day: "d25", text: "לאשר מול המלון צ'ק-אין מאוחר ב-25.12 (21:30–22:00)", due: "22.12" },
+    { id: "c25-lunch", day: "d25", text: "לאשר ש-La Cour des Anges פתוחה ב-25.12 בצהריים ולהזמין שולחן לשניים ל-12:50 (טל' 03 89 24 98 02)", due: "22.12" },
+    { id: "dinner25", day: "d25", text: "להחליט על ארוחת הערב ב-25.12: שוק הגורמה או מסעדה (Brasserie L'Auberge)", due: "21.12" },
+    { id: "c25-dinner-book", day: "d25", text: "אם בוחרים מסעדה: להזמין שולחן לשניים ל-20:15 ב-Brasserie L'Auberge (reservation@grand-hotel-bristol.com או 03 89 23 59 59, נדרשת ערבות בכרטיס)", due: "22.12" },
+    { id: "c25-xmas-menu", day: "d25", text: "לבדוק אם המסעדות של 25.12 מגישות רק תפריט חג", due: "22.12" },
+    { id: "c25-nopork", day: "d25", text: "לוודא מול המסעדות אילו מנות אפשר להכין בלי חזיר", due: "23.12" },
+    { id: "c25-stmartin", day: "d25", text: "לוודא את שעות הביקור ב-Saint-Martin ב-25.12 (לפי האתר: פתוח 10:00–19:00, מיסה 11:00–12:30)", due: "23.12" },
+    { id: "c25-markets", day: "d25", text: "לוודא שוב את שעות השווקים בקולמר ב-25.12 (מתוכנן 10:00–20:00, גורמה 11:00–22:00)", due: "23.12" },
+    { id: "c25-wheel", day: "d25", text: "לוודא את שעות הגלגל הענק והמחיר (לפי האתר: 11:00–22:00, מבוגר 10 €)", due: "23.12" },
+    { id: "c25-breakfast", day: "d25", text: "לקנות ב-24.12 בערב בשטרסבורג ארוחת בוקר ל-25.12", due: "24.12" },
+    { id: "c25-weather", day: "d25", text: "לבדוק תחזית לקולמר ל-25.12: גשם ושלג", due: "24.12" },
     { id: "insurance", text: "ביטוח נסיעות" },
     { id: "clothes", text: "להכין בגדים חמים ונעליים עמידות למים: מעיל, שכבה תרמית, כפפות, כובע, צעיף, מטרייה" },
     { id: "breakfast", text: "לבדוק אם ארוחת הבוקר כלולה בהזמנה ב-Mercure Strasbourg Centre", due: "20.12" },
@@ -136,15 +147,160 @@ window.TRIP = {
       ]
     },
     {
-      id: "d25", n: "25", date: "25.12", weekday: "שישי", city: "colmar",
-      title: "מעבר לקולמר, השווקים פתוחים בחג",
-      note: "קולמר פתוחה ב-25.12, שטרסבורג כבר סגורה.",
-      items: [
-        { map: "Gare de Strasbourg", t: "07:21", end: "07:57", kind: "transport", status: "booked", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית. לצאת מהמלון בסביבות 06:55.", img: "sxb-gare" },
-        { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:05", kind: "stay", status: "booked", what: "השארת מזוודות: Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת. לוודא שאפשר להשאיר מזוודות לפני הצ'ק-אין.", img: "colmar-gare" },
-        { map: "Quai de la Poissonnerie, Colmar", t: "08:45", kind: "sight", status: "plan", what: "Petite Venise", place: "Quai de la Poissonnerie", note: "הליכה לאורך התעלה לפני שהדוכנים נפתחים ב-10:00, כשהרחובות עוד ריקים. בבוקר חג המולד בתי קפה רבים סגורים, אז כדאי לאכול משהו לפני היציאה.", hours: "אזור פתוח, בלי שעות", img: "colmar" },
-        { map: "Place des Dominicains, Colmar", t: "10:00", kind: "market", status: "plan", what: "שווקי קולמר: Dominicains ו-Ancienne Douane", place: "Place des Dominicains", hours: "25.12: 10:00–20:00", note: "קולמר היא החריגה באלזס: פתוח ב-25.12. Dominicains פתוח עד 29.12 לפי עמוד השוק הרשמי (הטענה שהוא נסגר ב-23.12 נבעה מטעות בקריאה).", img: "dominicains" },
-        { map: "Koïfhus, Colmar", t: "16:30", kind: "market", status: "plan", what: "השוק המקורה ב-Koïfhus ו-Place Jeanne d'Arc", note: "אומנים מקומיים בבניין המכס הישן, מוצרי אזור ב-Jeanne d'Arc.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
+      id: "d25", n: "25", date: "25.12", weekday: "שישי", city: "colmar", live: true,
+      title: "קולמר בחג המולד – עיר עתיקה, שווקי כריסמס, תעלות ותאורת חג",
+      note: "קולמר פתוחה ב-25.12 (שטרסבורג כבר סגורה). כל ששת השווקים פתוחים 10:00–20:00 לפי עמוד השעות הרשמי ועמודי השווקים, השוק הגורמה והגלגל הענק 11:00–22:00. שקיעה בסביבות 16:40.",
+      facts: ["🏨 Grand Hôtel Bristol, ‏7 Place de la Gare, מול התחנה", "🚆 TER ‏07:21 ← 07:57, הוזמן", "🎄 שווקים 10:00–20:00", "🍴 שוק גורמה וגלגל ענק 11:00–22:00", "🎠 Place Rapp ‏12:00–20:00", "🌅 שקיעה ~16:40"],
+      alert: "Musée Unterlinden סגור ב-25.12 ולכן לא בתכנית. Maison des Têtes לא נכלל. מיסת חג המולד ב-Saint-Martin היא 11:00–12:30, והביקור שלנו ב-14:05, אחרי המיסה.",
+      parts: [
+        {
+          name: "חלק א'", range: "06:15–10:00", title: "מעבר לקולמר והעיר העתיקה באור יום",
+          rows: [
+            { t: "06:15", end: "06:40", kind: "stay", status: "plan", dur: "25 דק'", what: "התארגנות וצ'ק-אאוט ב-Mercure Strasbourg Centre", note: "המזוודות ארוזות מהערב.", img: "strasbourg" },
+            { t: "06:40", end: "07:00", kind: "walk", status: "plan", dur: "20 דק'", what: "הליכה לתחנת הרכבת Gare de Strasbourg", img: "sxb-gare" },
+            { map: "Gare de Colmar", stopKind: "transport", t: "07:21", end: "07:57", kind: "transport", status: "booked", dur: "36 דק'", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית (בלי מקומות מסומנים).", img: "tgv" },
+            { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:05", end: "08:20", kind: "stay", status: "booked", dur: "15 דק'", walk: "2 דק' (מול התחנה)", what: "השארת מזוודות ב-Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת.", unverified: "שאפשר להשאיר מזוודות לפני הצ'ק-אין, לאשר מול המלון", img: "colmar-gare" },
+            { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:20", end: "08:45", kind: "food", status: "plan", dur: "25 דק'", what: "ארוחת בוקר קלה", note: "לקנות את ארוחת הבוקר ערב קודם בשטרסבורג: בבוקר חג המולד רוב המאפיות ובתי הקפה סגורים.", img: "bretzel" },
+            { t: "08:45", end: "09:00", kind: "walk", status: "plan", dur: "15 דק'", what: "הליכה מהמלון לעיר העתיקה", note: "דרך Avenue de la République ו-Rue de Turenne, כ-1.3 ק\"מ (כ-17 דק' לפי מסלול הולכי רגל)." },
+            { map: "Petite Venise, Colmar", t: "09:00", end: "09:30", kind: "sight", status: "plan", pri: "חובה", dur: "30 דק'", what: "La Petite Venise", place: "התעלות ו-Rue de Turenne",
+              notesTitle: "מה עושים", notes: ["הליכה לאורך התעלות", "בתי העץ הצבעוניים (קולומבאז')", "הסמטאות מסביב לפני שהשווקים נפתחים"],
+              photo: "הגשר ב-Rue de Turenne: התצפית הקלאסית על התעלה. בבוקר כמעט אין אנשים.", hours: "אזור פתוח, בלי שעות", img: "turenne" },
+            { map: "Quai de la Poissonnerie, Colmar", t: "09:35", end: "10:00", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", walk: "3 דק'", what: "Quai de la Poissonnerie", place: "רובע הדייגים",
+              notesTitle: "מה עושים", notes: ["בתי הדייגים הצבעוניים", "השתקפויות במים", "Marché Couvert מבחוץ", "הליכה לאורך התעלה"],
+              photo: "ההשתקפויות של הבתים בתעלה, בעיקר מהגדה שמול הבתים.", hours: "אזור פתוח, בלי שעות", img: "poissonnerie" }
+          ]
+        },
+        {
+          name: "חלק ב'", range: "10:05–14:00", title: "שווקי כריסמס וארוחת צהריים",
+          rows: [
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007624_marche-de-noel-des-enfants-petite-venise-colmar", map: "Place des Six Montagnes Noires, Colmar", t: "10:05", end: "10:40", kind: "market", mk: 1, status: "plan", pri: "חובה", dur: "35 דק'", walk: "4 דק'", what: "שוק Petite Venise", place: "Place des Six Montagnes Noires",
+              notesTitle: "מה עושים", notes: ["בקתות צבעוניות, קישוטים וקרוסלה, אווירה משפחתית", "לטעום מיץ תפוחים חם ומתובל", "חוזרים לכאן בחושך (17:00 בערך)"], hours: "25.12: 10:00–20:00", img: "six-montagnes" },
+            { map: "Maison Pfister, 11 Rue des Marchands, Colmar", t: "10:50", end: "11:15", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", walk: "8 דק', דרך Rue des Tanneurs", what: "Maison Pfister ו-Rue des Marchands", place: "11 Rue des Marchands",
+              notesTitle: "מה עושים", notes: ["Maison Pfister, בית רנסנס משנת 1537: מרפסת עץ מגולפת וחזית מצוירת", "Maison Schongauer והבתים ההיסטוריים מסביב", "הליכה ב-Rue des Marchands המקושט"],
+              photo: "Maison Pfister מהפינה של Rue Mercière, כך רואים את המרפסת ואת המגדל.", hours: "מבחוץ בלבד", img: "pfister" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007623_marche-de-noel-place-des-dominicains-colmar", map: "Place des Dominicains, Colmar", t: "11:20", end: "12:00", kind: "market", mk: 2, status: "plan", pri: "חובה", dur: "40 דק'", walk: "5 דק'", what: "שוק Place des Dominicains", place: "Place des Dominicains",
+              notesTitle: "מה עושים", notes: ["אחד השווקים החשובים בקולמר, כ-60 בקתות", "קישוטי חג, מתנות ומלאכת יד מקומית", "כנסיית הדומיניקנים מבחוץ", "חוזרים בערב לראות את הכנסייה והוויטראז'ים מוארים"], hours: "25.12: 10:00–20:00", img: "dominicains" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007979_marche-de-noel-place-jeanne-darc-colmar", map: "Place Jeanne d'Arc, Colmar", t: "12:05", end: "12:40", kind: "market", mk: 3, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "6 דק'", what: "שוק Place Jeanne d'Arc", place: "Place Jeanne d'Arc",
+              notesTitle: "מה עושים", notes: ["אווירה של כפר אלזסי מסורתי", "גבינות, יינות, עוגיות חג, פן דפיס ומתנות אוכל", "חוזרים בערב (18:30)"], hours: "25.12: 10:00–20:00", img: "jeanne-darc" }
+          ]
+        },
+        {
+          name: "חלק ג'", range: "14:05–16:30", title: "כנסיית Saint-Martin והשווקים הנוספים",
+          rows: [
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235013745_messe-du-jour-de-noel-collegiale-saint-martin-colmar", map: "Collégiale Saint-Martin, Colmar", t: "14:05", end: "14:35", kind: "sight", status: "plan", pri: "גבוהה", dur: "30 דק'", walk: "8 דק', דרך Grand'Rue", what: "Collégiale Saint-Martin", place: "Place de la Cathédrale",
+              notesTitle: "מה עושים", notes: ["ביקור בפנים: אדריכלות גותית, ויטראז'ים, עוגב וקישוטי חג", "אם הכניסה מוגבלת, מבחוץ ובכיכר מסביב"],
+              hours: "25.12: הכנסייה פתוחה 10:00–19:00, מיסת חג 11:00–12:30, כניסה חופשית", note: "הביקור שלנו אחרי המיסה, כך שלא אמור להיות טקס בזמן הביקור.", img: "saint-martin" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007664_marche-de-noel-des-artisans-au-koifhus-colmar", map: "Koïfhus, Colmar", t: "14:40", end: "15:15", kind: "market", mk: 4, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "2 דק'", what: "שוק האומנים המקורה ב-Koïfhus", place: "29 Grand'Rue, בבית המכס ההיסטורי",
+              notesTitle: "מה עושים", notes: ["תכשיטים, קרמיקה, עבודות עץ ואמנות בעבודת יד", "הפסקה קצרה מהקור"], hours: "25.12: 10:00–20:00", img: "koifhus" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007626_marche-de-noel-place-de-lancienne-douane-colmar", map: "Place de l'Ancienne Douane, Colmar", t: "15:15", end: "16:00", kind: "market", mk: 5, status: "plan", pri: "חובה", dur: "45 דק'", walk: "צמוד", what: "שוק Place de l'Ancienne Douane", place: "ליד ה-Koïfhus",
+              notesTitle: "מה עושים", notes: ["בקתות העץ של חג המולד, כ-50 בקתות", "מזרקת Schwendi", "נשנושים מקומיים ויין חם", "חוזרים בחושך (19:30)"],
+              photo: "ה-Koïfhus עם הגג הצבעוני מעל הכיכר, והתעלה מאחור.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235017350_noel-feerique-colmar", map: "Place Rapp, Colmar", t: "16:10", end: "16:30", kind: "sight", extra: true, status: "opt", dur: "20 דק'", walk: "7 דק'", what: "Noël Féérique ב-Place Rapp", place: "Place Rapp",
+              notesTitle: "מה עושים", notes: ["אזור אטרקציות חגיגי: Carrousel 1900, הקרוסלה הגדולה מסוסי עץ בצרפת", "מתקנים לילדים ולמבוגרים וקישוטי חג", "סיבוב בקרוסלה, אם רוצים (בתשלום)"],
+              hours: "25.12: 12:00–20:00 לפי עמוד האירוע", unverified: "עמוד השעות הכללי כותב 11:00. מחיר הקרוסלה לא פורסם", note: "זה אזור אטרקציות, לא אחד מששת השווקים הרשמיים.", img: "rapp" }
+          ]
+        },
+        {
+          name: "חלק ד'", range: "16:40–19:50", title: "שקיעה, הגלגל הענק והשווקים המוארים",
+          rows: [
+            { map: "Rue de Turenne, Colmar", t: "16:40", end: "17:20", kind: "photo", status: "plan", pri: "חובה", dur: "40 דק'", walk: "12 דק', דרך Rue des Tanneurs", what: "La Petite Venise בשקיעה ובחושך", place: "הגשר ב-Rue de Turenne, Quai de la Poissonnerie ו-Place des Six Montagnes Noires",
+              notesTitle: "מה עושים", notes: ["חוזרים לגשר ב-Rue de Turenne", "הבתים הצבעוניים בשעה הכחולה", "הליכה לאורך Quai de la Poissonnerie: השתקפויות של אורות החג בתעלות", "חוזרים לשוק Petite Venise המואר"],
+              photo: "⭐ אחת מהזדמנויות הצילום והווידאו הטובות בטיול: השעה הכחולה מיד אחרי השקיעה (~16:40–17:15).", img: "turenne-nuit" },
+            { site: "https://www.noel-colmar.com/fr/marches-de-noel-de-colmar/a-voir-et-a-faire/la-grande-roue", map: "Grande Roue, 2 Rue de la Montagne Verte, Colmar", t: "17:30", end: "18:00", kind: "sight", status: "opt", dur: "30 דק', כולל תור", walk: "5 דק'", what: "Grande Roue – הגלגל הענק", place: "Montagne Verte, ליד השוק הגורמה",
+              notesTitle: "מה עושים", notes: ["גגות קולמר ואורות החג מלמעלה", "אם התור ארוך, הראות גרועה או מזג האוויר לא מתאים: לדחות או לוותר"],
+              hours: "כל יום 11:00–22:00 (גם 25.12)", note: "מחיר: מבוגר 10 €, ילד מתחת ל-1.20 מ' 8 €, לפי האתר הרשמי.", img: "grande-roue" },
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "18:00", end: "18:25", kind: "market", mk: 6, status: "plan", dur: "25 דק'", walk: "צמוד", what: "Marché Gourmand – השוק הגורמה", place: "Plateau sportif de la Montagne Verte, ‏2 Rue de la Montagne Verte",
+              notesTitle: "מה עושים", notes: ["דוכני האוכל של השפים (9 בקתות שפים)", "נשנוש קטן או משקה", "אם בוחרים ארוחת ערב בשוק: לבדוק עכשיו מה רוצים לאכול אחר כך"], hours: "כל יום 11:00–22:00 (גם 25.12)", img: "colmar-noel" },
+            { map: "Place Jeanne d'Arc, Colmar", t: "18:30", end: "18:50", kind: "market", mk: 3, night: true, status: "plan", dur: "20 דק'", walk: "4 דק'", what: "Place Jeanne d'Arc בחושך", notesTitle: "מה עושים", notes: ["הבתים המוארים ודוכני האוכל", "להשלים קניות של אוכל מקומי ומתנות"], hours: "עד 20:00", img: "jeanne-darc" },
+            { map: "Rue des Clefs, Colmar", t: "18:50", end: "19:00", kind: "photo", status: "plan", dur: "10 דק', כולל הליכה", walk: "3 דק'", what: "Rue des Clefs", notesTitle: "מה עושים", notes: ["רחוב הקניות המקושט", "לצלם את אורות החג ואת חלונות הראווה"], img: "colmar-nuit" },
+            { map: "Place des Dominicains, Colmar", t: "19:00", end: "19:20", kind: "market", mk: 2, night: true, status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "3 דק'", what: "Place des Dominicains בחושך",
+              notesTitle: "מה עושים", notes: ["כנסיית הדומיניקנים והוויטראז'ים מוארים", "השוק בלילה, צילומים והשלמת מזכרות"], hours: "עד 20:00", img: "dominicains" },
+            { map: "Rue des Marchands, Colmar", t: "19:20", end: "19:30", kind: "photo", status: "plan", dur: "10 דק', כולל הליכה", walk: "4 דק'", what: "Rue des Marchands ו-Maison Pfister בחושך", notesTitle: "מה עושים", notes: ["החזיתות ההיסטוריות עם אורות החג"], img: "pfister" },
+            { map: "Place de l'Ancienne Douane, Colmar", t: "19:30", end: "19:50", kind: "market", mk: 5, night: true, status: "plan", pri: "חובה", dur: "20 דק'", walk: "2 דק'", what: "Place de l'Ancienne Douane בחושך",
+              notesTitle: "מה עושים", notes: ["ה-Koïfhus והמדרגות ההיסטוריות מוארים", "לצלם את מזרקת Schwendi", "האווירה האחרונה של השוק לפני שהבקתות נסגרות ב-20:00"], hours: "עד 20:00", img: "ancienne-douane" }
+          ]
+        },
+        { name: "חלק ה'", range: "20:00–22:00", title: "ארוחת ערב (לבחור אפשרות)", dinner: true, rows: [] }
+      ],
+      dinner: {
+        def: "A",
+        options: [
+          { id: "A", label: "א'", title: "ארוחת ערב בשוק הגורמה", where: "Marché Gourmand, Montagne Verte", time: "20:00–21:15", img: "colmar-noel", status: "plan",
+            desc: ["ארוחה קלילה בשוק החג", "לעבור בין התפריטים של השפים", "לבחור כמה מנות לחלוק", "לטעום מאכלים מקומיים שלא אכלנו בשטרסבורג", "לחפש פירות ים, בקר, מנות צמחוניות, גבינות וקינוחים, בלי חזיר", "משקה חם או קינוח"],
+            pros: ["לא צריך להזמין מקום", "זמן ארוחה גמיש", "טועמים הרבה מנות שונות", "אווירת שוק חג המולד", "השוק פתוח עד 22:00"],
+            cons: ["ייתכנו תורים", "פחות נוח ממסעדה", "אין מקום ישיבה מובטח", "מזג האוויר משפיע"],
+            budget: "כ-20–40 € לאדם (הערכה)", unverified: "אילו שפים ומנות משתתפים בעונת 2026",
+            rows: [
+              { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "20:00", end: "21:15", kind: "food", status: "plan", dur: "75 דק'", walk: "2 דק' מ-Ancienne Douane", what: "ארוחת ערב ב-Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", note: "השוק הגורמה ממש מאחורי Ancienne Douane, כ-200 מ'.", unverified: "אילו שפים ומנות משתתפים ב-2026", img: "colmar-noel" },
+              { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "21:15", end: "22:00", kind: "stay", status: "booked", dur: "45 דק'", walk: "כ-22 דק' (1.7 ק\"מ) עד המלון", what: "סיבוב אחרון בעיר המוארת, חזרה למלון וצ'ק-אין", unverified: "שאפשר לעשות צ'ק-אין מאוחר, לאשר מול המלון", img: "colmar-gare" }
+            ] },
+          { id: "B", label: "ב'", title: "ארוחת ערב במסעדה: Brasserie L'Auberge", where: "Brasserie L'Auberge, Grand Hôtel Bristol, ‏7 Place de la Gare", time: "20:15–21:30", img: "colmar-nuit", status: "tobook",
+            swap: "Meistermann (שהוצע במקור) סגור בערב 25.12 לפי רשימת המסעדות הרשמית של לשכת התיירות (עודכנה 9.12), ובצהריים מלא. במקומו: הבראסרי של המלון שלנו, שפתוחה ב-25.12 בערב.",
+            desc: ["בראסרי אלזסית מסורתית בתוך המלון, מול התחנה", "תפריט חג à la carte ל-25 ו-26.12, 19:00–22:00", "אחרי הארוחה עולים ישר לחדר"],
+            dishes: ["Filet de bœuf, רוטב מורילים – 36 €", "Filet de canard, רוטב הדרים – 30 €", "Timbale de la mer – ‏32 €", "Wellington צמחוני – 26 €", "סלמון כבוש – 22 € · 6 צדפות – 18 €", "Bûche 3 chocolats – ‏9 €", "לא להזמין: Pâté en croûte (כמעט תמיד עם חזיר)"],
+            pros: ["ישיבה נוחה בפנים, חם ונעים אחרי יום בחוץ", "ארוחה אלזסית בישיבה", "במלון עצמו, בלי הליכה בסוף היום", "מקבלים הזמנות"],
+            cons: ["חובה להזמין מראש, עם ערבות בכרטיס אשראי", "תפריט חג מיוחד במקום התפריט הרגיל", "פחות גמיש", "הליכה של כ-20 דק' (1.5 ק\"מ) מ-Ancienne Douane, ולכן השולחן ב-20:15"],
+            budget: "כ-40–60 € לאדם לפי מחירי תפריט החג (הערכה, בלי שתייה)",
+            book: "reservation@grand-hotel-bristol.com או 03 89 23 59 59, או הזמנה אונליין", tel: "+33389235959", site: "https://grand-hotel-bristol.com/fr/restaurant/",
+            link: "https://grand-hotel-bristol.com/assets/uploads/2026/10/25-26_De%CC%81cembre.pdf", linkLabel: "תפריט 25–26.12 (PDF)",
+            alt: "בלי הזמנה: Chez Hansi (23 Rue des Marchands) או Au Koïfhus (2 Place de l'Ancienne Douane), שתיהן פתוחות ב-25.12 בערב לפי הרשימה הרשמית ולא מקבלות הזמנות בתקופת השווקים. ב-Chez Hansi: Poulet au Riesling עם שפצלה 22.50 €, טארט פלמבה עם פורל 14 €.",
+            rows: [
+              { site: "https://grand-hotel-bristol.com/fr/restaurant/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", tel: "+33389235959", t: "20:15", end: "21:30", kind: "food", status: "tobook", dur: "75 דק'", walk: "20 דק' (1.5 ק\"מ) מ-Ancienne Douane", what: "ארוחת ערב ב-Brasserie L'Auberge", place: "Grand Hôtel Bristol, ‏7 Place de la Gare", hours: "25.12: 19:00–22:00, רק בהזמנה", note: "יוצאים מ-Ancienne Douane ב-19:50 ומגיעים בערך ב-20:10, לכן מזמינים שולחן לשניים ל-20:15 (ולא 20:00).", img: "colmar-nuit" },
+              { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "21:30", end: "22:00", kind: "stay", status: "booked", dur: "30 דק'", what: "צ'ק-אין בחדר", unverified: "שאפשר לעשות צ'ק-אין מאוחר, לאשר מול המלון", img: "colmar-gare" }
+            ] }
+        ]
+      },
+      routes: [
+        { name: "בוקר", km: 1.5, min: 20, stops: ["Grand Hôtel Bristol, 7 Place de la Gare, Colmar", "Rue de Turenne, Colmar", "Quai de la Poissonnerie, Colmar"] },
+        { name: "שווקי הבוקר", km: 2.0, min: 26, stops: ["Quai de la Poissonnerie, Colmar", "Place des Six Montagnes Noires, Colmar", "Rue des Tanneurs, Colmar", "Maison Pfister, 11 Rue des Marchands, Colmar", "Place des Dominicains, Colmar", "Place Jeanne d'Arc, Colmar", "La Cour des Anges, 4 Place de l'Ancienne Douane, Colmar"] },
+        { name: "אחר הצהריים", km: 1.3, min: 18, stops: ["La Cour des Anges, 4 Place de l'Ancienne Douane, Colmar", "Grand'Rue, Colmar", "Collégiale Saint-Martin, Colmar", "Koïfhus, Colmar", "Place de l'Ancienne Douane, Colmar", "Place Rapp, Colmar"] },
+        { name: "שקיעה", km: 1.3, min: 18, stops: ["Place Rapp, Colmar", "Rue des Tanneurs, Colmar", "Rue de Turenne, Colmar", "Place des Six Montagnes Noires, Colmar", "Quai de la Poissonnerie, Colmar", "Grande Roue, 2 Rue de la Montagne Verte, Colmar", "Plateau sportif de la Montagne Verte, Colmar"] },
+        { name: "השווקים המוארים", km: 1.3, min: 17, stops: ["Plateau sportif de la Montagne Verte, Colmar", "Place Jeanne d'Arc, Colmar", "Rue des Clefs, Colmar", "Place des Dominicains, Colmar", "Rue des Marchands, Colmar", "Maison Pfister, 11 Rue des Marchands, Colmar", "Place de l'Ancienne Douane, Colmar"] },
+        { name: "ארוחת ערב, אפשרות א'", km: 1.8, min: 25, opt: "A", stops: ["Place de l'Ancienne Douane, Colmar", "Plateau sportif de la Montagne Verte, Colmar", "Grand Hôtel Bristol, 7 Place de la Gare, Colmar"] },
+        { name: "ארוחת ערב, אפשרות ב'", km: 1.5, min: 20, opt: "B", stops: ["Place de l'Ancienne Douane, Colmar", "Grand Hôtel Bristol, 7 Place de la Gare, Colmar"] }
+      ],
+      streets: {
+        title: "הרחובות המקושטים ונקודות הצילום שאסור לפספס",
+        times: [["🌄 בוקר מוקדם, לפני ההמונים", "09:00–10:00"], ["🌅 שקיעה", "~16:40"], ["🔵 השעה הכחולה, מיד אחרי השקיעה", "~16:40–17:15"], ["✨ אורות החג בחושך", "מ-17:00"]],
+        list: [
+          { name: "Rue des Marchands", map: "Rue des Marchands, Colmar", img: "pfister", what: "בתים היסטוריים וחזיתות מקושטות, כולל Maison Pfister ו-Maison Schongauer.", when: "10:50 ושוב ב-19:20 בחושך" },
+          { name: "Grand'Rue", map: "Grand'Rue, Colmar", img: "grandrue-colmar", what: "הרחוב המרכזי, עם אורות חג וחנויות. מחבר בין ה-Koïfhus לכיכר של Saint-Martin.", when: "בהליכה מהצהריים ל-Saint-Martin (14:00) ובחזרה ל-Koïfhus" },
+          { name: "Rue des Tanneurs", map: "Rue des Tanneurs, Colmar", img: "tanneurs-colmar", what: "רובע הבורסקאים ההיסטורי: בתי עץ גבוהים עם עליות גג פתוחות לייבוש עורות.", when: "בדרך ל-Maison Pfister (10:45) ובדרך לשקיעה (16:30)" },
+          { name: "Rue de Turenne", map: "Rue de Turenne, Colmar", img: "turenne", what: "הגשר המפורסם של Petite Venise, עם התצפית על התעלה.", when: "09:00 בבוקר, ושוב בשקיעה 16:40" },
+          { name: "Quai de la Poissonnerie", map: "Quai de la Poissonnerie, Colmar", img: "poissonnerie", what: "בתי הדייגים הצבעוניים והשתקפויות במים.", when: "09:35, ושוב בשעה הכחולה" },
+          { name: "Rue des Clefs", map: "Rue des Clefs, Colmar", img: "colmar-nuit", what: "רחוב קניות מקושט עם אורות וחלונות ראווה.", when: "18:50 בחושך" }
+        ]
+      },
+      taste: {
+        title: "מה לטעום בקולמר",
+        phrase: { fr: "Est-ce possible de préparer ce plat sans porc et sans lardons, s'il vous plaît ?", he: "האם אפשר להכין את המנה ללא חזיר וללא בייקון, בבקשה?" },
+        where: [["Place Jeanne d'Arc", "מוצרי אוכל מקומיים, גבינות ועוגיות"], ["Place des Six Montagnes Noires", "מיץ תפוחים חם ונשנושים מתוקים"], ["Place de l'Ancienne Douane", "נשנושים חגיגיים ויין חם"], ["Marché Gourmand", "מנות של שפים וקינוחים"]],
+        list: [
+          { id: "rosti", fr: "Rösti", he: "לביבות תפוחי אדמה פריכות, לפעמים עם גבינה. לבחור גרסה בלי חזיר.", img: "rosti" },
+          { id: "kougelhopf", fr: "Kougelhopf", he: "עוגת שמרים אלזסית מסורתית עם שקדים.", img: "kougelhopf" },
+          { id: "marrons", fr: "Marrons chauds", he: "ערמונים קלויים וחמים.", img: "marrons" },
+          { id: "jus-pomme", fr: "Jus de pomme chaud", he: "מיץ תפוחים חם ומתובל, בלי אלכוהול.", emoji: "🍎" },
+          { id: "bredele", fr: "Bredele", he: "עוגיות חג אלזסיות.", img: "bredele" },
+          { id: "crepe", fr: "Crêpe", he: "קרפ צרפתי חם ומתוק.", img: "crepe" },
+          { id: "mannele", fr: "Mannele", he: "בריוש בצורת דמות קטנה. אופים אותו לחג סנט ניקולס (6.12), אז ייתכן שכבר לא יימכר.", emoji: "🥯" },
+          { id: "vinblanc", fr: "Vin chaud blanc", he: "יין לבן חם ומתובל.", img: "vinblanc" },
+          { id: "vinrouge", fr: "Vin chaud rouge", he: "יין אדום חם ומתובל.", img: "vinrouge" },
+          { id: "tarte", fr: "Tarte flambée", he: "מאפה אלזסי דק ופריך. להזמין רק גרסה בלי חזיר.", img: "flammekueche" },
+          { id: "raclette", fr: "Raclette", he: "גבינה מותכת עם תפוחי אדמה או לחם, בלי בשר חזיר.", img: "raclette" },
+          { id: "munster", fr: "Munster", he: "גבינה אלזסית מקומית.", img: "munster" },
+          { id: "paindepices", fr: "Pain d'épices", he: "עוגת דבש ותבלינים.", img: "paindepices" },
+          { id: "spatzle", fr: "Spätzle", he: "בצקניות אלזסיות, רצוי ברוטב שמנת ופטריות.", img: "spatzle" },
+          { id: "bretzel", fr: "Bretzel", he: "פרעצל אלזסי מסורתי.", img: "bretzel" }
+        ]
+      },
+      mkSum: [
+        { mk: 1, name: "Petite Venise", place: "Place des Six Montagnes Noires", hours: "10:00–20:00", visits: ["10:05–10:40", "שוב בשקיעה, ~17:00"], total: "35 דק' + ביקור ערב", what: "קרוסלה, בקתות צבעוניות, אווירה משפחתית" },
+        { mk: 2, name: "Place des Dominicains", hours: "10:00–20:00", visits: ["11:20–12:00", "19:00–19:20"], total: "60 דק'", what: "כ-60 בקתות, הכנסייה המוארת" },
+        { mk: 3, name: "Place Jeanne d'Arc", hours: "10:00–20:00", visits: ["12:05–12:40", "18:30–18:50"], total: "55 דק'", what: "אוכל מקומי, גבינות, יין, עוגיות" },
+        { mk: 4, name: "Koïfhus (מקורה)", hours: "10:00–20:00", visits: ["14:40–15:15"], total: "35 דק'", what: "אומנים, מלאכת יד, מקום חם" },
+        { mk: 5, name: "Place de l'Ancienne Douane", hours: "10:00–20:00", visits: ["15:15–16:00", "19:30–19:50"], total: "65 דק'", what: "כ-50 בקתות, מזרקת Schwendi, ה-Koïfhus מואר" },
+        { mk: 6, name: "Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", visits: ["18:00–18:25", "+ ארוחת ערב 20:00–21:15 באפשרות א'"], total: "25 דק' (+75 באפשרות א')", what: "9 בקתות שפים, ליד הגלגל הענק" },
+        { extra: true, name: "Noël Féérique", place: "Place Rapp", hours: "12:00–20:00", visits: ["16:10–16:30"], total: "20 דק'", what: "Carrousel 1900 ומתקנים, אטרקציה ולא שוק" }
       ]
     },
     {
@@ -293,6 +449,88 @@ window.TRIP = {
       { t: "שקית מתקפלת לקניות ולמתנות", bag: "case" },
       { t: "מקום פנוי במזוודה למתנות מהשווקים", bag: "case" }
     ]}
+  ],
+
+  // מאכלים שחייב לטעום בכל עיר. מקומות מומלצים רק כשמקור ממליץ עליהם (קישור "מקור")
+  dishes: [
+    { id: "s-tarte", city: "strasbourg", name: "Tarte flambée / Flammekueche", he: "טארט פלמבה", img: "flammekueche", pork: "usually",
+      what: "בצק דק ופריך מאוד, מרוח בקרם פרש עם בצל, ונאפה בתנור לוהט. המאכל שהכי מזוהה עם שטרסבורג, והראשון שכל מדריך ממליץ עליו.",
+      porkNote: "בגרסה הקלאסית יש קוביות בייקון. להזמין Munster או Gratinée בלי בייקון, או גרסה מתוקה עם תפוחים וקינמון. גם ב-Forestière לבקש sans lardons",
+      best: [{ name: "Mama Bubbele", addr: "2 Quai des Bateliers, Strasbourg", why: "Enjoy Strasbourg כותב שזו כנראה מסעדת הטארט פלמבה הטובה בעיר", src: "https://www.enjoystrasbourg.com/best-tarte-flambee-strasbourg/" },
+             { name: "La Binchstub", addr: "6 Rue du Tonnelet Rouge, Strasbourg", why: "מתמחה רק בטארט פלמבה, כולל גרסאות מתוקות. כבר בתכנית ב-23.12", src: "https://www.enjoystrasbourg.com/best-tarte-flambee-strasbourg/" }] },
+    { id: "s-choucroute", city: "strasbourg", name: "Choucroute aux poissons", he: "שוקרוט (כרוב כבוש) עם דגים", img: "choucroute-mer", pork: "yes",
+      what: "כרוב כבוש שמתבשל ביין לבן אלזסי, המנה הלאומית של אלזס. בשטרסבורג מקובל לאכול גם גרסה עם דגים.",
+      porkNote: "ב-Choucroute garnie הקלאסית יש נקניקיות ובשר חזיר. הגרסה בלי חזיר: Choucroute aux poissons / de la mer",
+      best: [{ name: "Maison Kammerzell", addr: "16 Place de la Cathédrale, Strasbourg", why: "Choucroute aux Trois Poissons בתפריט, לפי Gault&Millau. בית משנת 1427 ליד הקתדרלה", src: "https://fr.gaultmillau.com/fr/restaurant/maison-kammerzell" }] },
+    { id: "s-vinchaud", city: "strasbourg", name: "Vin chaud blanc", he: "יין חם לבן", img: "vinblanc", pork: "no",
+      what: "יין חם מתובל, ובשטרסבורג בדרך כלל מיין לבן אלזסי עם הדרים וקינמון. המשקה של שוק חג המולד.", season: "בשווקים. משלמים פיקדון על הכוס (לרוב כ-1 €), כדאי מטבעות", best: [] },
+    { id: "s-bredele", city: "strasbourg", name: "Bredele", he: "ברדלה, עוגיות החג האלזסיות", img: "bredele", pork: "no",
+      what: "עוגיות קטנות של חג המולד בעשרות סוגים: חמאה, אניס, קינמון, שקדים ועוד. ממליצים לקנות מבחר במשקל במאפייה מסורתית.", season: "עונת האדוונט",
+      best: [{ name: "Maison Naegel", addr: "9 Rue des Orfèvres, Strasbourg", why: "מאפייה כמעט בת מאה. מדריכי חג ממליצים לקנות בה ברדלה במשקל", src: "https://doeatbetterexperience.com/blog/strasbourg-christmas-baking-bredele-kougelhopf/" }] },
+    { id: "s-paindepices", city: "strasbourg", name: "Pain d'épices", he: "פן דפיס, עוגת דבש ותבלינים", img: "paindepices", pork: "no",
+      what: "עוגת דבש רכה עם ציפורן, קינמון ואגוז מוסקט, בעשרות גרסאות. מזכרת קלאסית מהעיר.",
+      best: [{ name: "Mireille Oster", addr: "14 Rue des Dentelles, Strasbourg", why: "Gault&Millau מגדיר אותה כתובת סמלית בשטרסבורג. בפטיט פראנס", src: "https://fr.gaultmillau.com/fr/artisans/pains-d-epices-mireille-oste" }] },
+    { id: "s-foiegras", city: "strasbourg", name: "Foie gras de Strasbourg", he: "כבד אווז של שטרסבורג", img: "foiegras", pork: "varies",
+      what: "שטרסבורג נחשבת למקום שבו נולד הפואה גרא בצורתו המודרנית. מגישים אותו כטרין עם לחם ופן דפיס, בעיקר בחגים.",
+      porkNote: "הפואה גרא עצמו בלי חזיר. Pâté en croûte ופטה בקרום מכילים לרוב בשר חזיר, אז עדיף טרין או Bloc de foie gras",
+      best: [{ name: "Maison Georges Bruck", addr: "26 Rue des Orfèvres, Strasbourg", why: "מייצרים ומוכרים פואה גרא בשטרסבורג מאז 1852", src: "https://www.completefrance.com/travel/self-catering-eat-like-a-king-without-eating-out-in-6246302/" }] },
+    { id: "s-bretzel", city: "strasbourg", name: "Bretzel", he: "ברצל, בייגלה אלזסי", img: "bretzel", pork: "no",
+      what: "בייגלה רך עם קרום חום מבריק ומלח גס. בכל מאפייה ודוכן, הנשנוש הזול והמקומי ביותר.", porkNote: "יש גם גרסאות ממולאות (garni) עם בייקון או נקניק, לבדוק", best: [] },
+    { id: "s-stollen", city: "strasbourg", name: "Christstollen", he: "כריסטשטולן, לחם חג המולד", img: "stollen", pork: "no",
+      what: "לחם-עוגה מתוק וכבד עם פירות יבשים, צימוקים ולפעמים מרציפן, מכוסה אבקת סוכר. אופים אותו באלזס רק לקראת חג המולד.", season: "רק בעונת חג המולד", best: [] },
+
+    { id: "c-kougelhopf", city: "colmar", name: "Kougelhopf", he: "קוגלהופף", img: "kougelhopf", pork: "no",
+      what: "עוגת שמרים בצורת כתר עם צימוקים ושקדים, מאובקת בסוכר. סמל של אלזס.", porkNote: "יש גם קוגלהופף מלוח עם בייקון, להימנע",
+      best: [{ name: "Pâtisserie Gilg", addr: "60 Grand'Rue, Colmar", why: "Gault&Millau ו-france.fr ממליצים על הקוגלהופף שלהם", src: "https://fr.gaultmillau.com/fr/artisans/patisserie-gilg-shop" }] },
+    { id: "c-baeckeoffe", city: "colmar", name: "Baeckeoffe", he: "בקאוף, תבשיל בשר ותפוחי אדמה ביין", img: "baeckeoffe", pork: "yes",
+      what: "שכבות של בשר מושרה ביין לבן, תפוחי אדמה ובצל, שמתבשלות שעות בכלי חרס סגור. תבשיל החורף האלזסי הקלאסי.",
+      porkNote: "בדרך כלל שלושה בשרים: חזיר, בקר וכבש. אין גרסה מקובלת בלי חזיר, לשאול. במסעדה המומלצת יש גם שוקרוט דגים", season: "מנת חורף, בחלק מהמקומות צריך להזמין מראש",
+      best: [{ name: "Restaurant du Marché", addr: "20 Place de la Cathédrale, Colmar", why: "ברשימת 10 הכתובות למאכלים אלזסיים של Gault&Millau", src: "https://fr.gaultmillau.com/en/news/10-adresses-pour-decouvrir-les-specialites-alsaciennes" }] },
+    { id: "c-munster", city: "colmar", name: "Munster", he: "גבינת מונסטר", img: "munster", pork: "no",
+      what: "גבינה רכה וריחנית מאוד עם קליפה כתומה, מעמקי ההרים שליד קולמר. אוכלים אותה עם קימל ותפוחי אדמה, ושותים לצדה גוורצטרמינר.",
+      best: [{ name: "Fromagerie Saint-Nicolas", addr: "18 Rue Saint-Nicolas, Colmar", why: "גבינייה עם מרתפי הבשלה משלה. מבקר האוכל ז'יל פודלובסקי כתב עליה", src: "https://www.gillespudlowski.com/2636/produits/colmar-la-lecon-de-fromage-de-jacky-quesnot" }] },
+    { id: "c-vins", city: "colmar", name: "Vins d'Alsace: Riesling, Gewurztraminer", he: "יינות אלזס", img: "vins-colmar", pork: "no",
+      what: "קולמר היא בירת היין של אלזס. יינות לבנים ארומטיים כמו ריסלינג, גוורצטרמינר ופינו גרי. כדאי לטעום אצל יינן בעיר העתיקה.",
+      best: [{ name: "Domaine Martin Jund", addr: "Rue de l'Ange, Colmar (המקור לא מציין מספר בית)", why: "france.fr ממליץ: יקב אורגני בעיר העתיקה עם טעימות", src: "https://www.france.fr/en/article/colmar/" }] },
+    { id: "c-coq", city: "colmar", name: "Coq au Riesling", he: "עוף בריסלינג", img: "coq-riesling", pork: "varies",
+      what: "עוף ברוטב קרמי של ריסלינג ופטריות, בדרך כלל עם שפצלה. הגרסה האלזסית הלבנה של קוק או ון.", porkNote: "יש מתכונים עם קוביות בייקון, לבקש sans lardons",
+      best: [{ name: "Chez Hansi", addr: "23 Rue des Marchands, Colmar", why: "Poulet fermier au Riesling עם שפצלה, 22.50 € לפי התפריט באתר. פתוח ב-25.12", src: "https://www.brasseriechezhansi.fr/menus-carte/" }] },
+    { id: "c-cremant", city: "colmar", name: "Crémant d'Alsace", he: "קרמן דאלזס, יין מבעבע", img: "cremant", pork: "no",
+      what: "יין מבעבע אלזסי בשיטה המסורתית של שמפניה, במחיר נמוך בהרבה. מקובל לפתוח איתו ארוחה חגיגית.",
+      best: [{ name: "Domaine Martin Jund", addr: "Rue de l'Ange, Colmar (המקור לא מציין מספר בית)", why: "france.fr מזכיר טעימות קרמן ביקב", src: "https://www.france.fr/en/article/colmar/" }] },
+    { id: "c-spatzle", city: "colmar", name: "Spätzle", he: "שפצלה, אטריות ביצים אלזסיות", img: "spatzle", pork: "no",
+      what: "אטריות ביצים רכות וקצרות, מוקפצות בחמאה. התוספת הקלאסית לעוף בריסלינג, ויש גם גרסה מוקרמת עם גבינה.", porkNote: "לפעמים מוקפצות עם בייקון, לבדוק", best: [] },
+
+    { id: "p-croissant", city: "paris", name: "Croissant au beurre", he: "קרואסון חמאה", img: "croissant", pork: "no",
+      what: "קרואסון חמאה פריך בשכבות, טרי מהבוקר מבולנז'רי שכונתי. הטעם הבסיסי של פריז.",
+      best: [{ name: "Boulangerie du Sentier", addr: "47 Rue du Caire, Paris 2e", why: "מקום ראשון בתחרות הקרואסון של פריז רבתי 2026", src: "https://lebonbon.fr/paris/actu/meilleur-croissant-grand-paris-2e/" }] },
+    { id: "p-baguette", city: "paris", name: "Baguette de tradition", he: "באגט טראדיסיון", img: "baguette", pork: "no",
+      what: "באגט מקמח, מים, מלח ושמרים בלבד, עם קרום פריך ופנים אוורירי. העירייה בוחרת כל שנה את הבאגט הטוב בעיר.",
+      best: [{ name: "Fournil Didot", addr: "103 Rue Didot, Paris 14e", why: "זוכת הגראנד פרי של עיריית פריז לבאגט הטוב ביותר 2026", src: "https://www.paris.fr/pages/la-meilleure-baguette-de-paris-2026-se-deguste-dans-le-14e-arrondissement-34064" }] },
+    { id: "p-macarons", city: "paris", name: "Macarons", he: "מקרונים", img: "macarons", pork: "no",
+      what: "זוג עוגיות שקדים קלילות עם מילוי קרם או גנאש. Ladurée הקלאסית ופייר ארמה הנועז: ממליצים לטעום אצל שניהם.",
+      best: [{ name: "Pierre Hermé Bonaparte", addr: "72 Rue Bonaparte, Paris 6e", why: "החנות הראשונה של פייר ארמה בפריז, ליד Saint-Germain", src: "https://parisjetaime.com/eng/shopping/pierre-herme-bonaparte-p2388" },
+             { name: "Ladurée Royale", addr: "16 Rue Royale, Paris 8e", why: "הבית שנחשב לממציא המקרון הפריזאי המודרני", src: "https://www.davidlebovitz.com/laduree/" }] },
+    { id: "p-onion", city: "paris", name: "Soupe à l'oignon gratinée", he: "מרק בצל צרפתי", img: "onion-soup", pork: "no",
+      what: "בצלים מקורמלים בציר, עם פרוסת לחם וגבינה מוזהבת מעל. מרק הביסטרו הקלאסי, מושלם לערב קר בדצמבר.", porkNote: "בדרך כלל ציר בקר. המסעדה המומלצת מגישה הרבה חזיר, אבל לא במרק",
+      best: [{ name: "Au Pied de Cochon", addr: "6 Rue Coquillière, Paris 1er", why: "ברסרי היסטורית בלה-האל שמפורסמת במרק הבצל, פתוחה כמעט מסביב לשעון", src: "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/guides/290895-where-to-eat-onion-soup-in-paris-our-must-try-addresses" }] },
+    { id: "p-steak", city: "paris", name: "Steak frites", he: "סטייק פריט", img: "steakfrites", pork: "no",
+      what: "אנטריקוט עם צ'יפס דק, ארוחת הביסטרו הבסיסית. במקום המומלץ יש מנה אחת: סטייק ברוטב סודי, צ'יפס וסלט.",
+      best: [{ name: "Le Relais de l'Entrecôte", addr: "20 Rue Saint-Benoît, Paris 6e", why: "Bonjour Paris: הסטייק-פריט המסורתי הטוב בפריז. לא מקבלים הזמנות", src: "https://bonjourparis.com/archives/relais-entrecote-best-steak-frites-paris/" }] },
+    { id: "p-crepe", city: "paris", name: "Crêpes & galettes", he: "קרפים וגאלט כוסמת", img: "crepe", pork: "varies",
+      what: "גאלט כוסמת מלוח וקרפ מתוק, למשל עם חמאה מלוחה וקרמל, ולצדם סיידר.", porkNote: "ב-Complète יש נקניק חזיר. בלי חזיר: ביצה-גבינה-פטריות, דגים או קרפ מתוק",
+      best: [{ name: "Breizh Café, Le Marais", addr: "109 Rue Vieille du Temple, Paris 3e", why: "מדורג אצל מדריכים רבים כמקום הטוב בפריז לגאלט ולקרפים. כדאי להזמין", src: "https://parisjetaime.com/eng/restaurant/breizh-cafe-p414" }] },
+    { id: "p-falafel", city: "paris", name: "Falafel, Rue des Rosiers", he: "פלאפל במרה", img: "falafel", pork: "no",
+      what: "פיתה פלאפל עם חצילים, כרוב וטחינה ברחוב רוזייה ברובע היהודי. מהמנות הזולות והאהובות בפריז.", season: "לפי Frommer's פתוח א'–ה', בשישי רק עד אחר הצהריים, ובשבת סגור. לבדוק שעות",
+      best: [{ name: "L'As du Fallafel", addr: "34 Rue des Rosiers, Paris 4e", why: "Frommer's וטיים אאוט מדרגים אותו בין הטובים בפריז. תורים ארוכים", src: "https://parisjetaime.com/eng/restaurant/l-as-du-fallafel-p455" }] },
+    { id: "p-chocolat", city: "paris", name: "Chocolat chaud à l'ancienne", he: "שוקו חם סמיך", img: "chocolat", pork: "no",
+      what: "שוקו חם סמיך כמעט כמו פודינג, עם קצפת בצד. בחורף הפריזאי זו חוויה בפני עצמה.",
+      best: [{ name: "Angelina", addr: "226 Rue de Rivoli, Paris 1er", why: "השוקו L'Africain נחשב לאמת המידה בפריז. כבר בתכנית ב-28.12", src: "https://www.timeout.com/paris/en/restaurants/angelina" }] },
+    { id: "p-parisbrest", city: "paris", name: "Paris-Brest", he: "פריז-ברסט", img: "parisbrest", pork: "no",
+      what: "טבעת בצק רבוך ממולאת בקרם פרלינה אגוזי לוז. קינוח קלאסי של הפטיסרי הפריזאית.",
+      best: [{ name: "Jacques Genin", addr: "133 Rue de Turenne, Paris 3e", why: "דייוויד לבוביץ': הפריז-ברסט שצריך לנצח. לא בוויטרינה, צריך לבקש או להזמין מראש", src: "https://www.yonder.fr/les-tops/restaurants/meilleurs-paris-brest-paris" }] },
+    { id: "p-buche", city: "paris", name: "Bûche de Noël", he: "בוש דה נואל, עוגת בול עץ", img: "buche", pork: "no",
+      what: "קינוח חג המולד המסורתי בצרפת, בצורת בול עץ. בדצמבר כל פטיסרי מציגה גרסה מיוחדת משלה.", season: "רק סביב חג המולד וסוף השנה", best: [] }
   ],
 
   // kind: avg = ממוצע רב-שנתי (לא תחזית), forecast = תחזית
@@ -528,9 +766,12 @@ window.TRIP = {
         note: "5 Rue du Saumon. עוד לא הוזמן: טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי." }
     },
     d25: {
-      lunch: { at: "12:30", img: "colmar", where: "עוד לא נקבע", note: "השווקים פתוחים 10:00–20:00. בבוקר החג בתי קפה רבים סגורים." },
-      dinner: { at: "19:30", img: "colmar-noel", where: "עוד לא נבחרה מסעדה", time: "19:30", status: "tobook",
-        note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש. רשימת המסעדות הפתוחות בחג בטאב המסעדות.", alt: "חלופה: Marché gourmand, פתוח עד 22:00" }
+      lunch: { site: "https://www.la-cour-des-anges.com/", map: "La Cour des Anges, 4 Place de l'Ancienne Douane, Colmar", tel: "+33389249802", at: "12:50", time: "12:50–14:00", img: "flammekueche", where: "La Cour des Anges, ‏4 Place de l'Ancienne Douane", status: "tobook",
+        orderTitle: "מה להזמין (לפי התפריט באתר)",
+        order: ["Tarte flambée au fromage de chèvre (צמחונית: גבינת עיזים, דבש ואגוזי מלך) – 18.90 €", "Tarte flambée à la truite saumonée fumée – 21.90 €", "המבורגר בקר אין בתפריט. במקומו: Pièce du boucher (אנטריקוט) – 28.90 €, או המבורגר פורל מעושן – 28.20 €", "La Jardinette (צמחונית) – 16.50 €", "לבקש sans lardons: בכותרת הטארטים מוזכר בייקון"],
+        note: "הליכה של 5–10 דק' מ-Place Jeanne d'Arc. לפי האתר: בזמן השווקים פתוח כל יום חוץ מרביעי, וסגור ב-25.12 בערב, כך שצהריים אמורים להיות פתוחים. הזמנה בטלפון 03 89 24 98 02 לשעה 12:50.",
+        unverified: "פתיחה בצהריים ב-25.12 (הנוסח באתר לא חד). המסעדה לא מופיעה ברשימה הרשמית של לשכת התיירות",
+        alt: "חלופה שפתוחה בוודאות לפי הרשימה הרשמית: Brasserie chez Jeanne, ‏4 Place Jeanne d'Arc (מקבלים הזמנות), או Chez Hansi, ‏23 Rue des Marchands" }
     },
     d26: {
       lunch: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",

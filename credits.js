@@ -382,5 +382,203 @@ window.CREDITS = [
   "file": "Extérieur_Bouillon_Chartier_Grands_Boulevards_(août_2023).jpg",
   "author": "Benoît Prieur",
   "license": "CC0"
+ },
+ {
+  "k": "pfister",
+  "file": "2017-05-02_Maison_Pfister,_Colmar,_France.jpg",
+  "author": "Maksym Kozlenko",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "koifhus",
+  "file": "Colmar_-_Koïfhus_-_2025-10-06_16-08-13_001.JPG",
+  "author": "BelPatty86",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "tanneurs-colmar",
+  "file": "Rue_des_Tanneurs_(Colmar),_2024.jpg",
+  "author": "Андрей Романенко",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "grandrue-colmar",
+  "file": "0_Colmar_-_Grand'Rue_et_Place_du_Marché_aux_Fruits.JPG",
+  "author": "Jean-Pol GRANDMONT",
+  "license": "CC BY 4.0"
+ },
+ {
+  "k": "saint-martin",
+  "file": "Collégiale_Saint-Martin,_Colmar,_Alsace,_France_-_panoramio.jpg",
+  "author": "M.Strīķis",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "rapp",
+  "file": "Colmar_(Haut-Rhin)_-_Place_Rapp.jpg",
+  "author": "Morio60",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "k": "poissonnerie",
+  "file": "Quai_de_la_Poissonnerie_in_Colmar_01.jpg",
+  "author": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "turenne-nuit",
+  "file": "Colmar_by_night_-_panoramio.jpg",
+  "author": "Nikolai Karaneschev",
+  "license": "CC BY 3.0"
+ },
+ {
+  "k": "turenne",
+  "file": "Rue_Turenne_(Colmar)_(1).JPG",
+  "author": "Gzen92",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "six-montagnes",
+  "file": "Marché_de_Noël_de_Colmar_007.jpg",
+  "author": "Arnaud 25",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "jeanne-darc",
+  "file": "Marché_de_Noël_de_Colmar_023.jpg",
+  "author": "Arnaud 25",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "grande-roue",
+  "file": "Grande_roue_(Colmar).jpg",
+  "author": "Gzen92",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "rosti",
+  "file": "Aelplerroesti.jpg",
+  "author": "Gürkan Sengün",
+  "license": "Public domain"
+ },
+ {
+  "k": "marrons",
+  "file": "Maronibrater_Nov2006.jpg",
+  "author": "Manfred Werner - User:Tsui",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "kougelhopf",
+  "file": "Kougelhopf.jpg",
+  "author": "CaHeSo",
+  "license": "CC BY 4.0"
+ },
+ {
+  "k": "munster",
+  "file": "Munster_01.jpg",
+  "author": "Pierre-Yves Beaudouin",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "paindepices",
+  "file": "Pain_depices_p1050128.jpg",
+  "author": "David Monniaux",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "crepe",
+  "file": "Crêpe_making_at_Quasimodo_café,_Rue_d'Arcole,_Paris_2009.jpg",
+  "author": "Serge Melki from Indianapolis, USA",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "choucroute-mer",
+  "file": "Choucroute_de_la_mer_01.jpg",
+  "author": "Arnaud 25",
+  "license": "CC0"
+ },
+ {
+  "k": "foiegras",
+  "file": "Foie_gras_d'oie_d'Alsace_01.jpg",
+  "author": "Arnaud 25",
+  "license": "CC0"
+ },
+ {
+  "k": "stollen",
+  "file": "Stollen-Dresdner_Christstollen.jpg",
+  "author": "Gürgi",
+  "license": "Public domain"
+ },
+ {
+  "k": "vins-colmar",
+  "file": "Vins_colmar.jpg",
+  "author": "Sanseiya",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "coq-riesling",
+  "file": "Coq_au_Riesling_1.JPG",
+  "author": "Brücke-Osteuropa",
+  "license": "CC0"
+ },
+ {
+  "k": "cremant",
+  "file": "Crémant_d'Alsace_Ziegler_with_glass.jpg",
+  "author": "Tomas er",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "croissant",
+  "file": "Croissant-Petr_Kratochvil.jpg",
+  "author": "Petr Kratochvil",
+  "license": "CC0"
+ },
+ {
+  "k": "baguette",
+  "file": "Mie_Baguette_de_tradition_France.jpg",
+  "author": "DocteurCosmos",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "macarons",
+  "file": "Macarons_from_Ladurée_on_display.jpg",
+  "author": "Michal Osmenda",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "k": "onion-soup",
+  "file": "Soupe_à_l'oignon_01.JPG",
+  "author": "Arnaud 25",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "steakfrites",
+  "file": "Steak_frites.jpg",
+  "author": "LWY",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "chocolat",
+  "file": "Anetka_(Lyon)_-_un_chocolat_chaud.jpg",
+  "author": "Benoît Prieur",
+  "license": "CC0"
+ },
+ {
+  "k": "parisbrest",
+  "file": "Paris-Brest_IMG_0875.JPG",
+  "author": "Deror_avi",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "buche",
+  "file": "Buche_de_Noel_(Yule_Log).jpg",
+  "author": "Mitantig",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "falafel",
+  "file": "Falafel_from_L'As_Du_Fallafel.JPG",
+  "author": "Plot Spoiler",
+  "license": "CC BY-SA 3.0"
  }
 ];
