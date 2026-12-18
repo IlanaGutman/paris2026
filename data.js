@@ -584,7 +584,7 @@ window.TRIP = {
   restaurants: [
     { site: "https://www.binchstub.fr/", city: "strasbourg", name: "Binchstub Broglie", type: "טארט פלמבה", addr: "28 Impasse de l'Écrevisse, Strasbourg", img: "tarte-binchstub",
       when: "23.12, ארוחת ערב: הוזמן ל-19:00 או 21:30", status: "booked",
-      note: ["הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30", "ב-19:00: אחרי שעה קצרה בשוק ב-Place Kléber, וחוזרים לשוק אחרי הארוחה עד 21:00", "ב-21:30: אחרי השוק ב-Place Kléber, שנסגר ב-21:00", "לבטל את ההזמנה שלא משתמשים בה"], hours: "כל יום צהריים, ערב מ-18:30 (לפי האתר)" },
+      note: ["הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30 על שם שון", "ב-19:00: אחרי שעה קצרה בשוק ב-Place Kléber, וחוזרים לשוק אחרי הארוחה עד 21:00", "ב-21:30: אחרי השוק ב-Place Kléber, שנסגר ב-21:00", "לבטל את ההזמנה שלא משתמשים בה"], hours: "כל יום צהריים, ערב מ-18:30 (לפי האתר)" },
     { site: "https://www.lebistrotdescocottes.fr/", city: "strasbourg", name: "Le Bistrot des Cocottes", type: "ארוחת חג", addr: "5 Rue du Saumon, Strasbourg", img: "faisan",
       when: "24.12, 19:15–21:00", status: "tobook", tel: "+33367070938", link: "https://www.lebistrotdescocottes.fr/en/menus/",
       note: "להזמין שולחן לשניים ל-19:15, טלפון 03 67 07 09 38 או דרך האתר. לפי האתר, הזמנה לערב 24.12 דורשת ערבות בכרטיס אשראי. ב-TheFork הופיע \"אין זמינות כרגע\", אז כדאי להתקשר.",
@@ -770,7 +770,7 @@ window.TRIP = {
     d23: {
       lunch: { at: "13:30", img: "gare-est", where: "על הדרך: לקנות משהו ולקחת", status: "plan", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55, אז אוכלים משהו קטן בדרך מהשדה או ב-Gare de l'Est." },
       dinner: { site: "https://www.binchstub.fr/", map: "Binchstub Broglie, 28 Impasse de l'Écrevisse, Strasbourg", at: "19:00", img: "tarte-binchstub", where: "Binchstub Broglie, ‏28 Impasse de l'Écrevisse", time: "19:00 או 21:30", status: "booked", order: ["טארט פלמבה"],
-        alt: "✅ הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30",
+        alt: "✅ הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30 על שם שון",
         note: "אפשרות 1, ב-19:00: שעה קצרה בשוק ב-Place Kléber, ארוחה, ואחריה חוזרים לשוק עד שנסגר ב-21:00.\nאפשרות 2, ב-21:30: כל השוק ב-Place Kléber מ-18:30 עד 21:00, ואחריו ארוחה.\nהמסעדה כמה דקות הליכה מ-Place Kléber, ליד Place Broglie.\nלבטל את ההזמנה שלא משתמשים בה." }
 
     },
