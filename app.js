@@ -195,7 +195,10 @@
       const sid = addStop(S, d, x.m.map, { t: x.m.time || x.m.at, kind: x.k, label: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, note: x.m.note, site: x.m.site });
       const aid = sid || rid();
       LV.push({ key: x.k + "@" + x.m.at, t: x.m.at, end: (x.m.time || "").split("–")[1] || "", what: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, map: x.m.map, anchor: aid });
-      out += tagId(`<li class="meal-row">${mealBox(x.k, x.m)}</li>`, aid); if (x.m.map) pts.push(x.m.map);
+      const box = x.m.options
+        ? `<div class="meal-opts">${x.m.options.map((o, i) => `<div class="meal-opt"><span class="opt-n">אפשרות ${i + 1}</span>${mealBox(x.k, o)}</div>`).join("")}</div>`
+        : mealBox(x.k, x.m);
+      out += tagId(`<li class="meal-row">${box}</li>`, aid); if (x.m.map) pts.push(x.m.map);
     } };
     rows.forEach((r) => {
       flush(r.t || "99:99");

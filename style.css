@@ -541,3 +541,6 @@ table.mksum tr.extra td { background: #f7f5fb; }
 .lv-rest a { color: #fff; }
 .rec-pick { align-self: flex-start; background: #fff4d6; color: #7a5200; border: 1px solid #e0b866; border-radius: 99px; padding: 3px 12px; font-weight: 800; font-size: 14px; }
 .rec .tag.warn, .dish .tag.warn, .dn .tag.warn { white-space: normal; }
+.meal-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.meal-opt { display: grid; gap: 4px; align-content: start; }
+.opt-n { font-weight: 800; font-size: 13px; color: #1f6b45; }
