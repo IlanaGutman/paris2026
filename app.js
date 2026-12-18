@@ -658,6 +658,7 @@
   function recCard(r, i) {
     return `<article class="rec" style="--c:${cityColor(r.city)}">
       <div class="rec-top"><b class="rec-n">${i + 1}</b><div><h3>${rich(r.name)}</h3><span class="when">${rich(r.type)}${r.area ? " · " + rich(r.area) : ""}</span></div></div>
+      ${r.pick ? `<div class="rec-pick">${esc(r.pick)}</div>` : ""}
       ${r.rating ? `<div class="rec-rate">${r.rating.split(" · ").map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${pts([r.why, kv("בלי חזיר", r.order), kv("מחיר", r.price), kv("שעות", r.open), kv("הזמנה", r.book)], "s")}
       ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}

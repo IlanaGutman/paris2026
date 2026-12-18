@@ -539,3 +539,5 @@ table.mksum tr.extra td { background: #f7f5fb; }
 .lv-rest summary { cursor: pointer; color: #f3d37a; }
 .lv-rest ol { margin: 6px 0 0; padding-inline-start: 22px; }
 .lv-rest a { color: #fff; }
+.rec-pick { align-self: flex-start; background: #fff4d6; color: #7a5200; border: 1px solid #e0b866; border-radius: 99px; padding: 3px 12px; font-weight: 800; font-size: 14px; }
+.rec .tag.warn, .dish .tag.warn, .dn .tag.warn { white-space: normal; }

@@ -706,6 +706,11 @@ window.TRIP = {
       order: "פורל \"בשלוש מערכות\", יונה עם כרוב" },
 
     // פריז
+    { city: "paris", name: "Chez Janou", type: "ביסטרו פרובנסלי", area: "Le Marais, ליד Place des Vosges", addr: "2 Rue Roger Verlomme, 75003 Paris", site: "https://www.chezjanou.com/", tel: "+33142722841",
+      pick: "⭐ המלצה של דריזין",
+      why: ["מה מזמינים: סטייק ותפוחי אדמה", "לקינוח: המוס שוקולד המפורסם. לפי מבקרים מגישים אותו בקערה גדולה לשולחן", "לפי האתר, הקינוחים מוגשים רק כחלק מארוחה, אחרי מנה עיקרית", "יש בו מבחר של יותר מ-80 סוגי פסטיס"],
+      open: "כל יום, צהריים וערב (לפי האתר)", book: "מומלץ להזמין, בערבים יש תורים. הזמנה דרך האתר (Zenchef) או בטלפון 01 42 72 28 41",
+      unverified: "הסטייק לא מופיע בתפריט שבאתר, שנראה כמו תפריט עונתי. מחירים לא פורסמו באתר" },
     { city: "paris", name: "Le Bon Georges", type: "ביסטרו צרפתי קלאסי", area: "Opéra, ליד המלון", addr: "45 Rue Saint-Georges, 75009 Paris", site: "https://www.lebongeorges.paris/",
       rating: "Paris by Mouth: שלושה כוכבים · Pudlowski: coup de cœur", price: "בערך 65–105 € לפי Pudlowski",
       open: "כל השבוע 12:00–14:30, 19:00–22:30: פתוח ב-27 וב-28.12", book: "הזמנה באתר",
