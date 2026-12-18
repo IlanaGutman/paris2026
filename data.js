@@ -47,6 +47,7 @@ window.TRIP = {
   todos: [
     { id: "cocottes", text: "להזמין שולחן לשניים ב-Le Bistrot des Cocottes ל-24.12 ב-19:15 (טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי)", due: "15.12" },
     { id: "cocottes-menu", text: "לוודא מול המסעדה את תפריט החג והמחיר (באתר ב-13.12: 89 € לאדם)", due: "15.12" },
+    { id: "janou28", text: "להזמין שולחן לשניים ב-Chez Janou ל-28.12 ב-20:30 (דרך האתר או 01 42 72 28 41)", due: "22.12" },
     { id: "dinner23", text: "להחליט על ארוחת ערב ב-23.12 (רעיון: La Binchstub)" },
     { id: "c25-luggage", day: "d25", text: "לאשר מול Grand Hôtel Bristol שאפשר להשאיר מזוודות לפני הצ'ק-אין (25.12 ב-08:05)", due: "22.12" },
     { id: "c25-checkin", day: "d25", text: "לאשר מול המלון צ'ק-אין מאוחר ב-25.12 (21:30–22:00)", due: "22.12" },
@@ -795,7 +796,11 @@ window.TRIP = {
     },
     d28: {
       lunch: { site: "https://www.angelina-paris.fr/", map: "Angelina, 226 Rue de Rivoli, Paris", at: "13:00", img: "angelina", where: "Angelina", time: "13:00", status: "idea", order: ["שוקו חם"], note: "226 Rue de Rivoli. שני עד חמישי: 08:00–19:00." },
-      dinner: { at: "20:30", img: "seine", where: "עוד לא נבחרה מסעדה", time: "20:30", status: "tobook", note: "ארוחת הערב האחרונה. להזמין מקום." }
+      dinner: { site: "https://www.chezjanou.com/", map: "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", tel: "+33142722841", at: "20:30", img: "seine", where: "Chez Janou, ‏2 Rue Roger Verlomme (Le Marais) · המלצה של דריזין", time: "20:30", status: "tobook",
+        order: ["סטייק ותפוחי אדמה", "לקינוח: המוס שוקולד המפורסם"],
+        note: "ארוחת הערב האחרונה. כ-25 דק' הליכה מנוטרדאם, דרך האי Île Saint-Louis או לאורך הסיין ו-Rue Saint-Antoine. פתוח כל יום בצהריים ובערב לפי האתר. להזמין מראש דרך האתר או בטלפון 01 42 72 28 41.",
+        unverified: "הסטייק לא מופיע בתפריט שבאתר. שעות בערב 28.12",
+        alt: "חלופה: Chez Fernand (המלצה של נועה), ‏Saint-Germain" }
     },
     d29: {
       lunch: { at: "12:00", img: "flight", where: "עוד לא נקבע", note: "יציאה לשדה ב-07:30, טיסה ב-11:00." },
