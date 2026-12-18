@@ -212,7 +212,7 @@
 
   function restCard(r) {
     const st = statusTag[r.status];
-    return `<article class="pcard" style="--c:${cityColor(r.city)}">${img(r.img, r.name)}
+    return `<article class="pcard" style="--c:${cityColor(r.city)}">${r.img ? img(r.img, r.name) : ""}
       <div class="in">
         <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
         <h3>${rich(r.name)}</h3>

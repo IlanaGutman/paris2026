@@ -120,8 +120,8 @@ window.TRIP = {
         {
           name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
           rows: [
-            { map: "Place du Château, Strasbourg", t: "11:30", end: "12:15", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
-            { map: "Place Saint-Thomas, Strasbourg", t: "13:40", end: "14:00", kind: "market", what: "שוק Place Saint-Thomas", walk: "קרוב למסעדה", pri: "גבוהה", img: "saint-thomas" },
+            { map: "Place du Château, Strasbourg", t: "11:30", end: "12:10", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
+            { map: "Place Saint-Thomas, Strasbourg", t: "13:40", end: "14:00", kind: "market", what: "שוק Place Saint-Thomas", walk: "כ-10 דק' מהמסעדה", pri: "גבוהה", img: "saint-thomas" },
             { map: "Place Benjamin Zix, Strasbourg", t: "14:05", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
             { map: "Square Louise Weiss, Strasbourg", t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
           ]
@@ -591,13 +591,17 @@ window.TRIP = {
       unverified: "שעת ההושבה ב-24.12 (לא כתובה באתר, אולי מופיעה רק במערכת ההזמנות)",
       menuTitle: "תפריט חג (Menu de Noël), 89 € לאדם, נבדק באתר ב-13.12",
       menu: ["מנה ראשונה: אופרה של כבד אווז עם קונפי תאנים", "מנה שנייה: גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "עיקרית: תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קינוח: קפה או תה גורמה מיוחד לחג"] },
+    { map: "Bravo La Tavola Sociale, 4 Rue du Vieux-Marché-aux-Vins, Strasbourg", city: "strasbourg", name: "Bravo! La Tavola Sociale", type: "ארוחת צהריים, איטלקית", addr: "4 Rue du Vieux-Marché-aux-Vins, Strasbourg",
+      when: "24.12, צהריים: הוזמן ל-12:30", status: "booked",
+      note: ["הוזמן ואושר: 12:30, שני אנשים, על שם אילנה", "בלי פיקדון ובלי ערבות בכרטיס, עם בקשה לשולחן בפנים", "אנטיפסטי, פינסה ופסטה טרייה של הבית. בלי חזיר: לבקש senza maiale", "יוצאים משוק הקתדרלה ב-12:10 ומסיימים עד 13:30"],
+      hours: "כל יום 11:30–01:30 (לפי מדריכים)" },
     { site: "https://lafignette.com/", map: "La Fignette, 5 Rue de la Vignette, Strasbourg", city: "strasbourg", name: "La Fignette", type: "ארוחת צהריים", img: "spatzle",
-      note: "שני סניפים לפי האתר: Petite France, 5 Rue de la Vignette (03 88 32 91 82), ו-15 Rue du Vieux-Marché-aux-Vins (06 89 09 32 73).",
-      when: "24.12, 12:35–13:35, סניף Petite France", status: "plan", hours: "סניף Petite France: כל יום 11:30–23:00 (לפי האתר, עודכן 13.12)",
+      note: "לא מקבלים הזמנות, לכן ב-24.12 הוזמן Bravo. שני סניפים לפי האתר: Petite France, 5 Rue de la Vignette (03 88 32 91 82), ו-15 Rue du Vieux-Marché-aux-Vins (06 89 09 32 73).",
+      status: "idea", hours: "סניף Petite France: כל יום 11:30–23:00 (לפי האתר, עודכן 13.12)",
       order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
       unverified: "אין הודעה מיוחדת על 24.12" },
     { site: "https://www.fromagerie-tourrette.com/le-restaurant-la-cloche-a-fromage/", map: "La Cloche à Fromage, 27 Rue des Tonneliers, Strasbourg", city: "strasbourg", name: "La Cloche à Fromage", type: "חלופה לצהריים", img: "raclette", addr: "27 Rue des Tonneliers, Strasbourg", tel: "+33388231319",
-      when: "24.12, צהריים (חלופה ל-La Fignette)", status: "idea",
+      when: "24.12, צהריים (חלופה)", status: "idea",
       note: "האתר לא נטען. ב-PagesJaunes מופיעים רק שני ושלישי 12:00–13:30 ו-19:00–21:30. הופיעה ברשימת המסעדות הפתוחות בחגים של 2024. כדאי להתקשר: 03 88 23 13 19.",
       unverified: "שעות ושפתוח ב-24.12" },
     { site: "https://noel.strasbourg.eu/", city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
@@ -774,9 +778,11 @@ window.TRIP = {
 
     },
     d24: {
-      lunch: { site: "https://lafignette.com/", map: "La Fignette, 5 Rue de la Vignette, Strasbourg", at: "12:35", time: "12:35–13:35", tel: "+33388329182", img: "spatzle", where: "La Fignette, סניף Petite France (5 Rue de la Vignette)", status: "plan",
-        order: ["Schnitzel – €22", "או Spätzle crème champignons – €17.50", "Tarte Flambée Gratinée – רק אם אפשר להוריד את החזיר"],
-        alt: "או La Cloche à Fromage", note: "פתוח כל יום 11:30–23:00 לפי אתר הסניף. אחרי הצהריים השווקים Saint-Thomas ו-Zix ממש ליד.", unverified: "אין הודעה מיוחדת על 24.12" },
+      lunch: { map: "Bravo La Tavola Sociale, 4 Rue du Vieux-Marché-aux-Vins, Strasbourg", at: "12:30", time: "12:30–13:30", where: "Bravo! La Tavola Sociale, ‏4 Rue du Vieux-Marché-aux-Vins", status: "booked",
+        alt: "✅ הוזמן ואושר: 12:30, שני אנשים, על שם אילנה. בלי פיקדון ובלי ערבות בכרטיס, עם בקשה לשולחן בפנים",
+        orderTitle: "מה יש", order: ["מסעדה איטלקית: אנטיפסטי, פינסה ופסטה טרייה של הבית", "בלי חזיר: לוותר על פרושוטו, ספק ונקניקים איטלקיים ולבקש senza maiale"],
+        note: "משוק הקתדרלה כרבע שעה הליכה מערבה, אז יוצאים בערך ב-12:10. אחרי הארוחה שוק Saint-Thomas כ-10 דקות הליכה, אז כדאי לסיים עד 13:30. La Fignette לא מקבלת הזמנות, ולכן הוזמן כאן.",
+        unverified: "התפריט לא פורסם באתר רשמי" },
       dinner: { site: "https://www.lebistrotdescocottes.fr/", map: "Le Bistrot des Cocottes, 5 Rue du Saumon, Strasbourg", at: "19:15", img: "faisan", where: "Le Bistrot des Cocottes", time: "19:15–21:00", status: "tobook", tel: "+33367070938",
         orderTitle: "תפריט חג (Menu de Noël), 89 € לאדם",
         order: ["אופרה של כבד אווז עם קונפי תאנים", "גרבלקס סלמון, צ'יפס אורז תפוח, אבוקדו, וואסאבי", "תרנגול מפוטם (chapon) ממולא פטריות יער, פירה כמהין", "גבינות", "קפה או תה גורמה מיוחד לחג"],
