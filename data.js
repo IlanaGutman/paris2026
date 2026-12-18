@@ -67,7 +67,6 @@ window.TRIP = {
     { id: "cathedral", text: "לוודא שעות פתיחה של הקתדרלה בערב החג, 24.12", due: "22.12" },
     { id: "vauban", text: "לוודא שעות פתיחה של תצפית Barrage Vauban ב-24.12", due: "22.12" },
     { id: "markets24", text: "לוודא את שעות כל השווקים בשטרסבורג ב-24.12 (מתוכנן 11:30–18:00)", due: "22.12" },
-    { id: "lights24", text: "לוודא את שעות מופעי האור ב-24.12: Place Broglie ב-17:00 והעץ ב-Place Kléber ב-18:00", due: "22.12" },
     { id: "weather", text: "לבדוק שוב את תחזית מזג האוויר לשטרסבורג", due: "22.12" },
     { id: "pack24", text: "24.12 בערב: לארוז את התיקים לקראת הרכבת לקולמר ב-07:21", due: "24.12" }
   ],
@@ -102,7 +101,7 @@ window.TRIP = {
       id: "d24", n: "24", date: "24.12", weekday: "חמישי", city: "strasbourg",
       title: "חג המולד בשטרסבורג: אטרקציות, שווקים ותאורת חג",
       note: "מתחילים ומסיימים במלון: Mercure Strasbourg Centre, 25 Rue Thomann.",
-      facts: ["הליכה כ-7.1 ק\"מ, כ-83 דקות נטו (הערכה)", "שקיעה בערך 16:37", "8 שווקים", "מופעי אור: 17:00 ו-18:00"],
+      facts: ["הליכה כ-7.1 ק\"מ, כ-83 דקות נטו (הערכה)", "שקיעה בערך 16:37", "8 שווקים", "מופעי אור 16:00–21:00 (אנחנו ב-17:00 וב-18:00)"],
       alert: "כל השווקים נסגרים סופית ב-18:00. שעות השווקים ב-24.12: 11:30–18:00 לפי התוכנית הרשמית 2026. הקתדרלה סגורה ב-24.12 אחר הצהריים.",
       parts: [
         {
@@ -134,8 +133,8 @@ window.TRIP = {
             { map: "Place du Temple Neuf, Strasbourg", t: "15:40", end: "16:00", kind: "market", what: "שוק Carré d'Or, Place du Temple Neuf", walk: "כ-10 דק'", pri: "גבוהה", img: "temple-neuf" },
             { map: "Rue des Orfèvres, Strasbourg", t: "16:00", end: "16:10", kind: "sight", what: "Rue des Orfèvres והרחובות המקושטים", walk: "1 דק'", pri: "גבוהה", img: "orfevres" },
             { site: "https://noel.strasbourg.eu/", map: "Place du Marché-aux-Poissons, Strasbourg", t: "16:15", end: "16:40", kind: "market", what: "Terrasse Rohan, שוק האוכל: יין חם ונשנושים", walk: "כ-5 דק'", pri: "גבוהה", note: "לצאת בזמן: כ-10–12 דק' הליכה ל-Broglie למופע של 17:00. ב-24.12 השווקים נסגרים ב-18:00.", img: "rohan" },
-            { map: "Place Broglie, Strasbourg", t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "כ-10–12 דק'", pri: "חובה", show: true, note: "מופע האור על חזית בניין העירייה: כל שעה עגולה 16:00–21:00, כל יום לפי התוכנית הרשמית 2026.", img: "broglie" },
-            { map: "Place Kléber, Strasbourg", t: "17:45", end: "18:20", kind: "sight", what: "Place Kléber, מופע האור והמוזיקה של העץ ב-18:00", walk: "5 דק'", pri: "חובה", show: true, note: "מופע האור והמוזיקה של העץ: כל שעה עגולה 16:00–21:00, כל יום לפי התוכנית הרשמית 2026", img: "kleber" }
+            { map: "Place Broglie, Strasbourg", t: "16:55", end: "17:40", kind: "market", what: "Christkindelsmärik, Place Broglie + מופע אור על בניין העירייה ב-17:00", walk: "כ-10–12 דק'", pri: "חובה", show: true, note: "תוכנית 24.12 הרשמית (נבדק ב-18.12): סיפור ותאורה על חזית בניין העירייה 16:00–21:00, והחזית מוארת עד חצות. המופע חוזר בכל שעה עגולה, אז ב-17:00 מתאים.", img: "broglie" },
+            { map: "Place Kléber, Strasbourg", t: "17:45", end: "18:20", kind: "sight", what: "Place Kléber, מופע האור והמוזיקה של העץ ב-18:00", walk: "5 דק'", pri: "חובה", show: true, note: "תוכנית 24.12 הרשמית (נבדק ב-18.12): מופע אור עם מוזיקה של העץ 16:00–21:00, ובלי מוזיקה 22:00–24:00. המופע חוזר בכל שעה עגולה, אז ב-18:00 מתאים", img: "kleber" }
           ]
         },
         {
@@ -151,7 +150,7 @@ window.TRIP = {
       id: "d25", n: "25", date: "25.12", weekday: "שישי", city: "colmar", live: true,
       title: "קולמר בחג המולד – עיר עתיקה, שווקי כריסמס, תעלות ותאורת חג",
       note: "קולמר פתוחה ב-25.12 (שטרסבורג כבר סגורה). כל ששת השווקים פתוחים 10:00–20:00 לפי עמוד השעות הרשמי ועמודי השווקים, השוק הגורמה והגלגל הענק 11:00–22:00. שקיעה בסביבות 16:40.",
-      facts: ["🏨 Grand Hôtel Bristol, ‏7 Place de la Gare, מול התחנה", "🚆 TER ‏07:21 ← 07:57, הוזמן", "🎄 שווקים 10:00–20:00", "🍴 שוק גורמה וגלגל ענק 11:00–22:00", "🎠 Place Rapp ‏12:00–20:00", "🌅 שקיעה ~16:40"],
+      facts: ["🏨 Grand Hôtel Bristol, ‏7 Place de la Gare, מול התחנה", "🚆 TER ‏07:21 ← 07:57, הוזמן", "🎄 שווקים 10:00–20:00", "🍴 שוק גורמה וגלגל ענק 11:00–22:00", "🎠 Place Rapp ‏11:00–20:00", "🌅 שקיעה ~16:40"],
       alert: "Musée Unterlinden סגור ב-25.12 ולכן לא בתכנית. Maison des Têtes לא נכלל. מיסת חג המולד ב-Saint-Martin היא 11:00–12:30, והביקור שלנו ב-14:05, אחרי המיסה.",
       parts: [
         {
@@ -198,7 +197,7 @@ window.TRIP = {
               photo: "ה-Koïfhus עם הגג הצבעוני מעל הכיכר, והתעלה מאחור.", hours: "25.12: 10:00–20:00", img: "ancienne-douane" },
             { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235017350_noel-feerique-colmar", map: "Place Rapp, Colmar", t: "16:10", end: "16:30", kind: "sight", extra: true, status: "opt", dur: "20 דק'", walk: "7 דק'", what: "Noël Féérique ב-Place Rapp", place: "Place Rapp",
               notesTitle: "מה עושים", notes: ["אזור אטרקציות חגיגי: Carrousel 1900, הקרוסלה הגדולה מסוסי עץ בצרפת", "מתקנים לילדים ולמבוגרים וקישוטי חג", "סיבוב בקרוסלה, אם רוצים (בתשלום)"],
-              hours: "25.12: 12:00–20:00 לפי עמוד האירוע", unverified: "עמוד השעות הכללי כותב 11:00. מחיר הקרוסלה לא פורסם", note: "זה אזור אטרקציות, לא אחד מששת השווקים הרשמיים.", img: "rapp" }
+              hours: "25.12: 11:00–20:00 לפי עמוד השעות הרשמי (נבדק ב-18.12)", unverified: "מחיר הקרוסלה לא פורסם. אפשר לברר בטלפון 03 89 29 64 39", note: "זה אזור אטרקציות, לא אחד מששת השווקים הרשמיים.", img: "rapp" }
           ]
         },
         {
@@ -301,7 +300,7 @@ window.TRIP = {
         { mk: 4, name: "Koïfhus (מקורה)", hours: "10:00–20:00", visits: ["14:40–15:15"], total: "35 דק'", what: "אומנים, מלאכת יד, מקום חם" },
         { mk: 5, name: "Place de l'Ancienne Douane", hours: "10:00–20:00", visits: ["15:15–16:00", "19:30–19:50"], total: "65 דק'", what: "כ-50 בקתות, מזרקת Schwendi, ה-Koïfhus מואר" },
         { mk: 6, name: "Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", visits: ["18:00–18:25", "+ ארוחת ערב 20:00–21:15 באפשרות א'"], total: "25 דק' (+75 באפשרות א')", what: "9 בקתות שפים, ליד הגלגל הענק" },
-        { extra: true, name: "Noël Féérique", place: "Place Rapp", hours: "12:00–20:00", visits: ["16:10–16:30"], total: "20 דק'", what: "Carrousel 1900 ומתקנים, אטרקציה ולא שוק" }
+        { extra: true, name: "Noël Féérique", place: "Place Rapp", hours: "11:00–20:00", visits: ["16:10–16:30"], total: "20 דק'", what: "Carrousel 1900 ומתקנים, אטרקציה ולא שוק" }
       ]
     },
     {
@@ -367,8 +366,8 @@ window.TRIP = {
     { score: 3, site: "https://www.noel-colmar.com/", map: "Place des Six Montagnes Noires, Colmar", city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
-    { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לארוחת ערב מוקדמת.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 30.12.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
-    { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי האתר הרשמי, אותן שעות כמו השוק הגורמה.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לארוחת ערב מוקדמת.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 3.1, וב-31.12 עד 17:00.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי עמוד השעות הרשמי: 25.12 ‏11:00–20:00, ובסופי שבוע 10:00–20:00. השעות 11:00–22:00 הופיעו רק באתרים לא רשמיים.", hours: { "25.12": "11:00–20:00", "26.12": "10:00–20:00" }, unverified: "26.12 מחושב לפי השעות של סוף שבוע, אין שורה מפורשת ליום הזה" },
     { score: 0, site: "https://ot-eguisheim.fr/En/To-Do/Events/Christmas-Market-f253000413.html", map: "Eguisheim, France", city: "colmar", name: "Eguisheim", img: "eguisheim", why: "כפר ליד קולמר, מהיפים באלזס.", note: "השוק סגור 24–26.12 וחוזר 27–30.12, כשאנחנו כבר בפריז. הכפר עצמו שווה ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
     { score: 0, site: "https://www.noel-colmar.com/fr/ribeauville-riquewihr", site2: "https://www.kaysersberg.com/visiter/noel-dans-la-vallee-de-kaysersberg/", map: "Riquewihr, France", city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr", why: "כפרי יין ציוריים ליד קולמר.", note: "השווקים הסתיימו ב-20.12. הכפרים עצמם עדיין שווים ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
 
@@ -378,9 +377,9 @@ window.TRIP = {
     { score: 2, site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", city: "paris", name: "Notre-Dame, Square René-Viviani", img: "notredame", why: "שוק אומנים קטן מול הקתדרלה, רק תוצרת צרפתית. הכי טוב למתנות.", note: "27.12 הוא היום האחרון.", hours: { "27.12": "10:00–21:00", "28.12": "סגור" } },
     { score: 2, site: "https://www.paris.fr/evenements/venez-visiter-le-village-de-noel-sur-le-parvis-de-l-hotel-de-ville-127485", map: "Parvis de l'Hôtel de Ville, Paris", city: "paris", name: "כפר חג המולד, Hôtel de Ville", img: "seine", why: "כפר חג המולד ברחבה מול בניין העירייה, במרכז, קרוב ל-Marais ולנוטרדאם.", hours: { "27.12": "11:00–21:00", "28.12": "11:00–21:00" } },
     { score: 2, site: "https://xmasparisladefense.com/marche-de-noel-de-la-defense/infos-pratiques/", map: "Parvis de La Défense", city: "paris", name: "La Défense", img: "ladefense", why: "הגדול באזור פריז, מעל שלוש מאות בקתות ומשטח החלקה. מחוץ למרכז, כעשרים דקות במטרו 1.", hours: { "27.12": "11:00–21:30", "28.12": "11:00–21:00" } },
-    { score: 1, map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות. התאריכים (עד 6.1) עוד זמניים לפי המארגן" },
-    { score: 1, map: "Quai Jacques-Chirac, Paris", city: "paris", name: "השוק ליד מגדל אייפל", img: "paris", why: "שוק ב-Quai Jacques-Chirac, למרגלות מגדל אייפל. 5.12–3.1 (תאריכים זמניים).", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות, לא פורסמו עדיין" },
-    { score: 1, map: "Jardins du Trocadéro, Paris", city: "paris", name: "Trocadéro, כפר החורף", img: "paris", why: "משטח החלקה ודוכנים מול מגדל אייפל.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, note: "החלקה 5.12–10.1 לפי paris.fr. סגירה ב-22:00 לפי כל המקורות.", unverified: "שעת הפתיחה: 10:00 או 11:00, מקורות סותרים" },
+    { score: 1, map: "Église Saint-Germain-des-Prés, Paris", city: "paris", name: "Saint-Germain-des-Prés", img: "stgermain", why: "קטן ואלגנטי, סביב הכנסייה. משתלב טוב עם ערב ברובע.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, note: "Sortir à Paris מציין בערך 10:00–21:00 בסופי שבוע ו-11:00–21:00 בימי חול, כהערכה.", unverified: "שעות רשמיות לא פורסמו (נבדק ב-18.12). התאריכים (27.11–6.1) עוד זמניים" },
+    { score: 1, map: "Quai Jacques-Chirac, Paris", city: "paris", name: "השוק ליד מגדל אייפל", img: "paris", why: "שוק ב-Quai Jacques-Chirac, למרגלות מגדל אייפל. 5.12–3.1 (תאריכים זמניים).", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, unverified: "שעות לא פורסמו (נבדק ב-18.12). התאריכים עוד זמניים" },
+    { score: 1, map: "Jardins du Trocadéro, Paris", city: "paris", name: "Trocadéro, כפר החורף", img: "paris", why: "משטח החלקה ודוכנים מול מגדל אייפל.", hours: { "27.12": "לא פורסם", "28.12": "לא פורסם" }, note: "החלקה 5.12–10.1 לפי paris.fr. סגירה ב-22:00 לפי כל המקורות.", unverified: "שעת הפתיחה 10:00 או 11:00, המקורות סותרים (נבדק ב-18.12)" },
     { score: 1, map: "Parc de la Villette, Paris", city: "paris", name: "כפר חג המולד, La Villette", img: "paris", why: "בצפון-מזרח העיר, רחוק מהמסלול שלנו.", site: "https://www.lavillette.com/manifestations/le-village-de-noel-de-la-villette/", note: "27.12 הוא היום האחרון.", hours: { "27.12": "10:00–22:00", "28.12": "סגור" } }
   ],
 
