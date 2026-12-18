@@ -171,6 +171,7 @@
   // Put lunch and dinner into the timeline by their time slot (m.at)
   // Numbered stops for the day map: one per place (consecutive repeats merged)
   const STOPS = {};
+  const PIN_KINDS = [["lunch", "צהריים"], ["dinner", "ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
   function addStop(S, d, map, info) {
     if (!S || !map) return "";
     const last = S[S.length - 1];
@@ -202,7 +203,7 @@
     } };
     rows.forEach((r) => {
       flush(r.t || "99:99");
-      const sk = r.stopKind || r.kind;
+      const sk = r.stopKind || (r.show && r.kind === "sight" ? "show" : r.kind);
       const sid = r.map && sk !== "transport" || r.stopKind ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: sk, label: r.what, note: r.note, site: r.site }) : "";
       const aid = sid || rid();
       if (d.live && r.t) LV.push({ key: r.t + "|" + r.what, t: r.t, end: r.end || "", what: r.what, map: r.map, opt: r.status === "opt", anchor: aid });
@@ -240,9 +241,9 @@
       <h3>🗺️ המסלול של היום</h3>
       <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
       <div class="dm-map" id="map-${d.id}"></div>
-      ${d.live ? `<div class="dm-legend">${[["sight", "אטרקציה"], ["market", "שוק"], ["food", "אוכל"], ["stay", "לינה"], ["transport", "תחבורה"], ["photo", "צילום"]].map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""}
+      ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
       <div class="dm-detail" hidden></div>
-      <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
+      <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop k-${esc(x.kind || "")}${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
       ${off.length ? `<p class="hint">לא על המפה: ${off.map((x) => rich(x.label)).join(", ")}</p>` : ""}
     </section>`;
   }
@@ -294,9 +295,9 @@
       const inCity = on.filter((x) => !r || !r.city || near(G[x.map], r.city));
       const seq = inCity.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]);
       if (r && r.poly && r.stops && r.stops.join("|") === seq.join("|")) {
-        LF.polyline(decodePoly(r.poly), { color: "#1f4e8c", weight: 4, opacity: 0.75 }).addTo(map);
+        LF.polyline(decodePoly(r.poly), { color: "#3a3f47", weight: 4, opacity: 0.6 }).addTo(map);
       } else if (seq.length > 1) {
-        LF.polyline(seq.map((m) => G[m]), { color: "#1f4e8c", weight: 3, opacity: 0.7, dashArray: "6 8" }).addTo(map);
+        LF.polyline(seq.map((m) => G[m]), { color: "#3a3f47", weight: 3, opacity: 0.6, dashArray: "6 8" }).addTo(map);
       }
       const markers = {}, byPlace = {};
       on.forEach((x) => (byPlace[x.map] = byPlace[x.map] || []).push(x));
