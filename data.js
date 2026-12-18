@@ -48,7 +48,7 @@ window.TRIP = {
     { id: "cocottes", text: "להזמין שולחן לשניים ב-Le Bistrot des Cocottes ל-24.12 ב-19:15 (טל' 03 67 07 09 38, נדרשת ערבות בכרטיס אשראי)", due: "15.12" },
     { id: "cocottes-menu", text: "לוודא מול המסעדה את תפריט החג והמחיר (באתר ב-13.12: 89 € לאדם)", due: "15.12" },
     { id: "janou28", text: "להזמין שולחן לשניים ב-Chez Janou ל-28.12 ב-20:30 (דרך האתר או 01 42 72 28 41)", due: "22.12" },
-    { id: "dinner23", text: "להחליט על ארוחת ערב ב-23.12 (רעיון: La Binchstub)" },
+    { id: "dinner23b", text: "ב-23.12: לבטל ב-Binchstub Broglie את ההזמנה שלא נשתמש בה (19:00 או 21:30)" },
     { id: "c25-luggage", day: "d25", text: "לאשר מול Grand Hôtel Bristol שאפשר להשאיר מזוודות לפני הצ'ק-אין (25.12 ב-08:05)", due: "22.12" },
     { id: "c25-checkin", day: "d25", text: "לאשר מול המלון צ'ק-אין מאוחר ב-25.12 (21:30–22:00)", due: "22.12" },
     { id: "c25-lunch", day: "d25", text: "לאשר ש-La Cour des Anges פתוחה ב-25.12 בצהריים ולהזמין שולחן לשניים ל-12:50 (טל' 03 89 24 98 02)", due: "22.12" },
@@ -458,7 +458,7 @@ window.TRIP = {
       what: "בצק דק ופריך מאוד, מרוח בקרם פרש עם בצל, ונאפה בתנור לוהט. המאכל שהכי מזוהה עם שטרסבורג, והראשון שכל מדריך ממליץ עליו.",
       porkNote: "בגרסה הקלאסית יש קוביות בייקון. להזמין Munster או Gratinée בלי בייקון, או גרסה מתוקה עם תפוחים וקינמון. גם ב-Forestière לבקש sans lardons",
       best: [{ name: "Mama Bubbele", addr: "2 Quai des Bateliers, Strasbourg", why: "Enjoy Strasbourg כותב שזו כנראה מסעדת הטארט פלמבה הטובה בעיר", src: "https://www.enjoystrasbourg.com/best-tarte-flambee-strasbourg/" },
-             { name: "La Binchstub", addr: "6 Rue du Tonnelet Rouge, Strasbourg", why: "מתמחה רק בטארט פלמבה, כולל גרסאות מתוקות. כבר בתכנית ב-23.12", src: "https://www.enjoystrasbourg.com/best-tarte-flambee-strasbourg/" }] },
+             { name: "La Binchstub", addr: "6 Rue du Tonnelet Rouge, Strasbourg", why: "מתמחה רק בטארט פלמבה, כולל גרסאות מתוקות. יש לנו הזמנה בסניף Broglie ב-23.12", src: "https://www.enjoystrasbourg.com/best-tarte-flambee-strasbourg/" }] },
     { id: "s-choucroute", city: "strasbourg", name: "Choucroute aux poissons", he: "שוקרוט (כרוב כבוש) עם דגים", img: "choucroute-mer", pork: "yes",
       what: "כרוב כבוש שמתבשל ביין לבן אלזסי, המנה הלאומית של אלזס. בשטרסבורג מקובל לאכול גם גרסה עם דגים.",
       porkNote: "ב-Choucroute garnie הקלאסית יש נקניקיות ובשר חזיר. הגרסה בלי חזיר: Choucroute aux poissons / de la mer",
@@ -582,9 +582,9 @@ window.TRIP = {
 
   // מסעדות (מתוך התכנון; שעות שלא אומתו מסומנות)
   restaurants: [
-    { site: "https://www.binchstub.fr/", city: "strasbourg", name: "La Binchstub", type: "טארט פלמבה", addr: "6 Rue du Tonnelet Rouge, Strasbourg", img: "tarte-binchstub",
-      when: "23.12, ארוחת ערב 20:30", status: "idea",
-      note: "באתר כתוב: פתוח כל יום בצהריים ובערב מ-18:30. באתר יש כפתור הזמנה (Zenchef), כדאי לנסות להזמין. אם אין מקום: להגיע מוקדם או לחכות בתור.", hours: "כל יום צהריים, ערב מ-18:30 (לפי האתר)" },
+    { site: "https://www.binchstub.fr/", city: "strasbourg", name: "Binchstub Broglie", type: "טארט פלמבה", addr: "28 Impasse de l'Écrevisse, Strasbourg", img: "tarte-binchstub",
+      when: "23.12, ארוחת ערב: הוזמן ל-19:00 או 21:30", status: "booked",
+      note: ["הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30", "ב-19:00: אחרי שעה קצרה בשוק ב-Place Kléber, וחוזרים לשוק אחרי הארוחה עד 21:00", "ב-21:30: אחרי השוק ב-Place Kléber, שנסגר ב-21:00", "לבטל את ההזמנה שלא משתמשים בה"], hours: "כל יום צהריים, ערב מ-18:30 (לפי האתר)" },
     { site: "https://www.lebistrotdescocottes.fr/", city: "strasbourg", name: "Le Bistrot des Cocottes", type: "ארוחת חג", addr: "5 Rue du Saumon, Strasbourg", img: "faisan",
       when: "24.12, 19:15–21:00", status: "tobook", tel: "+33367070938", link: "https://www.lebistrotdescocottes.fr/en/menus/",
       note: "להזמין שולחן לשניים ל-19:15, טלפון 03 67 07 09 38 או דרך האתר. לפי האתר, הזמנה לערב 24.12 דורשת ערבות בכרטיס אשראי. ב-TheFork הופיע \"אין זמינות כרגע\", אז כדאי להתקשר.",
@@ -764,8 +764,10 @@ window.TRIP = {
   meals: {
     d23: {
       lunch: { at: "13:30", img: "gare-est", where: "על הדרך: לקנות משהו ולקחת", status: "plan", note: "יום של טיסה (נחיתה 13:00) ורכבת ב-15:55, אז אוכלים משהו קטן בדרך מהשדה או ב-Gare de l'Est." },
-      dinner: { site: "https://www.binchstub.fr/", map: "La Binchstub, 6 Rue du Tonnelet Rouge, Strasbourg", at: "20:30", img: "tarte-binchstub", where: "La Binchstub", time: "20:30", status: "idea", order: ["טארט פלמבה"],
-        note: "6 Rue du Tonnelet Rouge. פתוח כל יום, ערב מ-18:30 לפי האתר. כדאי לנסות להזמין דרך האתר; אם אין מקום, להגיע מוקדם או לחכות בתור." }
+      dinner: { site: "https://www.binchstub.fr/", map: "Binchstub Broglie, 28 Impasse de l'Écrevisse, Strasbourg", at: "19:00", img: "tarte-binchstub", where: "Binchstub Broglie, ‏28 Impasse de l'Écrevisse", time: "19:00 או 21:30", status: "booked", order: ["טארט פלמבה"],
+        alt: "✅ הוזמנו שני מקומות: 19:00 על שם אילנה, ו-21:30",
+        note: "אפשרות 1, ב-19:00: שעה קצרה בשוק ב-Place Kléber, ארוחה, ואחריה חוזרים לשוק עד שנסגר ב-21:00.\nאפשרות 2, ב-21:30: כל השוק ב-Place Kléber מ-18:30 עד 21:00, ואחריו ארוחה.\nהמסעדה כמה דקות הליכה מ-Place Kléber, ליד Place Broglie.\nלבטל את ההזמנה שלא משתמשים בה." }
+
     },
     d24: {
       lunch: { site: "https://lafignette.com/", map: "La Fignette, 5 Rue de la Vignette, Strasbourg", at: "12:35", time: "12:35–13:35", tel: "+33388329182", img: "spatzle", where: "La Fignette, סניף Petite France (5 Rue de la Vignette)", status: "plan",
