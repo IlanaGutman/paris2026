@@ -60,6 +60,12 @@ window.TRIP = {
     { id: "c25-markets", day: "d25", text: "לוודא שוב את שעות השווקים בקולמר ב-25.12 (מתוכנן 10:00–20:00, גורמה 11:00–22:00)", due: "23.12" },
     { id: "c25-wheel", day: "d25", text: "לוודא את שעות הגלגל הענק והמחיר (לפי האתר: 11:00–22:00, מבוגר 10 €)", due: "23.12" },
     { id: "c25-weather", day: "d25", text: "לבדוק תחזית לקולמר ל-25.12: גשם ושלג", due: "24.12" },
+    { id: "p27-eiffel", day: "d27", text: "אם רוצים לעלות למגדל אייפל ב-27.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "22.12" },
+    { id: "p27-lunch", day: "d27", text: "27.12 בצהריים: לוודא ש-Bistro Saint-Dominique פתוח בראשון ולהזמין שולחן לשניים ל-12:15 (טל' 01 45 55 80 42 או TheFork)", due: "24.12" },
+    { id: "p27-nd", day: "d27", text: "לשריין חלון כניסה חינם לנוטרדאם ב-27.12 בסביבות 16:30 (באתר או באפליקציה הרשמיים)", due: "26.12" },
+    { id: "p27-dinner", day: "d27", text: "להחליט על הערב של 27.12 (שייט ו-Allard, או Saint-Germain ו-Semilla) ולהזמין שולחן לשניים", due: "24.12" },
+    { id: "p28-lunch", day: "d28", text: "להזמין שולחן לשניים ב-Les Canailles Pigalle ל-28.12 ב-12:15 (דרך האתר או 01 48 74 10 48)", due: "24.12" },
+    { id: "p28-louvre", day: "d28", text: "רק אם רוצים להיכנס ללובר ב-28.12: להזמין חלון זמן מראש (חובה בין 19.12 ל-4.1, 32 € לאדם)", due: "26.12" },
     { id: "insurance", text: "ביטוח נסיעות" },
     { id: "clothes", text: "להכין בגדים חמים ונעליים עמידות למים: מעיל, שכבה תרמית, כפפות, כובע, צעיף, מטרייה" },
     { id: "breakfast", text: "לבדוק אם ארוחת הבוקר כלולה בהזמנה ב-Mercure Strasbourg Centre", due: "20.12" },
@@ -325,7 +331,7 @@ window.TRIP = {
         {
           name: "חלק א'", range: "08:35–12:10", title: "טרוקדרו, מגדל אייפל ו-Champ de Mars",
           rows: [
-            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "08:35", end: "08:40", kind: "stay", status: "booked", dur: "5 דק'", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
+            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "08:35", end: "08:40", kind: "stay", status: "plan", dur: "5 דק'", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
             { t: "08:40", end: "09:00", kind: "transport", status: "plan", dur: "כ-20 דק'", what: "מטרו 9 מ-Richelieu–Drouot ל-Trocadéro", note: "התחנה Richelieu–Drouot ליד המלון. קו 9 ישיר, כיוון Pont de Sèvres, 9 תחנות, כ-15 דק' נסיעה. כרטיס Métro-Train-RER (‏2.55 € ב-2026).", unverified: "זמן הנסיעה מאתר מסלולים חיצוני (אתר RATP לא היה נגיש לבדיקה). לבדוק ב-Google Maps ביום", img: "step-station" },
             { map: "Place du Trocadéro, Paris", t: "09:00", end: "09:35", kind: "photo", status: "plan", pri: "חובה", dur: "35 דק'", walk: "יציאה מתחנת Trocadéro", what: "Place du Trocadéro", place: "הרחבה של Palais de Chaillot",
               notesTitle: "מה עושים", notes: ["התצפית הקלאסית על מגדל אייפל", "Palais de Chaillot והגנים שיורדים לסיין", "בבוקר עוד שקט: כפר החורף ומשטח ההחלקה בגנים נפתחים רק ב-10:00"],
@@ -384,7 +390,7 @@ window.TRIP = {
                 hours: "לפי Offi: כל יום 10:15–22:45, כל 30 דק', משתנה לפי עונה", unverified: "לוח היציאות לדצמבר לא נטען באתר הרשמי. לבדוק לפני", img: "bateaux" },
               { site: "https://www.restaurant-allard.fr/", map: "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", tel: "+33143264823", t: "20:30", end: "21:50", kind: "dinner", status: "idea", dur: "80 דק'", walk: "8 דק'", what: "ארוחת ערב ב-Allard", place: "41 Rue Saint-André-des-Arts",
                 hours: "ראשון בערב 19:00–22:00 (לפי מישלן)", note: "ביסטרו צרפתי מסורתי של קבוצת Ducasse, ברשימת מישלן. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "steakfrites" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "booked", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Pont Neuf בקו 7 ל-Opéra, ואז קו 8 תחנה אחת ל-Richelieu–Drouot (כ-12 דק' נסיעה). או מונית.", unverified: "זמן הנסיעה לא אומת ב-RATP", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Pont Neuf בקו 7 ל-Opéra, ואז קו 8 תחנה אחת ל-Richelieu–Drouot (כ-12 דק' נסיעה). או מונית.", unverified: "זמן הנסיעה לא אומת ב-RATP", img: "italiens" }
             ] },
           { id: "B", label: "ב'", title: "Saint-Germain-des-Prés וארוחת ערב ב-Semilla", where: "Semilla, ‏54 Rue de Seine", time: "19:45–21:15", img: "stgermain", status: "idea",
             desc: ["הליכה לגדה השמאלית", "כנסיית Saint-Germain-des-Prés, אחת העתיקות בפריז", "Café de Flore ו-Les Deux Magots, מבחוץ או למשקה חם", "ארוחת ערב ב-Semilla"],
@@ -396,7 +402,7 @@ window.TRIP = {
                 notesTitle: "מה עושים", notes: ["הכנסייה מבחוץ, או בפנים אם פתוחה", "Café de Flore ו-Les Deux Magots", "השוק הקטן סביב הכנסייה: לא מחמשת השווקים, והשעות לא פורסמו"], img: "stgermain" },
               { site: "https://www.semillaparis.com/", map: "Semilla, 54 Rue de Seine, 75006 Paris", tel: "+33143543450", t: "19:45", end: "21:15", kind: "dinner", status: "idea", dur: "90 דק'", walk: "5 דק'", what: "ארוחת ערב ב-Semilla", place: "54 Rue de Seine",
                 hours: "ראשון בערב 19:00–22:30 (לפי מישלן)", note: "ברשימת מישלן. מישלן מזכירים דג (Maigre) צלוי ברוטב Noilly Prat ומרק ארטישוק ירושלמי. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "stgermain" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:15", end: "21:45", kind: "stay", status: "booked", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Saint-Germain-des-Prés בקו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 (כיוון Balard) שלוש תחנות ל-Richelieu–Drouot, כ-23 דק'.", unverified: "זמן הנסיעה מאתר מסלולים חיצוני. לבדוק ב-Google Maps", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:15", end: "21:45", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Saint-Germain-des-Prés בקו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 (כיוון Balard) שלוש תחנות ל-Richelieu–Drouot, כ-23 דק'.", unverified: "זמן הנסיעה מאתר מסלולים חיצוני. לבדוק ב-Google Maps", img: "italiens" }
             ] }
         ]
       },
@@ -428,7 +434,7 @@ window.TRIP = {
         {
           name: "חלק א'", range: "09:00–12:05", title: "בוקר במונמארטר",
           rows: [
-            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:00", end: "09:00", kind: "stay", status: "booked", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
+            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:00", end: "09:00", kind: "stay", status: "plan", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
             { t: "09:00", end: "09:25", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו 12 ל-Abbesses", note: "כ-8–10 דק' הליכה ל-Notre-Dame-de-Lorette, ואז 3 תחנות בקו 12. Abbesses תחנה עמוקה: לעלות במעלית. אפשר גם ללכת כל הדרך: כ-23 דק' (1.7 ק\"מ), בעלייה בסוף.", unverified: "זמני הנסיעה הם הערכה. לבדוק ב-Google Maps", img: "step-station" },
             { map: "Square Jehan-Rictus, Paris", t: "09:25", end: "09:45", kind: "photo", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "יציאה מתחנת Abbesses", what: "Le Mur des Je t'aime", place: "Square Jehan-Rictus, Place des Abbesses",
               notesTitle: "מה עושים", notes: ["הקיר עם \"אני אוהב אותך\" ביותר מ-250 שפות", "Place des Abbesses והכניסה הישנה למטרו"],
@@ -480,7 +486,7 @@ window.TRIP = {
             budget: "לא נבדק", unverified: "אין באתר מידע על אוכל צמחוני",
             rows: [
               { site: "https://xmasparisladefense.com/en/where-to-eat/", map: "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", t: "19:30", end: "20:30", kind: "dinner", status: "plan", dur: "שעה", walk: "בתוך השוק", what: "ארוחת ערב בדוכני השוק", hours: "עד 21:00", img: "ladefense" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "20:30", end: "21:05", kind: "stay", status: "booked", dur: "כ-35 דק'", what: "חזרה למלון", note: "RER A מ-La Défense ל-Auber, 2 תחנות (כ-10–12 דק'), ואז 7–10 דק' הליכה למלון.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "20:30", end: "21:05", kind: "stay", status: "plan", dur: "כ-35 דק'", what: "חזרה למלון", note: "RER A מ-La Défense ל-Auber, 2 תחנות (כ-10–12 דק'), ואז 7–10 דק' הליכה למלון.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
             ] },
           { id: "B", label: "ב'", title: "Chez Janou ב-Marais (המלצה של דריזין)", where: "Chez Janou, ‏2 Rue Roger Verlomme", time: "20:30–22:00", img: "seine", status: "tobook",
             desc: ["ההמלצה של דריזין", "להזמין: סטייק ותפוחי אדמה, ולקינוח המוס שוקולד המפורסם", "פתוח כל יום בצהריים ובערב לפי האתר"],
@@ -491,7 +497,7 @@ window.TRIP = {
               { t: "19:35", end: "20:20", kind: "transport", status: "plan", dur: "כ-45 דק'", what: "מטרו 1 מ-La Défense ל-Saint-Paul", note: "קו 1 ישיר, ומשם הליכה קצרה ל-Rue Roger Verlomme.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
               { site: "https://www.chezjanou.com/", map: "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", tel: "+33142722841", t: "20:30", end: "22:00", kind: "dinner", status: "tobook", dur: "90 דק'", what: "ארוחת ערב ב-Chez Janou", place: "2 Rue Roger Verlomme (Le Marais)",
                 note: "להזמין דרך האתר או בטלפון 01 42 72 28 41. לא הוזמן.", unverified: "שעות בערב 28.12", img: "seine" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "booked", dur: "כ-30 דק'", what: "חזרה למלון", note: "במטרו או במונית.", unverified: "המסלול לא נבדק. לבדוק ב-Google Maps", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "במטרו או במונית.", unverified: "המסלול לא נבדק. לבדוק ב-Google Maps", img: "italiens" }
             ] },
           { id: "C", label: "ג'", title: "Bouillon Chartier ליד המלון", where: "Bouillon Chartier Grands Boulevards, ‏7 Rue du Faubourg Montmartre", time: "20:10–21:30", img: "chartier", status: "plan",
             desc: ["Bouillon פריזאי קלאסי ולא יקר", "כ-8 דק' הליכה מהמלון", "פתוח 365 יום בשנה, 11:30–24:00 (האתר הרשמי)"],
@@ -501,7 +507,7 @@ window.TRIP = {
             rows: [
               { t: "19:35", end: "20:05", kind: "transport", status: "plan", dur: "כ-30 דק'", what: "RER A מ-La Défense ל-Auber", note: "2 תחנות, כ-10–12 דק', ואז הליכה.", unverified: "זמן הנסיעה הוא הערכה", img: "step-rerb" },
               { site: "https://www.bouillon-chartier.com/en/", map: "Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris", t: "20:10", end: "21:30", kind: "dinner", status: "plan", dur: "80 דק'", what: "ארוחת ערב ב-Bouillon Chartier", place: "7 Rue du Faubourg Montmartre", hours: "כל יום 11:30–24:00, בלי הזמנות", note: "לשאול: Est-ce que ce plat contient du porc ou des lardons ?", img: "chartier" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:30", end: "21:40", kind: "stay", status: "booked", dur: "10 דק'", walk: "8 דק'", what: "חזרה למלון ברגל", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:30", end: "21:40", kind: "stay", status: "plan", dur: "10 דק'", walk: "8 דק'", what: "חזרה למלון ברגל", img: "italiens" }
             ] }
         ]
       },

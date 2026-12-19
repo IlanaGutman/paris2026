@@ -74,9 +74,16 @@
   const todoState = store.get("todos");
   function renderStats() {
     const open = T.todos.filter((t) => !todoState[t.id]).length;
-    const all = T.days.flatMap((d) => d.items || d.parts.flatMap((p) => p.rows));
-    const booked = all.filter((i) => i.status === "booked").length;
-    const tobook = all.filter((i) => i.status === "tobook").length;
+    // Everything in the plan: day rows, rows of the default dinner option, and meals (each meal option counts once:
+    // only the first, the main choice). One place on one day counts once (e.g. hotel bag drop + check-in).
+    const all = T.days.flatMap((d) => {
+      const rows = [...(d.items || []), ...(d.parts || []).flatMap((p) => p.rows || []), ...(d.dinner ? (d.dinner.options.find((o) => o.id === d.dinner.def) || d.dinner.options[0]).rows || [] : [])];
+      const m = (T.meals || {})[d.id] || {};
+      const meals = ["lunch", "dinner"].map((k) => m[k] && (m[k].options ? m[k].options[0] : m[k])).filter(Boolean);
+      return [...rows, ...meals].map((x) => ({ s: x.status, key: d.id + "|" + (x.map || x.where || x.what) }));
+    });
+    const count = (st) => new Set(all.filter((x) => x.s === st).map((x) => x.key)).size;
+    const booked = count("booked"), tobook = count("tobook");
     $("stats").innerHTML =
       `<span>7 ימים · 3 ערים</span><span class="g"><strong>${booked}</strong> הוזמנו</span>` +
       `<span class="w"><strong>${tobook}</strong> להזמין</span><span><strong>${open}</strong> משימות פתוחות</span>`;
