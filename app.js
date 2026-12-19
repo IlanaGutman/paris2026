@@ -174,10 +174,10 @@
   const PIN_KINDS = [["lunch", "צהריים"], ["dinner", "ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
   function addStop(S, d, map, info) {
     if (!S || !map) return "";
-    const last = S[S.length - 1];
+    const main = S.filter((x) => !x.alt), last = main[main.length - 1];
     if (last && last.map === map) return last.id;
     const id = `${d.id}-st${S.length + 1}`;
-    S.push(Object.assign({ id, n: S.length + 1, map, day: d.id }, info));
+    S.push(Object.assign({ id, n: main.length + 1, map, day: d.id }, info));
     return id;
   }
   const tagId = (html, id) => (id ? html.replace("<li", `<li id="${id}"`) : html);
@@ -195,6 +195,12 @@
       const x = ms.shift();
       const sid = addStop(S, d, x.m.map, { t: x.m.time || x.m.at, kind: x.k, label: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, note: x.m.note, site: x.m.site });
       const aid = sid || rid();
+      // Other meal options (e.g. "אפשרות 2"): own pin "9ב", not part of the walking route
+      (x.m.options || []).slice(1).forEach((o, i) => {
+        const base = S && S.find((y) => y.id === sid);
+        if (!S || !o.map || !base) return;
+        S.push({ id: `${d.id}-alt${S.length + 1}`, n: base.n + "אבגד"[i + 1], alt: true, map: o.map, day: d.id, t: o.time || x.m.time || x.m.at, kind: x.k, label: `אפשרות ${i + 2}: ` + o.where, note: o.note, site: o.site });
+      });
       LV.push({ key: x.k + "@" + x.m.at, t: x.m.at, end: (x.m.time || "").split("–")[1] || "", what: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, map: x.m.map, anchor: aid });
       const box = x.m.options
         ? `<div class="meal-opts">${x.m.options.map((o, i) => `<div class="meal-opt"><span class="opt-n">אפשרות ${i + 1}</span>${mealBox(x.k, o)}</div>`).join("")}</div>`
@@ -287,12 +293,13 @@
       LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
       const col = getComputedStyle(box.closest(".day") || box).getPropertyValue("--c").trim() || "#b3282d";
       // Saved walking routes: "d25" and variants like "d25-B" (dinner choice); use the one made for exactly these stops
-      const inC0 = on.filter((x) => !ROUTES[id] || !ROUTES[id].city || near(G[x.map], ROUTES[id].city));
+      const onR = on.filter((x) => !x.alt);
+      const inC0 = onR.filter((x) => !ROUTES[id] || !ROUTES[id].city || near(G[x.map], ROUTES[id].city));
       const seq0 = inC0.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]).join("|");
       const r = Object.keys(ROUTES).filter((k) => k === id || k.startsWith(id + "-")).map((k) => ROUTES[k]).find((x) => x.stops && x.stops.join("|") === seq0) || ROUTES[id];
       // The saved walking route is used only if it was made for exactly these stops;
       // otherwise (the schedule changed) draw straight lines between the stops in order.
-      const inCity = on.filter((x) => !r || !r.city || near(G[x.map], r.city));
+      const inCity = onR.filter((x) => !r || !r.city || near(G[x.map], r.city));
       const seq = inCity.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]);
       if (r && r.poly && r.stops && r.stops.join("|") === seq.join("|")) {
         LF.polyline(decodePoly(r.poly), { color: "#3a3f47", weight: 4, opacity: 0.6 }).addTo(map);
