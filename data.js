@@ -765,7 +765,32 @@ window.TRIP = {
     { city: "paris", name: "Le Mermoz", type: "ניאו-ביסטרו", area: "ליד Champs-Élysées", addr: "16 Rue Jean-Mermoz, 75008 Paris", site: "https://www.lemermozparis.fr/",
       rating: "ברשימת מישלן: \"ניאו-ביסטרו ידידותי\"",
       open: "שני עד שישי 12:15–14:00, 19:15–22:00: סגור ב-27.12, פתוח ב-28.12", book: "Zenchef או 01 45 63 65 26",
-      why: "צהריים ב-28.12 ביום של Champs-Élysées." }
+      why: "צהריים ב-28.12 ביום של Champs-Élysées." },
+    // מדורגות: Bib Gourmand של מישלן (ארוחה טובה במחיר נוח) + דירוג Google
+    { city: "paris", name: "BRU", type: "ביסטרו צרפתי-קריאולי", area: "Pigalle (9e), אותו רובע כמו המלון", addr: "28 Rue Jean-Baptiste-Pigalle, 75009 Paris", map: "BRU Paris, 28 Rue Jean-Baptiste-Pigalle, 75009 Paris", site: "https://www.bruparis.com/", src: "https://guide.michelin.com/en/best-of/a-selection-of-bib-gourmand-restaurants-in-paris",
+      rating: "Michelin: Bib Gourmand · Google 4.8 (851 ביקורות)", price: "€€ לפי מישلן",
+      book: "מישלן: חובה להזמין", why: "מטבח \"טרופי-צרפתי\" של השפית Julia de Laguarigue. הדירוג הכי גבוה ב-Google מבין מסעדות ה-Bib כאן.", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Le Tire-Bouchon Rodier", type: "ביסטרו ובר יין", area: "9e, אותו רובע כמו המלון", addr: "47 Rue Claude-Rodier, 75009 Paris", site: "https://letirebouchonrodier.com/", src: "https://guide.michelin.com/en/best-of/a-selection-of-bib-gourmand-restaurants-in-paris",
+      rating: "Michelin: Bib Gourmand · Google 4.6 (352 ביקורות)", price: "€€ לפי מישלן",
+      why: "ביסטרו עם בר ושולחנות לחלוק.", order: "ניוקי דלעת עם מימולט וקארי, בריוש פרדו עם קרמל מלוח (מהתיאור של מישלן)", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Le Savarin", type: "ביסטרו צרפתי קלאסי", area: "9e, אותו רובע כמו המלון", addr: "4 Rue de Navarin, 75009 Paris", site: "https://www.lapantruchoise.com/lesavarin", src: "https://guide.michelin.com/en/best-of/affordable-restaurants-paris",
+      rating: "Michelin: Bib Gourmand (חדש 2026) · Google 4.6 (1,167 ביקורות)", price: "€€ לפי מישלן",
+      why: "ביסטרו פריזאי קלאסי, של הקבוצה של Le Coucou.", order: "טרטר בקר בחיתוך יד עם צ'יפס, אי צף פרלינה", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Le Coucou", type: "ביסטרו עם הרבה ירקות", area: "9e, אותו רובע כמו המלון", addr: "14 Rue Bochart-de-Saron, 75009 Paris", site: "https://www.lapantruchoise.com/lecoucou", src: "https://guide.michelin.com/en/best-of/affordable-restaurants-paris",
+      rating: "Michelin: Bib Gourmand (חדש 2026) · Google 4.6 (599 ביקורות)", price: "€€ לפי מישלן",
+      why: "בוחרים תוספת ירקות ואז בשר או דג היום. קל לוותר על חזיר.", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Adami", type: "איטלקי, פסטה", area: "Pigalle (9e)", addr: "19 bis Rue Pierre-Fontaine, 75009 Paris", map: "Adami, 19bis Rue Pierre Fontaine, 75009 Paris", site: "https://adamiparis.com/", src: "https://guide.michelin.com/en/best-of/affordable-restaurants-paris",
+      rating: "Michelin: Bib Gourmand (חדש 2026) · Google 4.5 (685 ביקורות)", price: "€€ לפי מישלן",
+      why: "בר ארוך מול המטבח, מנות לחלוק.", order: "ניוקי ריקוטה ומוצרלה מעושנת", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Mắm From Hanoï", type: "וייטנאמי", area: "Sentier (2e), קרוב למלון", addr: "39 Rue de Cléry, 75002 Paris", site: "https://mamfromhanoi.com/", src: "https://guide.michelin.com/en/best-of/a-selection-of-bib-gourmand-restaurants-in-paris",
+      rating: "Michelin: Bib Gourmand · Google 4.7 (2,132 ביקורות)", price: "€€ לפי מישלן",
+      book: "מישלן: להזמין כמה ימים מראש", why: "מרק פו של צפון וייטנאם. האגרולים המפורסמים שלהם עם חזיר.", order: "פו (לא האגרולים)", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Le Bistrot des Fables", type: "ביסטרו צרפתי מסורתי", area: "ליד מגדל אייפל (7e)", addr: "139 Rue Saint-Dominique, 75007 Paris", site: "https://bistrotdesfables.fr/", src: "https://guide.michelin.com/en/best-of/a-selection-of-bib-gourmand-restaurants-in-paris",
+      rating: "Michelin: Bib Gourmand · Google 4.4 (656 ביקורות)", price: "€€ לפי מישלן",
+      why: "הגרסה החדשה של המסעדה של Christian Constant. מתאים ליום של אייפל.", order: "צדפות סן-ז'אק בחמאה, בלנקט עגל, פרופיטרול", unverified: "לא בדקתי אם פתוח ב-26–28.12" },
+    { city: "paris", name: "Kodawari Ramen (Yokochō)", type: "ראמן יפני", area: "Saint-Germain (6e)", addr: "29 Rue Mazarine, 75006 Paris", map: "Kodawari Ramen (Yokochō), 29 Rue Mazarine, 75006 Paris", site: "https://www.kodawari-ramen.com/", src: "https://guide.michelin.com/en/best-of/affordable-restaurants-paris",
+      rating: "Michelin: Bib Gourmand (חדש 2026) · Google 4.5 (17,776 ביקורות)", price: "€ לפי מישלן",
+      book: "בלי הזמנה לפי מישלן: לבוא מוקדם", why: "מרק עוף שיו או שויו. המנה המיוחדת (kurugoma) עם חזיר.", unverified: "לא בדקתי אם פתוח ב-26–28.12" }
   ],
 
   // צהריים וערב בכל יום: איפה אוכלים ומה להזמין

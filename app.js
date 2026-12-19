@@ -673,9 +673,9 @@
       ${r.pick ? `<div class="rec-pick">${esc(r.pick)}</div>` : ""}
       ${r.rating ? `<div class="rec-rate">${r.rating.split(" · ").map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${pts([r.why, kv("בלי חזיר", r.order), kv("מחיר", r.price), kv("שעות", r.open), kv("הזמנה", r.book)], "s")}
-      ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+      ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
       ${r.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(r.unverified)}</span></div>` : ""}
-      <div class="acts">${r.addr ? pin(r.name + ", " + r.addr) : ""}${web(r.site)}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
+      <div class="acts">${r.addr ? pin(r.map || r.name + ", " + r.addr) : ""}${web(r.site)}${r.src ? `<a class="lnk" href="${esc(r.src)}" target="_blank" rel="noopener">⭐ מישלן</a>` : ""}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
     </article>`;
   }
 
