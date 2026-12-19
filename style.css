@@ -545,3 +545,11 @@ table.mksum tr.extra td { background: #f7f5fb; }
 .meal-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
 .meal-opt { display: grid; gap: 4px; align-content: start; }
 .opt-n { font-weight: 800; font-size: 13px; color: #1f6b45; }
+/* Food rows as colored boxes, same colors as the map pins */
+.rows li.row.fbox { margin: 6px 10px; border: 2px solid var(--fb); border-inline-start-width: 6px; border-radius: 8px; background: var(--fbg); }
+.rows li.row.fbox + li.row.fbox { border-top: 2px solid var(--fb); }
+.row.fbox.k-breakfast, .row.fbox.k-lunch { --fb: #2e8b57; --fbg: #eaf3ec; }
+.row.fbox.k-dinner { --fb: #6b3fa0; --fbg: #ece7f6; }
+.row.fbox.k-food { --fb: #e07b1a; --fbg: #fdf0e2; }
+.dm-pin.k-breakfast span, .dm-stop.k-breakfast b, .dm-legend i.k-breakfast { background: #2e8b57; }
+.row .tag.warn, .meal .tag.warn { white-space: normal; }

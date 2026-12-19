@@ -59,7 +59,6 @@ window.TRIP = {
     { id: "c25-stmartin", day: "d25", text: "לוודא את שעות הביקור ב-Saint-Martin ב-25.12 (לפי האתר: פתוח 10:00–19:00, מיסה 11:00–12:30)", due: "23.12" },
     { id: "c25-markets", day: "d25", text: "לוודא שוב את שעות השווקים בקולמר ב-25.12 (מתוכנן 10:00–20:00, גורמה 11:00–22:00)", due: "23.12" },
     { id: "c25-wheel", day: "d25", text: "לוודא את שעות הגלגל הענק והמחיר (לפי האתר: 11:00–22:00, מבוגר 10 €)", due: "23.12" },
-    { id: "c25-breakfast", day: "d25", text: "לקנות ב-24.12 בערב בשטרסבורג ארוחת בוקר ל-25.12", due: "24.12" },
     { id: "c25-weather", day: "d25", text: "לבדוק תחזית לקולמר ל-25.12: גשם ושלג", due: "24.12" },
     { id: "insurance", text: "ביטוח נסיעות" },
     { id: "clothes", text: "להכין בגדים חמים ונעליים עמידות למים: מעיל, שכבה תרמית, כפפות, כובע, צעיף, מטרייה" },
@@ -107,7 +106,7 @@ window.TRIP = {
         {
           name: "חלק א'", range: "08:00–11:30", title: "אטרקציות באור יום",
           rows: [
-            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "08:00", end: "08:45", kind: "food", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
+            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "08:00", end: "08:45", kind: "breakfast", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
             { t: "08:45", end: "09:00", kind: "sight", what: "יציאה מהמלון והליכה לתצפית", img: "strasbourg" },
             { site: "https://www.strasbourg.eu/lieu/-/entity/id/685990/grande-ecluse-de-fortification-barrage-vauban", map: "Barrage Vauban, Strasbourg", t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "מרפסת הגג: נובמבר עד פברואר 08:30–16:00 לפי אתר העירייה. אין חריגה מפורסמת ל-24.12.", img: "vauban" },
             { map: "Ponts Couverts, Strasbourg", t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
@@ -160,7 +159,7 @@ window.TRIP = {
             { t: "06:40", end: "07:00", kind: "walk", status: "plan", dur: "20 דק'", what: "הליכה לתחנת הרכבת Gare de Strasbourg", img: "sxb-gare" },
             { map: "Gare de Colmar", stopKind: "transport", t: "07:21", end: "07:57", kind: "transport", status: "booked", dur: "36 דק'", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית (בלי מקומות מסומנים).", img: "tgv" },
             { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:05", end: "08:20", kind: "stay", status: "booked", dur: "15 דק'", walk: "2 דק' (מול התחנה)", what: "השארת מזוודות ב-Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת.", unverified: "שאפשר להשאיר מזוודות לפני הצ'ק-אין, לאשר מול המלון", img: "colmar-gare" },
-            { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:20", end: "08:45", kind: "food", status: "plan", dur: "25 דק'", what: "ארוחת בוקר קלה", note: "לקנות את ארוחת הבוקר ערב קודם בשטרסבורג: בבוקר חג המולד רוב המאפיות ובתי הקפה סגורים.", img: "bretzel" },
+            { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:20", end: "08:45", kind: "breakfast", status: "plan", dur: "25 דק'", what: "ארוחת בוקר", img: "bretzel" },
             { t: "08:45", end: "09:00", kind: "walk", status: "plan", dur: "15 דק'", what: "הליכה מהמלון לעיר העתיקה", note: "דרך Avenue de la République ו-Rue de Turenne, כ-1.3 ק\"מ (כ-17 דק' לפי מסלול הולכי רגל)." },
             { map: "Petite Venise, Colmar", t: "09:00", end: "09:30", kind: "sight", status: "plan", pri: "חובה", dur: "30 דק'", what: "La Petite Venise", place: "התעלות ו-Rue de Turenne",
               notesTitle: "מה עושים", notes: ["הליכה לאורך התעלות", "בתי העץ הצבעוניים (קולומבאז')", "הסמטאות מסביב לפני שהשווקים נפתחים"],
@@ -231,7 +230,7 @@ window.TRIP = {
             cons: ["ייתכנו תורים", "פחות נוח ממסעדה", "אין מקום ישיבה מובטח", "מזג האוויר משפיע"],
             budget: "כ-20–40 € לאדם (הערכה)", unverified: "אילו שפים ומנות משתתפים בעונת 2026",
             rows: [
-              { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "20:00", end: "21:15", kind: "food", status: "plan", dur: "75 דק'", walk: "2 דק' מ-Ancienne Douane", what: "ארוחת ערב ב-Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", note: "השוק הגורמה ממש מאחורי Ancienne Douane, כ-200 מ'.", unverified: "אילו שפים ומנות משתתפים ב-2026", img: "colmar-noel" },
+              { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "20:00", end: "21:15", kind: "dinner", status: "plan", dur: "75 דק'", walk: "2 דק' מ-Ancienne Douane", what: "ארוחת ערב ב-Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", note: "השוק הגורמה ממש מאחורי Ancienne Douane, כ-200 מ'.", unverified: "אילו שפים ומנות משתתפים ב-2026", img: "colmar-noel" },
               { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "21:15", end: "22:00", kind: "stay", status: "booked", dur: "45 דק'", walk: "כ-22 דק' (1.7 ק\"מ) עד המלון", what: "סיבוב אחרון בעיר המוארת, חזרה למלון וצ'ק-אין", unverified: "שאפשר לעשות צ'ק-אין מאוחר, לאשר מול המלון", img: "colmar-gare" }
             ] },
           { id: "B", label: "ב'", title: "ארוחת ערב במסעדה: Brasserie L'Auberge", where: "Brasserie L'Auberge, Grand Hôtel Bristol, ‏7 Place de la Gare", time: "20:15–21:30", img: "colmar-nuit", status: "tobook",
@@ -245,7 +244,7 @@ window.TRIP = {
             link: "https://grand-hotel-bristol.com/assets/uploads/2026/10/25-26_De%CC%81cembre.pdf", linkLabel: "תפריט 25–26.12 (PDF)",
             alt: "בלי הזמנה: Chez Hansi (23 Rue des Marchands) או Au Koïfhus (2 Place de l'Ancienne Douane), שתיהן פתוחות ב-25.12 בערב לפי הרשימה הרשמית ולא מקבלות הזמנות בתקופת השווקים. ב-Chez Hansi: Poulet au Riesling עם שפצלה 22.50 €, טארט פלמבה עם פורל 14 €.",
             rows: [
-              { site: "https://grand-hotel-bristol.com/fr/restaurant/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", tel: "+33389235959", t: "20:15", end: "21:30", kind: "food", status: "tobook", dur: "75 דק'", walk: "20 דק' (1.5 ק\"מ) מ-Ancienne Douane", what: "ארוחת ערב ב-Brasserie L'Auberge", place: "Grand Hôtel Bristol, ‏7 Place de la Gare", hours: "25.12: 19:00–22:00, רק בהזמנה", note: "יוצאים מ-Ancienne Douane ב-19:50 ומגיעים בערך ב-20:10, לכן מזמינים שולחן לשניים ל-20:15 (ולא 20:00).", img: "colmar-nuit" },
+              { site: "https://grand-hotel-bristol.com/fr/restaurant/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", tel: "+33389235959", t: "20:15", end: "21:30", kind: "dinner", status: "tobook", dur: "75 דק'", walk: "20 דק' (1.5 ק\"מ) מ-Ancienne Douane", what: "ארוחת ערב ב-Brasserie L'Auberge", place: "Grand Hôtel Bristol, ‏7 Place de la Gare", hours: "25.12: 19:00–22:00, רק בהזמנה", note: "יוצאים מ-Ancienne Douane ב-19:50 ומגיעים בערך ב-20:10, לכן מזמינים שולחן לשניים ל-20:15 (ולא 20:00).", img: "colmar-nuit" },
               { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "21:30", end: "22:00", kind: "stay", status: "booked", dur: "30 דק'", what: "צ'ק-אין בחדר", unverified: "שאפשר לעשות צ'ק-אין מאוחר, לאשר מול המלון", img: "colmar-gare" }
             ] }
         ]

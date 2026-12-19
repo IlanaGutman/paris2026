@@ -101,7 +101,7 @@
   /* ---------- Pieces ---------- */
   const priTag = { "חובה": "must", "גבוהה": "high" };
   const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"], opt: ["opt", "רשות"] };
-  const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל", walk: "הליכה", photo: "צילום" };
+  const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל", breakfast: "ארוחת בוקר", lunch: "ארוחת צהריים", dinner: "ארוחת ערב", walk: "הליכה", photo: "צילום" };
 
   function row(r, d) {
     let isNow = false;
@@ -121,7 +121,7 @@
       r.walk ? `<span class="tag">🚶 ${esc(r.walk)}</span>` : "",
       r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""
     ].join("");
-    return `<li class="row${isNow ? " now" : ""}">
+    return `<li class="row${isNow ? " now" : ""}${FOODK.includes(r.kind) ? " fbox k-" + r.kind : ""}">
       <div class="t">${r.t ? ltr(r.t) : ""}${r.end ? `<span class="t-end">${ltr("עד " + r.end)}</span>` : ""}</div>
       <div class="body">
         <div class="ttl">${r.kind ? `<span class="kind ${r.kind}">${kindName[r.kind]}</span>` : ""}${rich(r.what)}</div>
@@ -171,7 +171,8 @@
   // Put lunch and dinner into the timeline by their time slot (m.at)
   // Numbered stops for the day map: one per place (consecutive repeats merged)
   const STOPS = {};
-  const PIN_KINDS = [["lunch", "צהריים"], ["dinner", "ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
+  const FOODK = ["breakfast", "lunch", "dinner", "food"];
+  const PIN_KINDS = [["breakfast", "ארוחת בוקר"], ["lunch", "צהריים"], ["dinner", "ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
   function addStop(S, d, map, info) {
     if (!S || !map) return "";
     const main = S.filter((x) => !x.alt), last = main[main.length - 1];
