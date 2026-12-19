@@ -201,6 +201,25 @@ table.mk tr:last-child th, table.mk tr:last-child td { border-bottom: 0; }
 .todo label { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
 .todo.done label { color: var(--muted); text-decoration: line-through; }
 .todo .due { font-size: 13px; color: var(--warn); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.todos h3 small { font: 600 13px/1 var(--body, inherit); color: var(--muted); margin-inline-start: 6px; }
+.todo .td-act { display: flex; gap: 2px; flex: none; margin-inline-start: auto; }
+.todo .td-act button { background: none; border: 1px solid var(--line); border-radius: 8px; min-width: 30px; height: 30px; padding: 0 4px; font-size: 13px; line-height: 1; color: var(--muted); }
+.todo .td-act button:hover:not(:disabled) { background: rgba(0,0,0,.05); color: var(--ink); }
+.todo .td-act button:disabled { opacity: .3; cursor: default; }
+.todos .todo { flex-wrap: wrap; }
+.todos .todo label { flex: 1 1 180px; }
+.td-sub { margin: 14px 16px 2px; font-size: 14px; color: var(--muted); }
+.todo.editing { display: block; background: #fff9e6; }
+.td-form { display: grid; gap: 8px; }
+.td-form textarea, .td-form input { font: inherit; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.td-due { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.td-due input { width: 110px; flex: none; }
+.td-btns { display: flex; gap: 8px; }
+.btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.td-hint { padding: 0 16px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; }
+.td-flash { animation: tdflash 1.2s ease-out; }
+@keyframes tdflash { from { background: #fff2b3; } to { background: transparent; } }
 
 /* Foods */
 .food label.chk, .dish label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--good); cursor: pointer; margin-top: 4px; }

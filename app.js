@@ -72,8 +72,19 @@
     `<li><a href="#${k}" style="--c:${c.color}"><b>${esc(c.name)}</b><span>${ltr(c.dates)} · ${esc(c.nights)}</span></a></li>`).join("");
 
   const todoState = store.get("todos");
+  // Per-device task edits: order, edited text/due date, deleted ids
+  const todoEdit = Object.assign({ order: [], text: {}, due: {}, del: {} }, store.get("todoEdit"));
+  const saveTodoEdit = () => store.set("todoEdit", todoEdit);
+  let todoEditing = "";
+  // Tasks after edits: deleted ones removed, open ones first (in the user's order), done ones at the bottom
+  function todoList() {
+    const pos = (id) => { const i = todoEdit.order.indexOf(id); return i < 0 ? 1e6 + T.todos.findIndex((x) => x.id === id) : i; };
+    return T.todos.filter((t) => !todoEdit.del[t.id])
+      .map((t) => ({ ...t, text: todoEdit.text[t.id] ?? t.text, due: todoEdit.due[t.id] ?? t.due }))
+      .sort((a, b) => (!!todoState[a.id] - !!todoState[b.id]) || pos(a.id) - pos(b.id));
+  }
   function renderStats() {
-    const open = T.todos.filter((t) => !todoState[t.id]).length;
+    const open = todoList().filter((t) => !todoState[t.id]).length;
     // Everything in the plan: day rows, rows of the default dinner option, and meals (each meal option counts once:
     // only the first, the main choice). One place on one day counts once (e.g. hotel bag drop + check-in).
     const all = T.days.flatMap((d) => {
@@ -420,7 +431,7 @@
           <td><b>${ltr(m.name)}</b>${m.place ? `<div class="s">${ltr(m.place)}</div>` : ""}${m.extra ? `<div class="s">אטרקציה, לא שוק רשמי</div>` : ""}</td>
           <td>${ltr(m.hours)}</td><td>${m.visits.map((v) => `<div>${rich(v)}</div>`).join("")}</td><td>${rich(m.total)}</td><td>${rich(m.what)}</td></tr>`).join("")}</tbody></table></div></section>`;
     }
-    const todos = T.todos.filter((t) => t.day === d.id);
+    const todos = todoList().filter((t) => t.day === d.id);
     if (todos.length) {
       h += `<section class="xsec todos"><h3>✅ להכין לפני ${esc(d.date)}</h3>${todos.map((t) => `
         <div class="todo${todoState[t.id] ? " done" : ""}"><input type="checkbox" id="tdd-${t.id}" data-todo="${t.id}" ${todoState[t.id] ? "checked" : ""}>
@@ -516,13 +527,28 @@
   }
 
   function todosCard() {
-    const items = T.todos.map((t) => `
-      <div class="todo${todoState[t.id] ? " done" : ""}">
+    const list = todoList(), open = list.filter((t) => !todoState[t.id]), done = list.filter((t) => todoState[t.id]);
+    const item = (t, i) => todoEditing === t.id ? `
+      <div class="todo editing" data-tdid="${t.id}">
+        <div class="td-form">
+          <textarea class="td-text" rows="3" aria-label="טקסט המשימה">${esc(t.text)}</textarea>
+          <label class="td-due">עד תאריך <input class="td-date" value="${esc(t.due || "")}" placeholder="22.12" dir="ltr"></label>
+          <div class="td-btns"><button type="button" class="btn" data-tdsave="${t.id}">שמירה</button><button type="button" class="btn ghost" data-tdcancel>ביטול</button></div>
+        </div>
+      </div>` : `
+      <div class="todo${todoState[t.id] ? " done" : ""}" data-tdid="${t.id}">
         <input type="checkbox" id="td-${t.id}" data-todo="${t.id}" ${todoState[t.id] ? "checked" : ""}>
         <label for="td-${t.id}">${rich(t.text)}</label>
         ${t.due ? `<span class="due">${ltr("עד " + t.due)}</span>` : ""}
-      </div>`).join("");
-    return `<section class="card todos"><h3>✅ לסגור לפני הטיול</h3>${items}</section>`;
+        <span class="td-act">
+          ${todoState[t.id] ? "" : `<button type="button" data-tdmv="-1" aria-label="להזיז למעלה"${i === 0 ? " disabled" : ""}>▲</button><button type="button" data-tdmv="1" aria-label="להזיז למטה"${i === open.length - 1 ? " disabled" : ""}>▼</button>`}
+          <button type="button" data-tded aria-label="עריכה">✏️</button><button type="button" data-tddel aria-label="מחיקה">🗑️</button>
+        </span>
+      </div>`;
+    const nDel = Object.keys(todoEdit.del).length;
+    return `<section class="card todos"><h3>✅ לסגור לפני הטיול <small>${open.length} פתוחות</small></h3>${open.map(item).join("")}
+      ${done.length ? `<h4 class="td-sub">הושלמו (${done.length})</h4>${done.map(item).join("")}` : ""}
+      <p class="hint td-hint">אפשר להזיז, לערוך ולמחוק. השינויים נשמרים במכשיר הזה בלבד.${nDel ? ` <button type="button" class="linkbtn" data-tdrestore>שחזור ${nDel} משימות שנמחקו</button>` : ""}</p></section>`;
   }
 
   function weatherCard(w) {
@@ -970,12 +996,45 @@
     b.textContent = open ? "🧭 סגירת ההסבר" : "🧭 איך מגיעים? הסבר עם תמונות";
   });
 
+  // Task actions: move, edit, delete, restore (stored per device)
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tdmv],[data-tded],[data-tddel],[data-tdsave],[data-tdcancel],[data-tdrestore]");
+    if (!b) return;
+    const row = b.closest("[data-tdid]"), id = row && row.dataset.tdid;
+    if (b.dataset.tdmv) {
+      const ids = todoList().filter((t) => !todoState[t.id]).map((t) => t.id);
+      const i = ids.indexOf(id), j = i + Number(b.dataset.tdmv);
+      if (i < 0 || j < 0 || j >= ids.length) return;
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+      todoEdit.order = ids; saveTodoEdit();
+    } else if (b.hasAttribute("data-tded")) {
+      todoEditing = id;
+    } else if (b.hasAttribute("data-tdcancel")) {
+      todoEditing = "";
+    } else if (b.dataset.tdsave) {
+      const text = row.querySelector(".td-text").value.trim(), due = row.querySelector(".td-date").value.trim();
+      if (!text) return;
+      todoEdit.text[id] = text; todoEdit.due[id] = due; saveTodoEdit(); todoEditing = "";
+    } else if (b.hasAttribute("data-tddel")) {
+      const t = todoList().find((x) => x.id === id);
+      if (!confirm("למחוק את המשימה?\n\n" + (t ? t.text : ""))) return;
+      todoEdit.del[id] = true; saveTodoEdit();
+    } else if (b.hasAttribute("data-tdrestore")) {
+      todoEdit.del = {}; saveTodoEdit();
+    }
+    const y = window.scrollY; render(); renderStats(); window.scrollTo(0, y);
+    if (todoEditing) { const ta = document.querySelector(".todo.editing .td-text"); ta && ta.focus(); }
+    else if (id) { const el = document.querySelector(`.todos [data-tdid="${id}"]`); el && el.classList.add("td-flash"); }
+  });
+
   // Checkboxes (todos and foods), stored per device
   $("view").addEventListener("change", (e) => {
     const t = e.target;
     if (t.dataset.todo) {
       todoState[t.dataset.todo] = t.checked; store.set("todos", todoState);
       t.closest(".todo").classList.toggle("done", t.checked); renderStats();
+      // Re-sort so done tasks drop to the bottom
+      setTimeout(() => { const y = window.scrollY; render(); window.scrollTo(0, y); }, 250);
     } else if (t.dataset.food) {
       const s = store.get("foods"); s[t.dataset.food] = t.checked; store.set("foods", s);
       const y = window.scrollY; render(); window.scrollTo(0, y);
