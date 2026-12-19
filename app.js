@@ -93,7 +93,7 @@
   /* ---------- Tabs ---------- */
   const TABS = [
     ["days", "תכנון ימים"], ["strasbourg", "שטרסבורג"], ["colmar", "קולמר"], ["paris", "פריז"],
-    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה"], ["weather", "מזג אוויר"], ["pack", "מה לארוז"]
+    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה ונסיעות"], ["weather", "מזג אוויר"], ["pack", "מה לארוז"]
   ];
 
   // Notes as numbered points: one sentence per line
@@ -774,7 +774,7 @@
         <span class="s">${rich(r.seat)}</span>
         <div class="tags"><span class="tag booked">הוזמן</span></div>
         ${r.notes ? `<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}</div></article>`).join("");
-    return `<h2 class="sect">🏨 לינה</h2><p class="hint">כל המלונות הוזמנו ואושרו.</p>
+    return `<h2 class="sect">🏨 לינה ונסיעות</h2><p class="hint">כל המלונות הוזמנו ואושרו.</p>
       <div class="cards">${T.hotels.map(hotelCard).join("")}</div>
       <h2 class="sect">🚄 רכבות</h2><div class="cards">${trains}</div>
       <h2 class="sect">✈️ טיסות</h2><div class="cards">${flights}</div>`;
@@ -827,7 +827,7 @@
 
   function viewWeather() {
     return `<h2 class="sect">🌨️ מזג אוויר</h2>
-      <p class="hint">ל-24.12 יש תחזית ראשונית לטווח ארוך. לשאר הימים מוצג ממוצע רב-שנתי לעונה, לא תחזית.</p>` +
+      <p class="hint">תחזית שנבדקה ב-19.12 (Open-Meteo, בהשוואה בין כמה מודלים). 4–10 ימים קדימה התחזית עוד לא מדויקת, במיוחד מ-25.12. אף מודל לא צופה שלג. לבדוק שוב ב-22.12.</p>` +
       T.weather.map(weatherCard).join("");
   }
 

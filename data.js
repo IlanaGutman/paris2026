@@ -725,16 +725,17 @@ window.TRIP = {
 
   // kind: avg = ממוצע רב-שנתי (לא תחזית), forecast = תחזית
   weather: [
-    { date: "23.12", city: "strasbourg", hi: 5, lo: 0, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:20–16:40", kind: "avg", rain: 35 },
-    { date: "24.12", city: "strasbourg", hi: 8, lo: 3, cond: "גשם לסירוגין. סוג המשקעים עוד לא ודאי", light: "08:20–16:37", kind: "forecast", rain: 62, updated: "12.12",
-      caveat: "תחזית ראשונית לטווח ארוך, נבדקה ב-12.12. לבדוק שוב ב-22.12.",
+    // Forecast checked 19.12 on Open-Meteo (best-match model, compared with ECMWF and GFS). 4–10 days ahead: still uncertain.
+    { date: "23.12", city: "strasbourg", hi: 7, lo: 1, cond: "מעונן עם ערפל, כנראה יבש. מודל אחד (GFS) צופה טפטוף", light: "08:19–16:36", kind: "forecast", rain: 13, updated: "19.12" },
+    { date: "24.12", city: "strasbourg", hi: 4, lo: -2, cond: "מעונן וקר, ערפל אפשרי. רוב המודלים יבש; ECMWF צופה טפטוף קל ומעלות עד 8°", light: "08:19–16:37", kind: "forecast", rain: 10, updated: "19.12",
+      caveat: "תחזית ל-5 ימים קדימה, נבדקה ב-19.12. המודלים חלוקים על הטמפרטורה (בין ‎-2° ל-8°). לבדוק שוב ב-22.12.",
       wear: ["נעליים עמידות למים שלא מחליקות", "מעיל חם ועמיד לגשם", "שכבה תרמית", "כפפות, כובע וצעיף", "מטרייה מתקפלת", "מחממי ידיים"],
       rainplan: ["לקצר: Marché OFF, העצירות הקטנות וזמן הצילום", "להוסיף הפסקה בבית קפה", "לא לוותר על: Petite France, הקתדרלה, השווקים המרכזיים ושני מופעי האור"] },
-    { date: "25.12", city: "colmar", hi: 5, lo: -1, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:20–16:40", kind: "avg", rain: 30 },
-    { date: "26.12", city: "colmar", hi: 5, lo: -1, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:20–16:40", kind: "avg", rain: 30 },
-    { date: "27.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 },
-    { date: "28.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 },
-    { date: "29.12", city: "paris", hi: 8, lo: 3, cond: "לרוב מעונן, גשם קל אפשרי", light: "08:45–17:00", kind: "avg", rain: 35 }
+    { date: "25.12", city: "colmar", hi: 1, lo: -1, cond: "התחזיות חלוקות מאוד: יום קר וערפילי סביב 0°, או יום מתון עד 10° עם טפטוף קל. לרוב יבש", light: "08:19–16:41", kind: "forecast", rain: 5, updated: "19.12" },
+    { date: "26.12", city: "colmar", hi: 10, lo: -1, cond: "מתחמם, טפטוף קל אפשרי ורוח קלה", light: "08:19–16:42", kind: "forecast", rain: 23, updated: "19.12" },
+    { date: "27.12", city: "paris", hi: 10, lo: 6, cond: "מעונן, כנראה יבש. המודלים די מסכימים", light: "08:43–16:59", kind: "forecast", rain: 16, updated: "19.12" },
+    { date: "28.12", city: "paris", hi: 10, lo: 7, cond: "מעונן, כנראה יבש", light: "08:43–17:00", kind: "forecast", rain: 10, updated: "19.12" },
+    { date: "29.12", city: "paris", hi: 10, lo: 7, cond: "מעונן, טפטוף קל אפשרי", light: "08:43–17:01", kind: "forecast", rain: 22, updated: "19.12" }
   ],
 
   // מדריך: מהיציאה בשדה CDG לרכבת RER B (מקורות בסוף)
