@@ -984,10 +984,6 @@
 
   render();
 
-  // Credits
-  $("credits").innerHTML = (window.CREDITS || []).map((c) =>
-    `<li dir="ltr"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file)}" target="_blank" rel="noopener">${esc(c.file.replace(/_/g, " "))}</a> · ${esc(c.author)} · ${esc(c.license)}</li>`).join("");
-
   // Snow
   (function snow() {
     const c = $("snow"), x = c.getContext("2d"), F = [];

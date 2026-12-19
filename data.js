@@ -36,11 +36,11 @@ window.TRIP = {
   ],
 
   hotels: [
-    { site: "https://all.accor.com/hotel/1106/index.en.shtml", city: "strasbourg", dates: "23–25.12", nights: "2 לילות", name: "Mercure Strasbourg Centre", addr: "25 Rue Thomann, 67000 Strasbourg", img: "strasbourg",
+    { site: "https://all.accor.com/hotel/1106/index.en.shtml", city: "strasbourg", dates: "23–25.12", nights: "2 לילות", name: "Mercure Strasbourg Centre", addr: "25 Rue Thomann, 67000 Strasbourg", img: "hotel-mercure",
       notes: ["לבדוק אם ארוחת הבוקר כלולה"] },
-    { site: "https://grand-hotel-bristol.com/fr/", city: "colmar", dates: "25–26.12", nights: "לילה אחד", name: "Grand Hôtel Bristol By Stay Collection", addr: "7 Place de la Gare, 68000 Colmar", img: "colmar-gare",
+    { site: "https://grand-hotel-bristol.com/fr/", city: "colmar", dates: "25–26.12", nights: "לילה אחד", name: "Grand Hôtel Bristol By Stay Collection", addr: "7 Place de la Gare, 68000 Colmar", img: "hotel-bristol",
       notes: ["ביטול חינם", "המלון מול תחנת הרכבת", "לוודא שאפשר להשאיר מזוודות לפני הצ'ק-אין, וגם אחרי הצ'ק-אאוט ב-26.12 עד הרכבת של 19:44"] },
-    { site: "https://www.hotellondon.fr/", city: "paris", dates: "26–29.12", nights: "3 לילות", name: "Hotel London", addr: "32 Boulevard des Italiens, 75009 Paris", img: "italiens",
+    { site: "https://www.hotellondon.fr/", city: "paris", dates: "26–29.12", nights: "3 לילות", name: "Hotel London", addr: "32 Boulevard des Italiens, 75009 Paris", img: "hotel-london",
       notes: ["ביטול חינם", "אופרה, הרובע ה-9", "מגיעים ל-Gare de l'Est ב-22:13: לוודא שהמלון מקבל צ'ק-אין מאוחר"] }
   ],
 
@@ -560,8 +560,6 @@ window.TRIP = {
     { score: 2, site: "https://www.noel-colmar.com/", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לארוחת ערב מוקדמת.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 3.1, וב-31.12 עד 17:00.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
     { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי עמוד השעות הרשמי: 25.12 ‏11:00–20:00, ובסופי שבוע 10:00–20:00. השעות 11:00–22:00 הופיעו רק באתרים לא רשמיים.", hours: { "25.12": "11:00–20:00", "26.12": "10:00–20:00" }, unverified: "26.12 מחושב לפי השעות של סוף שבוע, אין שורה מפורשת ליום הזה" },
-    { score: 0, site: "https://ot-eguisheim.fr/En/To-Do/Events/Christmas-Market-f253000413.html", map: "Eguisheim, France", city: "colmar", name: "Eguisheim", img: "eguisheim", why: "כפר ליד קולמר, מהיפים באלזס.", note: "השוק סגור 24–26.12 וחוזר 27–30.12, כשאנחנו כבר בפריז. הכפר עצמו שווה ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
-    { score: 0, site: "https://www.noel-colmar.com/fr/ribeauville-riquewihr", site2: "https://www.kaysersberg.com/visiter/noel-dans-la-vallee-de-kaysersberg/", map: "Riquewihr, France", city: "colmar", name: "Riquewihr ו-Kaysersberg", img: "riquewihr", why: "כפרי יין ציוריים ליד קולמר.", note: "השווקים הסתיימו ב-20.12. הכפרים עצמם עדיין שווים ביקור.", hours: { "25.12": "סגור", "26.12": "סגור" } },
 
     // פריז: 27.12 יום ראשון, 28.12 יום שני
     { score: 3, site: "https://www.paris.fr/evenements/edition-2026-de-la-magie-de-noel-des-tuileries-127134", map: "Jardin des Tuileries, Paris", city: "paris", name: "La Magie de Noël, Tuileries", img: "tuileries", note: "כל יום 11:00–23:45 לפי paris.fr.", why: "הגדול במרכז העיר, בין הלובר ל-Concorde: דוכנים, מתקנים, גלגל ענק והחלקה על הקרח.", hours: { "27.12": "11:00–23:45", "28.12": "11:00–23:45" } },
