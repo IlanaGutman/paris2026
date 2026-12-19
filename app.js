@@ -619,8 +619,8 @@
         ${wx.map((w) => `<a class="mini" href="#weather"><b>${esc(w.date)} · ${ltr(w.hi + "° / " + w.lo + "°")}</b><span>${rich(w.cond)}</span></a>`).join("")}
         <a class="mini" href="#markets/${key}"><b>🎄 שווקים ב${esc(c.name)}</b><span>שעות פתיחה ותמונות</span></a>
       </div>`;
-    html += splitCard(key);
     html += c.days.map((id) => dayCard(dayById(id))).join("");
+    html += splitCard(key);
     if (key === "strasbourg") {
       html += `<h2 class="sect">✨ רחובות מקושטים</h2><p class="hint">לעבור בהם בדרך, לא עצירות.</p>
         <div class="cards sm">${T.streets.map((s) => `<article class="pcard" style="--c:var(--gold)">${img(s.img, s.name)}<div class="in"><h3 dir="ltr" style="text-align:right;font-size:16px">${esc(s.name)}</h3><div class="links">${pin(s.map)}</div></div></article>`).join("")}</div>`;
@@ -678,16 +678,16 @@
         const id = `mk${n++}`;
         const w = WORTH[m.score || 0];
         const pd = inPlan(m);
-        const plan = pd.length ? `<span class="mk-plan"><span class="mk-star" title="השוק כבר בלו&quot;ז">★ בלו"ז</span>${pd.map((d) =>
+        const plan = pd.length ? `<span class="mk-plan"><span class="mk-star" title="השוק כבר בלו&quot;ז">⭐ בלו"ז</span>${pd.map((d) =>
           `<a class="mk-go" href="#days/${d.id}" data-goto="${d.id}|${esc(m.planMap || m.map)}">${esc(d.date)} ←</a>`).join("")}</span>` : "";
         const pre = `<span class="mk-rank"><b>${i + 1}</b> <span class="mk-stars">${w[1]}</span> <span class="mk-worth w${m.score || 0}">${w[0]}</span></span>${plan}`;
-        return `<tr class="mk-row">${nameCell(id, m, "", pre)}${days.map((d) => {
+        return `<tr class="mk-row${pd.length ? " in-plan" : ""}">${nameCell(id, m, "", pre)}${days.map((d) => {
           const v = m.hours[d.date] || "לאמת";
           return `<td class="here${v === "סגור" ? " closed" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
         }).join("")}</tr>` + details(id, m, `${pts([m.why, m.note], "s")}${m.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(m.unverified)}</span></div>` : ""}`, cols);
       }).join("");
-      return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>${splitCard(ck)}
-        <div class="tbl-wrap"><table class="mk mk-c">${head}<tbody>${rows}</tbody></table></div>`;
+      return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>
+        <div class="tbl-wrap"><table class="mk mk-c">${head}<tbody>${rows}</tbody></table></div>${splitCard(ck)}`;
     }).join("");
     return chips +
       `<h2 class="sect">🎄 השווקים ושעות הפתיחה</h2><p class="hint">כל שורה היא שוק אחד, מסודר בכל עיר לפי כמה שווה לראות אותו (הדירוג הוא ההמלצה שלנו). העמודות הן הימים שבהם אנחנו באותה עיר. לוחצים על שם של שוק כדי לראות למה כדאי, תמונה ומיקום. "לאמת" ו"לא פורסם" עוד צריכים בדיקה.</p>` +
