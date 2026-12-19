@@ -149,8 +149,8 @@ window.TRIP = {
       id: "d25", n: "25", date: "25.12", weekday: "שישי", city: "colmar", live: true,
       title: "קולמר בחג המולד – עיר עתיקה, שווקי כריסמס, תעלות ותאורת חג",
       note: "קולמר פתוחה ב-25.12 (שטרסבורג כבר סגורה). כל ששת השווקים פתוחים 10:00–20:00 לפי עמוד השעות הרשמי ועמודי השווקים, השוק הגורמה והגלגל הענק 11:00–22:00. שקיעה בסביבות 16:40.",
-      facts: ["🏨 Grand Hôtel Bristol, ‏7 Place de la Gare, מול התחנה", "🚆 TER ‏07:21 ← 07:57, הוזמן", "🎄 שווקים 10:00–20:00", "🍴 שוק גורמה וגלגל ענק 11:00–22:00", "🎠 Place Rapp ‏11:00–20:00", "🌅 שקיעה ~16:40"],
-      alert: "Musée Unterlinden סגור ב-25.12 ולכן לא בתכנית. Maison des Têtes לא נכלל. מיסת חג המולד ב-Saint-Martin היא 11:00–12:30, והביקור שלנו ב-14:05, אחרי המיסה.",
+      facts: ["🏨 Grand Hôtel Bristol, ‏7 Place de la Gare, מול התחנה", "🚆 TER ‏07:21 ← 07:57, הוזמן", "🎄 שווקים 10:00–20:00", "🍴 שוק גורמה וגלגל ענק 11:00–22:00", "🎠 Place Rapp ‏11:00–20:00", "🌅 שקיעה ~16:40", "🚣 שייט Sweet Narcisse – אופציונלי, כ-25 דק׳"],
+      alert: "מיסת חג המולד ב-Saint-Martin היא 11:00–12:30, והביקור שלנו ב-14:05, אחרי המיסה. שייט Sweet Narcisse הוא אפשרות בלבד, בכפוף לאישור זמינות ל-25.12 ולתנאי מזג האוויר.",
       parts: [
         {
           name: "חלק א'", range: "06:15–10:00", title: "מעבר לקולמר והעיר העתיקה באור יום",
@@ -204,7 +204,10 @@ window.TRIP = {
           rows: [
             { map: "Rue de Turenne, Colmar", t: "16:40", end: "17:20", kind: "photo", status: "plan", pri: "חובה", dur: "40 דק'", walk: "12 דק', דרך Rue des Tanneurs", what: "La Petite Venise בשקיעה ובחושך", place: "הגשר ב-Rue de Turenne, Quai de la Poissonnerie ו-Place des Six Montagnes Noires",
               notesTitle: "מה עושים", notes: ["חוזרים לגשר ב-Rue de Turenne", "הבתים הצבעוניים בשעה הכחולה", "הליכה לאורך Quai de la Poissonnerie: השתקפויות של אורות החג בתעלות", "חוזרים לשוק Petite Venise המואר"],
-              photo: "⭐ אחת מהזדמנויות הצילום והווידאו הטובות בטיול: השעה הכחולה מיד אחרי השקיעה (~16:40–17:15).", img: "turenne-nuit" },
+              photo: "⭐ אחת מהזדמנויות הצילום והווידאו הטובות בטיול: השעה הכחולה מיד אחרי השקיעה (~16:40–17:15).", note: "אפשר לשלב כאן שייט Sweet Narcisse כאופציה בין 16:40–17:05 במקום חלק מההליכה. אם לא בוחרים בשייט, נשארים לכל 40 הדקות לצילום רגוע לאורך התעלות.", img: "turenne-nuit" },
+            { site: "https://sweet-narcisse.fr/fr", map: "Sweet Narcisse, Pont Saint-Pierre, 10 Rue de la Herse, Colmar", t: "16:40", end: "17:05", kind: "sight", extra: true, status: "opt", dur: "25 דק'", walk: "נקודת היציאה ב-Pont Saint-Pierre, ליד Petite Venise", what: "שייט בתעלות עם Sweet Narcisse – אפשרות בלבד", place: "Pont Saint-Pierre, ליד Restaurant Le Caveau Saint-Pierre",
+              notesTitle: "מה עושים", notes: ["שיט מודרך של כ-25 דקות בסירה שטוחה לאורך Petite Venise ו-Quai de la Poissonnerie", "לראות את בתי העץ והתעלות מזווית המים", "אם בוחרים בשיט, הוא מחליף חלק מההליכה והצילום בשעת השקיעה", "לא חובה – אם אין זמינות או שמזג האוויר אינו מתאים, ממשיכים בתוכנית הרגילה"],
+              hours: "שעות מפורסמות: 10:00–11:45 ו-13:30–18:00 מדי יום", note: "יציאה מ-Pont Saint-Pierre, 10 Rue de la Herse. מחיר באתר המפעיל: 9 € למבוגר; באתר לשכת התיירות מופיע 10 €. טל׳ +33 3 89 41 01 94.", unverified: "יש לאמת זמינות ושעת יציאה ל-25.12.2026 ישירות מול המפעיל ולבדוק תנאי מזג אוויר ומים.", img: "turenne-nuit" },
             { site: "https://www.noel-colmar.com/fr/marches-de-noel-de-colmar/a-voir-et-a-faire/la-grande-roue", map: "Grande Roue, 2 Rue de la Montagne Verte, Colmar", t: "17:30", end: "18:00", kind: "sight", status: "opt", dur: "30 דק', כולל תור", walk: "5 דק'", what: "Grande Roue – הגלגל הענק", place: "Montagne Verte, ליד השוק הגורמה",
               notesTitle: "מה עושים", notes: ["גגות קולמר ואורות החג מלמעלה", "אם התור ארוך, הראות גרועה או מזג האוויר לא מתאים: לדחות או לוותר"],
               hours: "כל יום 11:00–22:00 (גם 25.12)", note: "מחיר: מבוגר 10 €, ילד מתחת ל-1.20 מ' 8 €, לפי האתר הרשמי.", img: "grande-roue" },
