@@ -227,7 +227,7 @@
       <div class="in">
         <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
         <h3>${rich(r.name)}</h3>
-        ${r.addr ? `<a class="lnk" href="${mapUrl(r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
+        ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
         ${r.order ? `<div class="s"><b>מה להזמין:</b><ul>${r.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul></div>` : ""}
         ${pts([r.note, kv("שעות", r.hours)], "s")}
         ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
@@ -685,7 +685,7 @@
     const tasted = store.get("dishes");
     const pk = PORK[f.pork] || null;
     const best = (f.best || []).map((b) => `<li><b>${rich(b.name)}</b>${b.addr ? ` <span class="s">· ${rich(b.addr)}</span>` : ""}${b.why ? `<div class="s">${rich(b.why)}</div>` : ""}
-        <div class="dish-act">${pin(b.name + (b.addr ? ", " + b.addr : ""))}${b.src ? `<a href="${esc(b.src)}" target="_blank" rel="noopener">מקור</a>` : ""}</div></li>`).join("");
+        <div class="dish-act">${pin(b.mapq || b.name + (b.addr ? ", " + b.addr : ""))}${b.src ? `<a href="${esc(b.src)}" target="_blank" rel="noopener">מקור</a>` : ""}</div></li>`).join("");
     return `<article class="dish" style="--c:${C[f.city].color}">
       ${f.img ? img(f.img, f.name, "dish-img") : ""}
       <div class="in">

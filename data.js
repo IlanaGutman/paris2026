@@ -76,7 +76,7 @@ window.TRIP = {
       title: "טיסה, רכבת לשטרסבורג ושוק ערב ראשון",
       note: "הערב היחיד עם שווקים מוארים בשטרסבורג.",
       items: [
-        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
         { map: "Gare de l'Est, Paris", t: "13:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
           note: "כ-50 דקות: RER B ל-Gare du Nord (כ-35 דקות) ועוד כ-10 דקות הליכה.",
           notes: [
@@ -343,8 +343,8 @@ window.TRIP = {
       title: "טיסה הביתה",
       note: "יציאה מוקדמת לשדה.",
       items: [
-        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "07:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
-        { map: "Paris Charles de Gaulle Airport Terminal 2", t: "11:00", end: "16:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "07:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "11:00", end: "16:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
       ]
     }
   ],
@@ -475,7 +475,7 @@ window.TRIP = {
     { id: "s-foiegras", city: "strasbourg", name: "Foie gras de Strasbourg", he: "כבד אווז של שטרסבורג", img: "foiegras", pork: "varies",
       what: "שטרסבורג נחשבת למקום שבו נולד הפואה גרא בצורתו המודרנית. מגישים אותו כטרין עם לחם ופן דפיס, בעיקר בחגים.",
       porkNote: "הפואה גרא עצמו בלי חזיר. Pâté en croûte ופטה בקרום מכילים לרוב בשר חזיר, אז עדיף טרין או Bloc de foie gras",
-      best: [{ name: "Maison Georges Bruck", addr: "26 Rue des Orfèvres, Strasbourg", why: "מייצרים ומוכרים פואה גרא בשטרסבורג מאז 1852", src: "https://www.completefrance.com/travel/self-catering-eat-like-a-king-without-eating-out-in-6246302/" }] },
+      best: [{ name: "Maison Georges Bruck (Boutique du Gourmet)", mapq: "Boutique du Gourmet Georges Bruck, 26 Rue des Orfèvres, Strasbourg", addr: "26 Rue des Orfèvres, Strasbourg", why: "מייצרים ומוכרים פואה גרא בשטרסבורג מאז 1852", src: "https://www.completefrance.com/travel/self-catering-eat-like-a-king-without-eating-out-in-6246302/" }] },
     { id: "s-bretzel", city: "strasbourg", name: "Bretzel", he: "ברצל, בייגלה אלזסי", img: "bretzel", pork: "no",
       what: "בייגלה רך עם קרום חום מבריק ומלח גס. בכל מאפייה ודוכן, הנשנוש הזול והמקומי ביותר.", porkNote: "יש גם גרסאות ממולאות (garni) עם בייקון או נקניק, לבדוק", best: [] },
     { id: "s-stollen", city: "strasbourg", name: "Christstollen", he: "כריסטשטולן, לחם חג המולד", img: "stollen", pork: "no",
@@ -490,16 +490,16 @@ window.TRIP = {
       best: [{ name: "Restaurant du Marché", addr: "20 Place de la Cathédrale, Colmar", why: "ברשימת 10 הכתובות למאכלים אלזסיים של Gault&Millau", src: "https://fr.gaultmillau.com/en/news/10-adresses-pour-decouvrir-les-specialites-alsaciennes" }] },
     { id: "c-munster", city: "colmar", name: "Munster", he: "גבינת מונסטר", img: "munster", pork: "no",
       what: "גבינה רכה וריחנית מאוד עם קליפה כתומה, מעמקי ההרים שליד קולמר. אוכלים אותה עם קימל ותפוחי אדמה, ושותים לצדה גוורצטרמינר.",
-      best: [{ name: "Fromagerie Saint-Nicolas", addr: "18 Rue Saint-Nicolas, Colmar", why: "גבינייה עם מרתפי הבשלה משלה. מבקר האוכל ז'יל פודלובסקי כתב עליה", src: "https://www.gillespudlowski.com/2636/produits/colmar-la-lecon-de-fromage-de-jacky-quesnot" }] },
+      best: [{ name: "Fromagerie Saint-Nicolas", addr: "18 Rue Saint-Nicolas, Colmar", why: "גבינייה עם מרתפי הבשלה משלה. מבקר האוכל ז'יל פודלובסקי כתב עליה. לא אומת: הכתובת מכתבה מ-2016, ו-Google Maps לא מוצא את החנות בכתובת הזו (מופיעים סניפים ב-13 Rue des Écoles, השוק המקורה, וב-64 Rue du Logelbach)", src: "https://www.gillespudlowski.com/2636/produits/colmar-la-lecon-de-fromage-de-jacky-quesnot" }] },
     { id: "c-vins", city: "colmar", name: "Vins d'Alsace: Riesling, Gewurztraminer", he: "יינות אלזס", img: "vins-colmar", pork: "no",
       what: "קולמר היא בירת היין של אלזס. יינות לבנים ארומטיים כמו ריסלינג, גוורצטרמינר ופינו גרי. כדאי לטעום אצל יינן בעיר העתיקה.",
-      best: [{ name: "Domaine Martin Jund", addr: "Rue de l'Ange, Colmar (המקור לא מציין מספר בית)", why: "france.fr ממליץ: יקב אורגני בעיר העתיקה עם טעימות", src: "https://www.france.fr/en/article/colmar/" }] },
+      best: [{ name: "Domaine Martin Jund", addr: "12 Rue de l'Ange, Colmar", why: "france.fr ממליץ: יקב אורגני בעיר העתיקה עם טעימות", src: "https://www.france.fr/en/article/colmar/" }] },
     { id: "c-coq", city: "colmar", name: "Coq au Riesling", he: "עוף בריסלינג", img: "coq-riesling", pork: "varies",
       what: "עוף ברוטב קרמי של ריסלינג ופטריות, בדרך כלל עם שפצלה. הגרסה האלזסית הלבנה של קוק או ון.", porkNote: "יש מתכונים עם קוביות בייקון, לבקש sans lardons",
       best: [{ name: "Chez Hansi", addr: "23 Rue des Marchands, Colmar", why: "Poulet fermier au Riesling עם שפצלה, 22.50 € לפי התפריט באתר. פתוח ב-25.12", src: "https://www.brasseriechezhansi.fr/menus-carte/" }] },
     { id: "c-cremant", city: "colmar", name: "Crémant d'Alsace", he: "קרמן דאלזס, יין מבעבע", img: "cremant", pork: "no",
       what: "יין מבעבע אלזסי בשיטה המסורתית של שמפניה, במחיר נמוך בהרבה. מקובל לפתוח איתו ארוחה חגיגית.",
-      best: [{ name: "Domaine Martin Jund", addr: "Rue de l'Ange, Colmar (המקור לא מציין מספר בית)", why: "france.fr מזכיר טעימות קרמן ביקב", src: "https://www.france.fr/en/article/colmar/" }] },
+      best: [{ name: "Domaine Martin Jund", addr: "12 Rue de l'Ange, Colmar", why: "france.fr מזכיר טעימות קרמן ביקב", src: "https://www.france.fr/en/article/colmar/" }] },
     { id: "c-spatzle", city: "colmar", name: "Spätzle", he: "שפצלה, אטריות ביצים אלזסיות", img: "spatzle", pork: "no",
       what: "אטריות ביצים רכות וקצרות, מוקפצות בחמאה. התוספת הקלאסית לעוף בריסלינג, ויש גם גרסה מוקרמת עם גבינה.", porkNote: "לפעמים מוקפצות עם בייקון, לבדוק", best: [] },
 
@@ -606,7 +606,7 @@ window.TRIP = {
       when: "24.12, צהריים (חלופה)", status: "idea",
       note: "האתר לא נטען. ב-PagesJaunes מופיעים רק שני ושלישי 12:00–13:30 ו-19:00–21:30. הופיעה ברשימת המסעדות הפתוחות בחגים של 2024. כדאי להתקשר: 03 88 23 13 19.",
       unverified: "שעות ושפתוח ב-24.12" },
-    { site: "https://noel.strasbourg.eu/", city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
+    { site: "https://noel.strasbourg.eu/", city: "strasbourg", name: "Terrasse Rohan, שוק האוכל", type: "דוכני אוכל", map: "Place du Marché-aux-Poissons, Strasbourg", addr: "Place du Marché-aux-Poissons, Strasbourg", img: "rohan",
       when: "24.12, 16:15–16:40 (נשנוש של אחר הצהריים)", status: "plan", link: "https://noel.strasbourg.eu/",
       note: "שוק האוכל על גדת הנהר ליד ארמון Rohan. תקציב: 20–35 € לאדם.",
       hours: "24.12: 11:30–18:00 לפי התוכנית הרשמית של העירייה, ואז סגירה סופית. השם הרשמי ב-2026: Le quai des saveurs et des savoir-faire." },
@@ -722,7 +722,7 @@ window.TRIP = {
       why: ["מאוד צרפתי בוויב: אוכל צרפתי מסורתי וטוב ואווירה חמה", "מתאים לארוחת ערב", "באזור של Saint-Germain-des-Prés, שבו אנחנו ב-28.12"],
       price: "בערך 28–63 € à la carte (לפי Lesrestos)", book: "מומלץ להזמין, בטלפון 01 43 54 61 47",
       open: "צהריים מ-12:00, ערב מ-19:00 עד 23:00", unverified: "המקורות לא מסכימים אם פתוח ביום שני ובימי החג. לבדוק בטלפון" },
-    { city: "paris", name: "Carette", type: "סלון תה ופטיסרי, בשביל השוקו", area: "Place des Vosges (Le Marais), ויש סניף גם ב-Trocadéro", addr: "25 Place des Vosges, 75004 Paris", site: "https://www.carette-paris.com/",
+    { city: "paris", name: "Carette", type: "סלון תה ופטיסרי, בשביל השוקו", area: "Place des Vosges (Le Marais), ויש סניף גם ב-Trocadéro", addr: "25 Place des Vosges, 75003 Paris", site: "https://www.carette-paris.com/",
       pick: "⭐ המלצה של נועה",
       why: ["מה מזמינים: שוקו חם. מבקרים כותבים שזה מהשוקו הכי טובים בפריז", "סלון תה פריזאי ותיק עם מקרונים ומאפים", "הסניף ב-Place des Vosges כמה דקות הליכה מ-Chez Janou, אז מתאים לפני ארוחת הערב ב-28.12 או לקינוח אחריה", "סניפים נוספים: ‏4 Place du Trocadéro (16e) ו-3 Rue de la Cossonnerie (1er)"],
       open: "כל יום מהבוקר עד הלילה (לפי מדריכים)", book: "לא מקבלים הזמנות. בסופי שבוע ובשעות אחר הצהריים יש תור",
