@@ -143,7 +143,7 @@ a.day-head:hover { background: var(--sunk); }
   border: 1px solid currentColor; margin-inline-end: 6px; vertical-align: 1px;
 }
 .kind.transport { color: var(--paris); } .kind.stay { color: var(--accent); } .kind.food { color: var(--colmar); }
-.kind.market { color: var(--strasbourg); } .kind.sight { color: var(--muted); }
+.kind.market { color: var(--strasbourg); } .kind.sight { color: #fff; background: #d62f35; border-color: #d62f35; }
 
 /* Generic cards */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 22px rgba(4,8,20,.25); }

@@ -160,19 +160,19 @@ window.TRIP = {
             { map: "Gare de Colmar", stopKind: "transport", t: "07:21", end: "07:57", kind: "transport", status: "booked", dur: "36 דק'", what: "רכבת TER שטרסבורג ← קולמר", note: "מחלקה שנייה, ישיבה חופשית (בלי מקומות מסומנים).", img: "tgv" },
             { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:05", end: "08:20", kind: "stay", status: "booked", dur: "15 דק'", walk: "2 דק' (מול התחנה)", what: "השארת מזוודות ב-Grand Hôtel Bristol", note: "המלון מול תחנת הרכבת.", unverified: "שאפשר להשאיר מזוודות לפני הצ'ק-אין, לאשר מול המלון", img: "colmar-gare" },
             { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:20", end: "08:45", kind: "breakfast", status: "plan", dur: "25 דק'", what: "ארוחת בוקר בקולמר", note: "המקום עוד לא נבחר: בוחרים בקולמר בבוקר, לפי מה שפתוח.", img: "turenne" },
-            { t: "08:45", end: "09:00", kind: "walk", status: "plan", dur: "15 דק'", what: "הליכה מהמלון לעיר העתיקה", note: "דרך Avenue de la République ו-Rue de Turenne, כ-1.3 ק\"מ (כ-17 דק' לפי מסלול הולכי רגל)." },
-            { map: "Petite Venise, Colmar", t: "09:00", end: "09:30", kind: "sight", status: "plan", pri: "חובה", dur: "30 דק'", what: "La Petite Venise", place: "התעלות ו-Rue de Turenne",
-              notesTitle: "מה עושים", notes: ["הליכה לאורך התעלות", "בתי העץ הצבעוניים (קולומבאז')", "הסמטאות מסביב לפני שהשווקים נפתחים"],
-              photo: "הגשר ב-Rue de Turenne: התצפית הקלאסית על התעלה. בבוקר כמעט אין אנשים.", hours: "אזור פתוח, בלי שעות", img: "turenne" },
-            { map: "Quai de la Poissonnerie, Colmar", t: "09:35", end: "10:00", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", walk: "3 דק'", what: "Quai de la Poissonnerie", place: "רובע הדייגים",
+            { t: "08:45", end: "09:05", kind: "walk", status: "plan", dur: "20 דק'", what: "הליכה מהמלון לעיר העתיקה", note: "עד Quai de la Poissonnerie, כ-1.5 ק\"מ (כ-20 דק' לפי מסלול הולכי רגל)." },
+            { map: "Quai de la Poissonnerie, Colmar", t: "09:05", end: "09:30", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", what: "Quai de la Poissonnerie", place: "רובע הדייגים",
               notesTitle: "מה עושים", notes: ["בתי הדייגים הצבעוניים", "השתקפויות במים", "Marché Couvert מבחוץ", "הליכה לאורך התעלה"],
-              photo: "ההשתקפויות של הבתים בתעלה, בעיקר מהגדה שמול הבתים.", hours: "אזור פתוח, בלי שעות", img: "poissonnerie" }
+              photo: "ההשתקפויות של הבתים בתעלה, בעיקר מהגדה שמול הבתים.", hours: "אזור פתוח, בלי שעות", img: "poissonnerie" },
+            { map: "Petite Venise, Colmar", t: "09:35", end: "10:00", kind: "sight", status: "plan", pri: "חובה", dur: "25 דק'", walk: "4 דק'", what: "La Petite Venise", place: "התעלות ו-Rue de Turenne",
+              notesTitle: "מה עושים", notes: ["הליכה לאורך התעלות", "בתי העץ הצבעוניים (קולומבאז')", "הסמטאות מסביב לפני שהשווקים נפתחים"],
+              photo: "הגשר ב-Rue de Turenne: התצפית הקלאסית על התעלה. בבוקר כמעט אין אנשים.", hours: "אזור פתוח, בלי שעות", img: "turenne" }
           ]
         },
         {
-          name: "חלק ב'", range: "10:05–14:00", title: "שווקי כריסמס וארוחת צהריים",
+          name: "חלק ב'", range: "10:00–14:00", title: "שווקי כריסמס וארוחת צהריים",
           rows: [
-            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007624_marche-de-noel-des-enfants-petite-venise-colmar", map: "Place des Six Montagnes Noires, Colmar", t: "10:05", end: "10:40", kind: "market", mk: 1, status: "plan", pri: "חובה", dur: "35 דק'", walk: "4 דק'", what: "שוק Petite Venise", place: "Place des Six Montagnes Noires",
+            { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007624_marche-de-noel-des-enfants-petite-venise-colmar", map: "Place des Six Montagnes Noires, Colmar", t: "10:00", end: "10:40", kind: "market", mk: 1, status: "plan", pri: "חובה", dur: "40 דק'", walk: "דקה, צמוד לגשר", what: "שוק Petite Venise", place: "Place des Six Montagnes Noires",
               notesTitle: "מה עושים", notes: ["בקתות צבעוניות, קישוטים וקרוסלה, אווירה משפחתית", "לטעום מיץ תפוחים חם ומתובל", "חוזרים לכאן בחושך (17:00 בערך)"], hours: "25.12: 10:00–20:00", img: "six-montagnes" },
             { map: "Maison Pfister, 11 Rue des Marchands, Colmar", t: "10:50", end: "11:15", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", walk: "8 דק', דרך Rue des Tanneurs", what: "Maison Pfister ו-Rue des Marchands", place: "11 Rue des Marchands",
               notesTitle: "מה עושים", notes: ["Maison Pfister, בית רנסנס משנת 1537: מרפסת עץ מגולפת וחזית מצוירת", "Maison Schongauer והבתים ההיסטוריים מסביב", "הליכה ב-Rue des Marchands המקושט"],
@@ -266,8 +266,8 @@ window.TRIP = {
           { name: "Rue des Marchands", map: "Rue des Marchands, Colmar", img: "pfister", what: "בתים היסטוריים וחזיתות מקושטות, כולל Maison Pfister ו-Maison Schongauer.", when: "10:50 ושוב ב-19:20 בחושך" },
           { name: "Grand'Rue", map: "Grand'Rue, Colmar", img: "grandrue-colmar", what: "הרחוב המרכזי, עם אורות חג וחנויות. מחבר בין ה-Koïfhus לכיכר של Saint-Martin.", when: "בהליכה מהצהריים ל-Saint-Martin (14:00) ובחזרה ל-Koïfhus" },
           { name: "Rue des Tanneurs", map: "Rue des Tanneurs, Colmar", img: "tanneurs-colmar", what: "רובע הבורסקאים ההיסטורי: בתי עץ גבוהים עם עליות גג פתוחות לייבוש עורות.", when: "בדרך ל-Maison Pfister (10:45) ובדרך לשקיעה (16:30)" },
-          { name: "Rue de Turenne", map: "Rue de Turenne, Colmar", img: "turenne", what: "הגשר המפורסם של Petite Venise, עם התצפית על התעלה.", when: "09:00 בבוקר, ושוב בשקיעה 16:40" },
-          { name: "Quai de la Poissonnerie", map: "Quai de la Poissonnerie, Colmar", img: "poissonnerie", what: "בתי הדייגים הצבעוניים והשתקפויות במים.", when: "09:35, ושוב בשעה הכחולה" },
+          { name: "Rue de Turenne", map: "Rue de Turenne, Colmar", img: "turenne", what: "הגשר המפורסם של Petite Venise, עם התצפית על התעלה.", when: "09:35 בבוקר, ושוב בשקיעה 16:40" },
+          { name: "Quai de la Poissonnerie", map: "Quai de la Poissonnerie, Colmar", img: "poissonnerie", what: "בתי הדייגים הצבעוניים והשתקפויות במים.", when: "09:05, ושוב בשעה הכחולה" },
           { name: "Rue des Clefs", map: "Rue des Clefs, Colmar", img: "colmar-nuit", what: "רחוב קניות מקושט עם אורות וחלונות ראווה.", when: "18:50 בחושך" }
         ]
       },
@@ -294,7 +294,7 @@ window.TRIP = {
         ]
       },
       mkSum: [
-        { mk: 1, name: "Petite Venise", place: "Place des Six Montagnes Noires", hours: "10:00–20:00", visits: ["10:05–10:40", "שוב בשקיעה, ~17:00"], total: "35 דק' + ביקור ערב", what: "קרוסלה, בקתות צבעוניות, אווירה משפחתית" },
+        { mk: 1, name: "Petite Venise", place: "Place des Six Montagnes Noires", hours: "10:00–20:00", visits: ["10:00–10:40", "שוב בשקיעה, ~17:00"], total: "35 דק' + ביקור ערב", what: "קרוסלה, בקתות צבעוניות, אווירה משפחתית" },
         { mk: 2, name: "Place des Dominicains", hours: "10:00–20:00", visits: ["11:20–12:00", "19:00–19:20"], total: "60 דק'", what: "כ-60 בקתות, הכנסייה המוארת" },
         { mk: 3, name: "Place Jeanne d'Arc", hours: "10:00–20:00", visits: ["12:05–12:40", "18:30–18:50"], total: "55 דק'", what: "אוכל מקומי, גבינות, יין, עוגיות" },
         { mk: 4, name: "Koïfhus (מקורה)", hours: "10:00–20:00", visits: ["14:40–15:15"], total: "35 דק'", what: "אומנים, מלאכת יד, מקום חם" },
