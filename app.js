@@ -536,19 +536,19 @@
           <div class="td-btns"><button type="button" class="btn" data-tdsave="${t.id}">שמירה</button><button type="button" class="btn ghost" data-tdcancel>ביטול</button></div>
         </div>
       </div>` : `
-      <div class="todo${todoState[t.id] ? " done" : ""}" data-tdid="${t.id}">
+      <div class="todo${todoState[t.id] ? " done" : ""}" data-tdid="${t.id}"${todoState[t.id] ? "" : " data-open"}>
+        ${todoState[t.id] ? "" : `<button type="button" class="td-drag" data-tddrag aria-label="גרירה לשינוי הסדר (או חצים במקלדת)" title="גוררים כדי לשנות את הסדר">⠿</button>`}
         <input type="checkbox" id="td-${t.id}" data-todo="${t.id}" ${todoState[t.id] ? "checked" : ""}>
         <label for="td-${t.id}">${rich(t.text)}</label>
         ${t.due ? `<span class="due">${ltr("עד " + t.due)}</span>` : ""}
         <span class="td-act">
-          ${todoState[t.id] ? "" : `<button type="button" data-tdmv="-1" aria-label="להזיז למעלה"${i === 0 ? " disabled" : ""}>▲</button><button type="button" data-tdmv="1" aria-label="להזיז למטה"${i === open.length - 1 ? " disabled" : ""}>▼</button>`}
           <button type="button" data-tded aria-label="עריכה">✏️</button><button type="button" data-tddel aria-label="מחיקה">🗑️</button>
         </span>
       </div>`;
     const nDel = Object.keys(todoEdit.del).length;
     return `<section class="card todos"><h3>✅ לסגור לפני הטיול <small>${open.length} פתוחות</small></h3>${open.map(item).join("")}
       ${done.length ? `<h4 class="td-sub">הושלמו (${done.length})</h4>${done.map(item).join("")}` : ""}
-      <p class="hint td-hint">אפשר להזיז, לערוך ולמחוק. השינויים נשמרים במכשיר הזה בלבד.${nDel ? ` <button type="button" class="linkbtn" data-tdrestore>שחזור ${nDel} משימות שנמחקו</button>` : ""}</p></section>`;
+      <p class="hint td-hint">גוררים את ⠿ כדי לשנות את הסדר. אפשר גם לערוך ולמחוק. השינויים נשמרים במכשיר הזה בלבד.${nDel ? ` <button type="button" class="linkbtn" data-tdrestore>שחזור ${nDel} משימות שנמחקו</button>` : ""}</p></section>`;
   }
 
   function weatherCard(w) {
@@ -998,16 +998,10 @@
 
   // Task actions: move, edit, delete, restore (stored per device)
   $("view").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-tdmv],[data-tded],[data-tddel],[data-tdsave],[data-tdcancel],[data-tdrestore]");
+    const b = e.target.closest("[data-tded],[data-tddel],[data-tdsave],[data-tdcancel],[data-tdrestore]");
     if (!b) return;
     const row = b.closest("[data-tdid]"), id = row && row.dataset.tdid;
-    if (b.dataset.tdmv) {
-      const ids = todoList().filter((t) => !todoState[t.id]).map((t) => t.id);
-      const i = ids.indexOf(id), j = i + Number(b.dataset.tdmv);
-      if (i < 0 || j < 0 || j >= ids.length) return;
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-      todoEdit.order = ids; saveTodoEdit();
-    } else if (b.hasAttribute("data-tded")) {
+    if (b.hasAttribute("data-tded")) {
       todoEditing = id;
     } else if (b.hasAttribute("data-tdcancel")) {
       todoEditing = "";
@@ -1025,6 +1019,49 @@
     const y = window.scrollY; render(); renderStats(); window.scrollTo(0, y);
     if (todoEditing) { const ta = document.querySelector(".todo.editing .td-text"); ta && ta.focus(); }
     else if (id) { const el = document.querySelector(`.todos [data-tdid="${id}"]`); el && el.classList.add("td-flash"); }
+  });
+
+  // Drag to reorder open tasks (mouse and touch), arrow keys on the handle as a fallback
+  const saveTodoOrder = (list) => {
+    todoEdit.order = [...list.querySelectorAll(".todo[data-open]")].map((r) => r.dataset.tdid); saveTodoEdit();
+  };
+  $("view").addEventListener("pointerdown", (e) => {
+    const h = e.target.closest("[data-tddrag]"); if (!h || e.button > 0) return;
+    e.preventDefault();
+    const row = h.closest(".todo"), list = row.parentElement;
+    // Listen on the document: moving the row in the DOM drops pointer capture on the handle
+    row.classList.add("dragging");
+    let lastY = e.clientY, timer = 0;
+    const place = () => {
+      const rows = [...list.querySelectorAll(".todo[data-open]")].filter((r) => r !== row);
+      const before = rows.find((r) => { const b = r.getBoundingClientRect(); return lastY < b.top + b.height / 2; });
+      if (before) { if (row.nextElementSibling !== before) list.insertBefore(row, before); }
+      else if (rows.length && rows[rows.length - 1].nextElementSibling !== row) rows[rows.length - 1].after(row);
+    };
+    // Scroll the page while dragging near the top or bottom edge
+    const edge = () => {
+      const d = lastY < 70 ? -14 : lastY > innerHeight - 70 ? 14 : 0;
+      if (d) { window.scrollBy(0, d); place(); }
+      timer = requestAnimationFrame(edge);
+    };
+    timer = requestAnimationFrame(edge);
+    const move = (ev) => { lastY = ev.clientY; place(); };
+    const end = () => {
+      cancelAnimationFrame(timer);
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end);
+      row.classList.remove("dragging"); row.classList.add("td-flash");
+      saveTodoOrder(list); renderStats();
+    };
+    document.addEventListener("pointermove", move); document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  });
+  $("view").addEventListener("keydown", (e) => {
+    const h = e.target.closest("[data-tddrag]"); if (!h || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+    e.preventDefault();
+    const row = h.closest(".todo"), list = row.parentElement;
+    const sib = e.key === "ArrowUp" ? row.previousElementSibling : row.nextElementSibling;
+    if (!sib || !sib.matches(".todo[data-open]")) return;
+    e.key === "ArrowUp" ? sib.before(row) : sib.after(row);
+    h.focus(); saveTodoOrder(list);
   });
 
   // Checkboxes (todos and foods), stored per device
