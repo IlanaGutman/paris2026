@@ -568,3 +568,9 @@ table.mksum tr.extra td { background: #f7f5fb; }
 .mks-total { padding-top: 12px; }
 .mks-total b { font-size: 20px; }
 .mks-total p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+
+/* Markets table: markets that are already in the schedule */
+.mk-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 3px 0 2px; }
+.mk-star { font-size: 12px; font-weight: 700; color: #b8860b; }
+.mk-go { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.mk-go:hover, .mk-go:focus-visible { filter: brightness(1.1); text-decoration: underline; }

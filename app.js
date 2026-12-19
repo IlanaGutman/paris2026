@@ -661,6 +661,11 @@
       ${pre || ""}<button class="mk-name" data-open="${id}" aria-expanded="false">${rich(x.name)}</button>
       ${sub ? `<span class="mk-sub">${rich(sub)}</span>` : ""}
       <button class="mk-open" data-open="${id}" aria-expanded="false">תמונות ומיקום</button></th>`;
+    // Days where this market is a stop in the schedule (market rows with the same map query, or m.planMap when the row uses another one)
+    const inPlan = (m) => T.days.filter((d) => {
+      const rows = [...(d.items || []), ...(d.parts || []).flatMap((p) => p.rows || []), ...(d.dinner ? d.dinner.options.flatMap((o) => o.rows || []) : [])];
+      return rows.some((r) => r.map && (r.map === m.map || r.map === m.planMap) && (r.kind === "market" || r.mk || r.extra));
+    });
     const WORTH = { 3: ["חובה", "⭐⭐⭐"], 2: ["שווה מאוד", "⭐⭐"], 1: ["אם יש זמן", "⭐"], 0: ["לא פתוח כשאנחנו שם", "—"] };
     let n = 0;
     const tables = cities.map((ck) => {
@@ -672,7 +677,10 @@
       const rows = list.map((m, i) => {
         const id = `mk${n++}`;
         const w = WORTH[m.score || 0];
-        const pre = `<span class="mk-rank"><b>${i + 1}</b> <span class="mk-stars">${w[1]}</span> <span class="mk-worth w${m.score || 0}">${w[0]}</span></span>`;
+        const pd = inPlan(m);
+        const plan = pd.length ? `<span class="mk-plan"><span class="mk-star" title="השוק כבר בלו&quot;ז">★ בלו"ז</span>${pd.map((d) =>
+          `<a class="mk-go" href="#days/${d.id}" data-goto="${d.id}|${esc(m.planMap || m.map)}">${esc(d.date)} ←</a>`).join("")}</span>` : "";
+        const pre = `<span class="mk-rank"><b>${i + 1}</b> <span class="mk-stars">${w[1]}</span> <span class="mk-worth w${m.score || 0}">${w[0]}</span></span>${plan}`;
         return `<tr class="mk-row">${nameCell(id, m, "", pre)}${days.map((d) => {
           const v = m.hours[d.date] || "לאמת";
           return `<td class="here${v === "סגור" ? " closed" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
@@ -841,7 +849,17 @@
     const nav = document.querySelector("nav.tabs");
     const top = $("view").getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
     if (window.scrollY > top) window.scrollTo({ top });
+    // Came from "★ בלו\"ז" in the markets table: jump to that market's row in the day
+    if (goTo) {
+      const [day, map] = goTo; goTo = null;
+      const st = (STOPS[day] || []).find((x) => !x.alt && x.map === map), rowEl = st && document.getElementById(st.id);
+      if (rowEl) setTimeout(() => {
+        window.scrollTo({ top: rowEl.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 12, behavior: "smooth" });
+        rowEl.classList.remove("flash"); void rowEl.offsetWidth; rowEl.classList.add("flash");
+      }, 50);
+    }
   });
+  let goTo = null;
 
   // 25.12: dinner choice, live view, tasting checklist
   $("view").addEventListener("click", (e) => {
@@ -906,6 +924,8 @@
       const rowEl = document.getElementById(id); if (rowEl) showRowNote(rowEl, txt);
       return;
     }
+    const gt = e.target.closest("[data-goto]");
+    if (gt) { const i = gt.dataset.goto.indexOf("|"); goTo = [gt.dataset.goto.slice(0, i), gt.dataset.goto.slice(i + 1)]; }
     const jp = e.target.closest("[data-jump]");
     if (jp) {
       e.preventDefault();
