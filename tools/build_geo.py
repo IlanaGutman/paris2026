@@ -21,6 +21,8 @@ src = open(GEO, encoding="utf-8").read()
 G = json.loads(re.search(r"window\.GEO = (\{.*?\});", src, re.S).group(1))
 OLD = json.loads(re.search(r"window\.ROUTES = (\{.*?\});", src, re.S).group(1))
 stops = json.load(open(sys.argv[1], encoding="utf-8"))
+# Optional "_transit": {"d27": [["from", "to"], ...]}: legs taken by metro/RER, drawn as a straight dashed line
+TRANSIT = {d: {tuple(x) for x in v} for d, v in stops.pop("_transit", {}).items()}
 
 for q in sorted({q for qs in stops.values() for q in qs if q}):
     if q in G: continue
@@ -38,7 +40,23 @@ for d, qs in stops.items():
     seq = [q for q, c in zip(qs, cs) if c == main]
     seq = [q for i, q in enumerate(seq) if i == 0 or q != seq[i-1]]
     r = {"city": main, "stops": seq}
-    if len(seq) >= 2:
+    tr = TRANSIT.get(d.split("-")[0], set()) | TRANSIT.get(d, set())
+    if len(seq) >= 2 and tr:
+        # Split at metro/RER legs: walking pieces get a street path, transit legs only their two ends
+        segs, cur, km = [], [seq[0]], 0.0
+        def walk(pts):
+            coords = ";".join(f"{G[q][1]},{G[q][0]}" for q in pts)
+            j = curl_json(f"https://routing.openstreetmap.de/routed-foot/route/v1/driving/{coords}?overview=full&geometries=polyline")
+            time.sleep(1)
+            return {"m": "walk", "poly": j["routes"][0]["geometry"], "km": round(j["routes"][0]["distance"] / 1000, 1)}
+        for a, b in zip(seq, seq[1:]):
+            if (a, b) in tr:
+                if len(cur) >= 2: segs.append(walk(cur))
+                segs.append({"m": "transit", "from": a, "to": b}); cur = [b]
+            else: cur.append(b)
+        if len(cur) >= 2: segs.append(walk(cur))
+        r["segs"] = segs; r["km"] = round(sum(g.get("km", 0) for g in segs), 1)
+    elif len(seq) >= 2:
         coords = ";".join(f"{G[q][1]},{G[q][0]}" for q in seq)
         j = curl_json(f"https://routing.openstreetmap.de/routed-foot/route/v1/driving/{coords}?overview=full&geometries=polyline")
         r["poly"] = j["routes"][0]["geometry"]; r["km"] = round(j["routes"][0]["distance"] / 1000, 1)

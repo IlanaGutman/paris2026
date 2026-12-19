@@ -29,13 +29,14 @@
   const web = (u, label) => (u ? `<a class="web" href="${esc(u)}" target="_blank" rel="noopener">${label || "אתר רשמי"}</a>` : "");
   const pin = (q) => (q ? `<a class="gm" href="${mapUrl(q)}" target="_blank" rel="noopener">Google Maps</a>` : "");
   // Walking route through the places of a part / day, in order
-  function routeLink(pts, label) {
+  function routeLink(pts, label, mode) {
     const p = pts.filter((q, i) => q && q !== pts[i - 1]);
     if (p.length < 2) return "";
-    const e = encodeURIComponent;
-    const url = `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${e(p[0])}&destination=${e(p[p.length - 1])}` +
-      (p.length > 2 ? `&waypoints=${p.slice(1, -1).map(e).join("%7C")}` : "");
-    return `<a class="route-link" href="${url}" target="_blank" rel="noopener">🗺️ ${esc(label)} <small>(${p.length} עצירות)</small></a>`;
+    const e = encodeURIComponent, tr = mode === "transit";
+    // Google Maps does not take waypoints for public transport: only origin and destination
+    const url = `https://www.google.com/maps/dir/?api=1&travelmode=${tr ? "transit" : "walking"}&origin=${e(p[0])}&destination=${e(p[p.length - 1])}` +
+      (!tr && p.length > 2 ? `&waypoints=${p.slice(1, -1).map(e).join("%7C")}` : "");
+    return `<a class="route-link${tr ? " tr" : ""}" href="${url}" target="_blank" rel="noopener">${tr ? "🚇" : "🗺️"} ${esc(label)}${tr ? "" : ` <small>(${p.length} עצירות)</small>`}</a>`;
   }
 
   // Paris local time
@@ -246,7 +247,7 @@
     const off = S.filter((x) => !G[x.map]);
     return `<section class="daymap" data-day="${d.id}">
       <h3>🗺️ המסלול של היום</h3>
-      <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
+      <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר${Object.keys(ROUTES).some((k) => (k === d.id || k.startsWith(d.id + "-")) && ROUTES[k].segs && ROUTES[k].segs.some((g) => g.m === "transit")) ? "; קו כחול מקווקו = נסיעה במטרו או RER" : ""}. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
       <div class="dm-map" id="map-${d.id}"></div>
       ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
       <div class="dm-detail" hidden></div>
@@ -302,7 +303,12 @@
       // otherwise (the schedule changed) draw straight lines between the stops in order.
       const inCity = onR.filter((x) => !r || !r.city || near(G[x.map], r.city));
       const seq = inCity.map((x) => x.map).filter((m, i, a) => i === 0 || m !== a[i - 1]);
-      if (r && r.poly && r.stops && r.stops.join("|") === seq.join("|")) {
+      if (r && r.segs && r.stops && r.stops.join("|") === seq.join("|")) {
+        // Walking parts on the street path; metro/RER legs as a dashed blue line between the two stations
+        r.segs.forEach((g) => g.m === "transit"
+          ? LF.polyline([G[g.from], G[g.to]], { color: "#1f5fbf", weight: 3, opacity: 0.8, dashArray: "2 8" }).addTo(map)
+          : LF.polyline(decodePoly(g.poly), { color: "#3a3f47", weight: 4, opacity: 0.6 }).addTo(map));
+      } else if (r && r.poly && r.stops && r.stops.join("|") === seq.join("|")) {
         LF.polyline(decodePoly(r.poly), { color: "#3a3f47", weight: 4, opacity: 0.6 }).addTo(map);
       } else if (seq.length > 1) {
         LF.polyline(seq.map((m) => G[m]), { color: "#3a3f47", weight: 3, opacity: 0.6, dashArray: "6 8" }).addTo(map);
@@ -375,9 +381,10 @@
     const sel = d.dinner ? dinnerOpt(d).id : null;
     if (d.routes) {
       const rs = d.routes.filter((r) => !r.opt || r.opt === sel);
-      h += `<section class="xsec"><h3>🚶 מסלולי הליכה ב-Google Maps</h3>
-        <p class="hint">מרחק וזמן הליכה לפי מסלול הולכי רגל של OpenStreetMap, בלי העצירות עצמן.</p>
-        <ol class="rts">${rs.map((r) => `<li>${routeLink(r.stops, r.name)}${r.km ? `<span class="rt-m">${ltr(r.km + " ק\"מ")} · כ-${ltr(r.min + " דק'")} הליכה</span>` : ""}
+      const anyTr = rs.some((r) => r.mode === "transit");
+      h += `<section class="xsec"><h3>${anyTr ? "🚶🚇 מסלולים ב-Google Maps: הליכה ותחבורה ציבורית" : "🚶 מסלולי הליכה ב-Google Maps"}</h3>
+        <p class="hint">מרחק וזמן הליכה לפי מסלול הולכי רגל של OpenStreetMap, בלי העצירות עצמן.${anyTr ? " בקטעי מטרו/RER הזמן הוא הערכה: Google Maps מראה את הרכבת הבאה בזמן אמת." : ""}</p>
+        <ol class="rts">${rs.map((r) => `<li>${routeLink(r.stops, r.name, r.mode)}${r.how ? `<span class="rt-m">${rich(r.how)}</span>` : r.km ? `<span class="rt-m">${ltr(r.km + " ק\"מ")} · כ-${ltr(r.min + " דק'")} הליכה</span>` : ""}
           <div class="rt-s">${r.stops.map((q) => esc(q.replace(/, Colmar$/, "").replace(/^(.*?), \d.*$/, "$1"))).join(" ← ")}</div></li>`).join("")}</ol></section>`;
     }
     if (d.streets) {
@@ -400,8 +407,8 @@
     }
     if (d.mkSum) {
       h += `<section class="xsec"><h3>🎄 סיכום השווקים של היום</h3>
-        <p class="hint">ששת השווקים הרשמיים, ובנפרד Noël Féérique, שהוא אזור אטרקציות ולא שוק.</p>
-        <div class="tbl-wrap"><table class="mksum"><thead><tr><th>#</th><th>שוק</th><th>שעות 25.12</th><th>מתי אנחנו שם</th><th>סה"כ</th><th>מה יש</th></tr></thead>
+        <p class="hint">${rich(d.mkHint || "ששת השווקים הרשמיים, ובנפרד Noël Féérique, שהוא אזור אטרקציות ולא שוק.")}</p>
+        <div class="tbl-wrap"><table class="mksum"><thead><tr><th>#</th><th>שוק</th><th>שעות ${esc(d.date)}</th><th>מתי אנחנו שם</th><th>סה"כ</th><th>מה יש</th></tr></thead>
         <tbody>${d.mkSum.map((m) => `<tr class="${m.extra ? "extra" : ""}"><td>${m.extra ? "🎠" : `<b class="mk-n">${m.mk}</b>`}</td>
           <td><b>${ltr(m.name)}</b>${m.place ? `<div class="s">${ltr(m.place)}</div>` : ""}${m.extra ? `<div class="s">אטרקציה, לא שוק רשמי</div>` : ""}</td>
           <td>${ltr(m.hours)}</td><td>${m.visits.map((v) => `<div>${rich(v)}</div>`).join("")}</td><td>${rich(m.total)}</td><td>${rich(m.what)}</td></tr>`).join("")}</tbody></table></div></section>`;
@@ -423,7 +430,8 @@
     if (q && /^\d\d\.\d\dT\d\d:\d\d$/.test(q)) { const [dm, hm] = q.split("T"); return { dm, min: toMin(hm) }; }
     const n = parisNow(); return { dm: n.year === "2026" ? n.dm : "", min: n.min };
   }
-  const navUrl = (q) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(q)}`;
+  // In Paris the days mix walking and metro, so let Google Maps offer public transport too
+  const navUrl = (q, mode = "walking") => `https://www.google.com/maps/dir/?api=1&travelmode=${mode}&destination=${encodeURIComponent(q)}`;
   const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} שע' ${m % 60 ? (m % 60) + " דק'" : ""}` : `${m} דק'`);
   function liveHtml(d) {
     const L0 = (LIVE[d.id] || []).filter((x) => x.t).slice().sort((a, b) => a.t.localeCompare(b.t));
@@ -449,7 +457,7 @@
     const rest = open.filter((x) => x !== cur && x !== next && (!today || toMin(x.end || x.t) > c.min));
     const doneL = L0.filter((x) => st(x));
     return `<div class="lv-h"><h3>📍 מה עכשיו?</h3><span>${head}</span></div>
-      ${target ? `<a class="btn lv-nav" href="${navUrl(target.map)}" target="_blank" rel="noopener">🧭 נווט ליעד הבא: ${rich(target.what)}</a>
+      ${target ? `<a class="btn lv-nav" href="${navUrl(target.map, d.city === "paris" ? "transit" : "walking")}" target="_blank" rel="noopener">🧭 נווט ליעד הבא: ${rich(target.what)}</a>
         <p class="lv-hint">נפתח ב-Google Maps, שמחשב את הדרך מהמיקום הנוכחי שלך. האתר עצמו לא מבקש גישה למיקום.</p>` : ""}
       ${item(cur, "עכשיו")}${item(next, "הבא")}${left}
       ${!cur && !next && today ? `<p>אין עוד פעילויות פתוחות להיום ✨</p>` : ""}
@@ -611,6 +619,7 @@
         ${wx.map((w) => `<a class="mini" href="#weather"><b>${esc(w.date)} · ${ltr(w.hi + "° / " + w.lo + "°")}</b><span>${rich(w.cond)}</span></a>`).join("")}
         <a class="mini" href="#markets/${key}"><b>🎄 שווקים ב${esc(c.name)}</b><span>שעות פתיחה ותמונות</span></a>
       </div>`;
+    html += splitCard(key);
     html += c.days.map((id) => dayCard(dayById(id))).join("");
     if (key === "strasbourg") {
       html += `<h2 class="sect">✨ רחובות מקושטים</h2><p class="hint">לעבור בהם בדרך, לא עצירות.</p>
@@ -618,6 +627,16 @@
       html += foodsBlock();
     }
     return html;
+  }
+
+  // "Which market on which day" card for a city (T.mkSplit[city])
+  function splitCard(ck) {
+    const x = (T.mkSplit || {})[ck]; if (!x) return "";
+    const total = x.days.reduce((a, d) => a + d.markets.length, 0);
+    return `<section class="mksplit" style="--c:${cityColor(ck)}"><h3>${esc(x.title)}</h3><div class="mks-box">
+      ${x.days.map((d) => `<div class="mks-day"><div class="mks-h"><a href="#days/${d.day}"><b>${esc(d.label)}</b></a><span class="mks-n">${d.markets.length} שווקים</span></div>
+        <ol>${d.markets.map((m) => `<li value="${m.n}"><span dir="ltr">${esc(m.name)}</span>${m.note ? ` <span class="mks-note">${rich(m.note)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}
+      <div class="mks-total"><b>${total} שווקים בסך הכול</b>${x.note ? `<p>${rich(x.note)}</p>` : ""}</div></div></section>`;
   }
 
   function viewMarkets(key) {
@@ -659,7 +678,7 @@
           return `<td class="here${v === "סגור" ? " closed" : ""}" style="--c:${cityColor(m.city)}">${rich(v)}</td>`;
         }).join("")}</tr>` + details(id, m, `${pts([m.why, m.note], "s")}${m.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(m.unverified)}</span></div>` : ""}`, cols);
       }).join("");
-      return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>
+      return `<h3 class="mk-city-h" style="--c:${cityColor(ck)}">${esc(C[ck].name)} <span>${list.length} שווקים · ${esc(C[ck].dates)}</span></h3>${splitCard(ck)}
         <div class="tbl-wrap"><table class="mk mk-c">${head}<tbody>${rows}</tbody></table></div>`;
     }).join("");
     return chips +

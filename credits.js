@@ -580,5 +580,107 @@ window.CREDITS = [
   "file": "Falafel_from_L'As_Du_Fallafel.JPG",
   "author": "Plot Spoiler",
   "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "eiffel",
+  "file": "Tour_Eiffel_1er_étage_vu_du_Champ_de_Mars.jpg",
+  "author": "Jebulon",
+  "license": "CC0"
+ },
+ {
+  "k": "trocadero",
+  "file": "Eiffel_tower_from_trocadero.jpg",
+  "author": "NonOmnisMoriar",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "champ-de-mars",
+  "file": "Champ_de_Mars_from_the_Eiffel_Tower_-_July_2006_edit.jpg",
+  "author": "Diliff, edited by Fir0002",
+  "license": "CC BY 2.5"
+ },
+ {
+  "k": "invalides",
+  "file": "South_facade_of_Dôme_des_Invalides.jpg",
+  "author": "Maksim Sokolov (maxergon.com)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "pont-alexandre",
+  "file": "Pont-Alexandre-III-et-Invalides.jpg",
+  "author": "Dimitri Destugues",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "grand-palais",
+  "file": "Grande_verrière_du_Grand_Palais_lors_de_l'opération_La_nef_est_à_vous,_juin_2018_(8).jpg",
+  "author": "Ibex73",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "shakespeare",
+  "file": "Shakespeare_and_Company_bookstore,_Paris_13_August_2013.jpg",
+  "author": "Shadowgate from Novara, ITALY",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "hotel-de-ville",
+  "file": "Paris,_Hôtel_de_Ville_--_2014_--_1720-5_-_2.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "bateaux",
+  "file": "Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_(02).jpg",
+  "author": "Guilhem Vellut from Paris, France",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "sacre-coeur",
+  "file": "Paris_-_Basilique_du_Sacré-Cœur_de_Montmartre_-_2025-09-30_23-31-57_001.jpg",
+  "author": "Giò Terra (Terragio67)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "tertre",
+  "file": "Restaurants,_Place_du_Tertre,_Paris_30_September_2019.jpg",
+  "author": "Pierre Blaché from Paris, France",
+  "license": "CC0"
+ },
+ {
+  "k": "maison-rose",
+  "file": "La_Maison_Rose,_Montmartre_23_July_2012.jpg",
+  "author": "btwashburn",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "mur-jetaime",
+  "file": "2022-04-12-Le_mur_des_je_t'aime-8493.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "louvre",
+  "file": "Louvre_Museum_Wikimedia_Commons.jpg",
+  "author": "Benh LIEU SONG (Flickr)",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "palais-royal",
+  "file": "Palais_Royal_et_les_Colonnes_de_Buren.jpg",
+  "author": "ros k @ getfunky_paris",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "concorde",
+  "file": "Paris_-_Place_de_la_Concorde_-_3119.jpg",
+  "author": "Jorge Royan",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "montmartre",
+  "file": "Escaliers_de_Montmartre_(Rue_Foyatier)_-_panoramio.jpg",
+  "author": "oswaldo bautista",
+  "license": "CC BY-SA 3.0"
  }
 ];
