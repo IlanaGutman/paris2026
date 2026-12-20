@@ -154,6 +154,7 @@
         ${tags ? `<div class="tags">${tags}</div>` : ""}
       </div>
       ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
+      ${r._chooser || ""}
       ${r.guide ? guidePanel(T.guides[r.guide]) : ""}
     </li>`;
   }
@@ -388,9 +389,14 @@
           <button type="button" class="btn dn-pick" data-dinner="${d.id}:${o.id}" ${o.id === cur ? "disabled" : ""}>${o.id === cur ? "✓ האפשרות שנבחרה" : "לבחור באפשרות הזו"}</button>
         </div></article>`;
     };
-    return `<section class="dinner-pick"><h3>🍽️ ארוחת הערב: בוחרים אחת משתי אפשרויות</h3>
-      <p class="hint">רק האפשרות שנבחרה מופיעה בלו"ז, במפה ובמסלול. הבחירה נשמרת במכשיר הזה. שום דבר לא מוזמן אוטומטית.</p>
-      <div class="dn-grid">${d.dinner.options.map(card).join("")}</div></section>`;
+    // Shown inside the dinner row of the schedule: a switch between the options, and the full comparison folded away
+    const n = d.dinner.options.length;
+    return `<div class="dn-choose">
+      <div class="dn-sw" role="group" aria-label="בחירת ארוחת ערב">${d.dinner.options.map((o) =>
+        `<button type="button" data-dinner="${d.id}:${o.id}" aria-pressed="${o.id === cur}"${o.id === cur ? ' class="on"' : ""}>אפשרות ${esc(o.label)}: ${rich(o.title)}</button>`).join("")}</div>
+      <details class="dn-cmp"><summary>השוואה בין ${n === 2 ? "שתי" : n === 3 ? "שלוש" : n} האפשרויות: יתרונות, חסרונות ותקציב</summary>
+        <p class="hint">רק האפשרות שנבחרה מופיעה בלו"ז, במפה ובמסלול. הבחירה נשמרת במכשיר הזה. שום דבר לא מוזמן אוטומטית.</p>
+        <div class="dn-grid">${d.dinner.options.map(card).join("")}</div></details></div>`;
   }
 
   /* ---------- Extra sections of a detailed day ---------- */
@@ -507,10 +513,16 @@
       if (d.parts) {
         rows = d.parts.map((p, i) => {
           const [from, to] = p.range.split("–");
-          const prow = p.dinner ? dinnerOpt(d).rows : p.rows;
+          let prow = p.rows;
+          if (p.dinner) {
+            // Attach the dinner choice to the dinner row itself (or the first row) instead of a separate box
+            prow = dinnerOpt(d).rows.slice();
+            const k = Math.max(0, prow.findIndex((r) => r.kind === "dinner"));
+            prow[k] = Object.assign({}, prow[k], { _chooser: dinnerPicker(d) });
+          }
           const w = withMeals(prow, d, from, i === d.parts.length - 1 ? "99:99" : to, S);
           return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` +
-            (p.dinner ? `<li class="dn-li">${dinnerPicker(d)}</li>` : "") + w.html;
+            w.html;
         }).join("");
       } else {
         const w = withMeals(d.items, d, "00:00", "99:99", S);
