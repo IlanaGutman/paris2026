@@ -56,10 +56,6 @@ window.TRIP = {
     { id: "c25-dinner-book", day: "d25", text: "אם בוחרים מסעדה: להזמין שולחן לשניים ל-20:15 ב-Brasserie L'Auberge (reservation@grand-hotel-bristol.com או 03 89 23 59 59, נדרשת ערבות בכרטיס)", due: "22.12" },
     { id: "c25-xmas-menu", day: "d25", text: "לבדוק אם המסעדות של 25.12 מגישות רק תפריט חג", due: "22.12" },
     { id: "c25-nopork", day: "d25", text: "לוודא מול המסעדות אילו מנות אפשר להכין בלי חזיר", due: "23.12" },
-    { id: "c25-stmartin", day: "d25", text: "לוודא את שעות הביקור ב-Saint-Martin ב-25.12 (לפי האתר: פתוח 10:00–19:00, מיסה 11:00–12:30)", due: "23.12" },
-    { id: "c25-markets", day: "d25", text: "לוודא שוב את שעות השווקים בקולמר ב-25.12 (מתוכנן 10:00–20:00, גורמה 11:00–22:00)", due: "23.12" },
-    { id: "c25-wheel", day: "d25", text: "לוודא את שעות הגלגל הענק והמחיר (לפי האתר: 11:00–22:00, מבוגר 10 €)", due: "23.12" },
-    { id: "c25-weather", day: "d25", text: "לבדוק תחזית לקולמר ל-25.12: גשם ושלג", due: "24.12" },
     { id: "p27-eiffel", day: "d27", text: "אם רוצים לעלות למגדל אייפל ב-27.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "22.12" },
     { id: "p27-lunch", day: "d27", text: "27.12 בצהריים: לוודא ש-Bistro Saint-Dominique פתוח בראשון ולהזמין שולחן לשניים ל-12:15 (טל' 01 45 55 80 42 או TheFork)", due: "24.12" },
     { id: "p27-nd", day: "d27", text: "לשריין חלון כניסה חינם לנוטרדאם ב-27.12 בסביבות 16:30 (באתר או באפליקציה הרשמיים)", due: "26.12" },
@@ -69,10 +65,6 @@ window.TRIP = {
     { id: "insurance", text: "ביטוח נסיעות" },
     { id: "clothes", text: "להכין בגדים חמים ונעליים עמידות למים: מעיל, שכבה תרמית, כפפות, כובע, צעיף, מטרייה" },
     { id: "breakfast", text: "לבדוק אם ארוחת הבוקר כלולה בהזמנה ב-Mercure Strasbourg Centre", due: "20.12" },
-    { id: "cathedral", text: "לוודא שעות פתיחה של הקתדרלה בערב החג, 24.12", due: "22.12" },
-    { id: "vauban", text: "לוודא שעות פתיחה של תצפית Barrage Vauban ב-24.12", due: "22.12" },
-    { id: "markets24", text: "לוודא את שעות כל השווקים בשטרסבורג ב-24.12 (מתוכנן 11:30–18:00)", due: "22.12" },
-    { id: "weather", text: "לבדוק שוב את תחזית מזג האוויר לשטרסבורג", due: "22.12" },
     { id: "pack24", text: "24.12 בערב: לארוז את התיקים לקראת הרכבת לקולמר ב-07:21", due: "24.12" }
   ],
 
@@ -114,12 +106,12 @@ window.TRIP = {
           rows: [
             { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "08:00", end: "08:45", kind: "breakfast", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
             { t: "08:45", end: "09:00", kind: "sight", what: "יציאה מהמלון והליכה לתצפית", img: "strasbourg" },
-            { site: "https://www.strasbourg.eu/lieu/-/entity/id/685990/grande-ecluse-de-fortification-barrage-vauban", map: "Barrage Vauban, Strasbourg", t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "מרפסת הגג: נובמבר עד פברואר 08:30–16:00 לפי אתר העירייה. אין חריגה מפורסמת ל-24.12.", img: "vauban" },
+            { site: "https://www.strasbourg.eu/lieu/-/entity/id/685990/grande-ecluse-de-fortification-barrage-vauban", map: "Barrage Vauban, Strasbourg", t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "מרפסת הגג פתוחה בחורף 08:30–16:00, המעבר התחתון 06:00–21:00. הביקור ב-09:00 מתאים. אומת ב-20.12.", img: "vauban" },
             { map: "Ponts Couverts, Strasbourg", t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
             { map: "Petite France, Strasbourg", t: "09:50", end: "10:10", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
             { map: "Place Gutenberg, Strasbourg", t: "10:20", end: "10:30", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
             { map: "Rue Mercière, Strasbourg", t: "10:30", end: "10:45", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "2 דק'", pri: "גבוהה", img: "merciere" },
-            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "10:45", end: "11:25", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "צמוד", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הקתדרלה סגורה אחר הצהריים (לפי אתר הקתדרלה). מיסות ב-24.12: 09:00, 17:00, 23:30 וחצות.", unverified: "שאפשר לבקר בבוקר 24.12 (לא כתוב במפורש)", img: "cathedral" }
+            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "10:45", end: "11:25", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "צמוד", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הביקור בבוקר בסדר, אבל אחר הצהריים הקתדרלה סגורה למבקרים (מיסות ב-17:00 ובחצות), אז לא לתכנן כניסה נוספת. השעון האסטרונומי לא פועל בתקופת השוק. אומת ב-20.12.", img: "cathedral" }
           ]
         },
         {
@@ -194,7 +186,7 @@ window.TRIP = {
           rows: [
             { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235013745_messe-du-jour-de-noel-collegiale-saint-martin-colmar", map: "Collégiale Saint-Martin, Colmar", t: "14:05", end: "14:35", kind: "sight", status: "plan", pri: "גבוהה", dur: "30 דק'", walk: "8 דק', דרך Grand'Rue", what: "Collégiale Saint-Martin", place: "Place de la Cathédrale",
               notesTitle: "מה עושים", notes: ["ביקור בפנים: אדריכלות גותית, ויטראז'ים, עוגב וקישוטי חג", "אם הכניסה מוגבלת, מבחוץ ובכיכר מסביב"],
-              hours: "25.12: הכנסייה פתוחה 10:00–19:00, מיסת חג 11:00–12:30, כניסה חופשית", note: "הביקור שלנו אחרי המיסה, כך שלא אמור להיות טקס בזמן הביקור.", img: "saint-martin" },
+              hours: "25.12: הכנסייה פתוחה 10:00–19:00, מיסת חג 11:00–12:30, כניסה חופשית", note: "הביקור שלנו אחרי המיסה, כך שלא אמור להיות טקס בזמן הביקור.", unverified: "שעות 2026 הסופיות לא פורסמו במפורש. לוודא במקום", img: "saint-martin" },
             { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007664_marche-de-noel-des-artisans-au-koifhus-colmar", map: "Koïfhus, Colmar", t: "14:40", end: "15:15", kind: "market", mk: 4, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "2 דק'", what: "שוק האומנים המקורה ב-Koïfhus", place: "29 Grand'Rue, בבית המכס ההיסטורי",
               notesTitle: "מה עושים", notes: ["תכשיטים, קרמיקה, עבודות עץ ואמנות בעבודת יד", "הפסקה קצרה מהקור"], hours: "25.12: 10:00–20:00", img: "koifhus" },
             { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235007626_marche-de-noel-place-de-lancienne-douane-colmar", map: "Place de l'Ancienne Douane, Colmar", t: "15:15", end: "16:00", kind: "market", mk: 5, status: "plan", pri: "חובה", dur: "45 דק'", walk: "צמוד", what: "שוק Place de l'Ancienne Douane", place: "ליד ה-Koïfhus",
@@ -726,13 +718,13 @@ window.TRIP = {
   // kind: avg = ממוצע רב-שנתי (לא תחזית), forecast = תחזית
   weather: [
     // Forecast checked 19.12 on Open-Meteo (best-match model, compared with ECMWF and GFS). 4–10 days ahead: still uncertain.
-    { date: "23.12", city: "strasbourg", hi: 5, lo: 0, cond: "ערפל ועננים, כנראה יבש. מודל אחד (ECMWF) צופה טפטוף קל ועד 8°", light: "08:19–16:36", kind: "forecast", rain: 10, updated: "19.12 בערב" },
-    { date: "24.12", city: "strasbourg", hi: 7, lo: 1, cond: "מעונן, כנראה יבש. מודל אחד (ECMWF) צופה טפטוף קל ועד 9°", light: "08:19–16:37", kind: "forecast", rain: 8, updated: "19.12 בערב",
-      caveat: "תחזית ל-5 ימים קדימה, נבדקה שוב ב-19.12 בערב. לעומת הבדיקה הקודמת: פחות קר (1°–7° במקום ‎-2°–4°), ועדיין בלי גשם משמעותי ובלי שלג. לבדוק שוב ב-22.12.",
+    { date: "23.12", city: "strasbourg", hi: 8, lo: 5, cond: "מעונן. בגלל הרוח ירגיש קר יותר, בערך 2°–5°", light: "08:19–16:36", kind: "forecast", rain: 20, updated: "20.12" },
+    { date: "24.12", city: "strasbourg", hi: 10, lo: 6, cond: "מעונן, גשם קל אפשרי בערב. בגלל הרוח ירגיש קר יותר", light: "08:19–16:37", kind: "forecast", rain: 40, updated: "20.12",
+      caveat: "תחזית מ-20.12. הרוח תגרום לזה להרגיש כמו 2°–5° ביום, אז שכבה תרמית וכפפות עדיין רלוונטיות. מטרייה כנראה צריך רק לערב.",
       wear: ["נעליים עמידות למים שלא מחליקות", "מעיל חם ועמיד לגשם", "שכבה תרמית", "כפפות, כובע וצעיף", "מטרייה מתקפלת", "מחממי ידיים"],
       rainplan: ["לקצר: Marché OFF, העצירות הקטנות וזמן הצילום", "להוסיף הפסקה בבית קפה", "לא לוותר על: Petite France, הקתדרלה, השווקים המרכזיים ושני מופעי האור"] },
-    { date: "25.12", city: "colmar", hi: 10, lo: 5, cond: "ערפל בבוקר ועננים, לרוב יבש. ECMWF צופה טפטוף קל. מתון יותר ממה שנראה בבדיקה הקודמת", light: "08:19–16:41", kind: "forecast", rain: 22, updated: "20.12" },
-    { date: "26.12", city: "colmar", hi: 12, lo: 5, cond: "ערפל בבוקר, אחר כך מעונן חלקית. כנראה יבש", light: "08:19–16:42", kind: "forecast", rain: 12, updated: "20.12" },
+    { date: "25.12", city: "colmar", hi: 10, lo: 4, cond: "עננים בבוקר ושמש אחר הצהריים. בלי שלג בתחזית", light: "08:19–16:41", kind: "forecast", rain: 10, updated: "20.12" },
+    { date: "26.12", city: "colmar", hi: 10, lo: 3, cond: "מעונן חלקית", light: "08:19–16:42", kind: "forecast", rain: 12, updated: "20.12" },
     { date: "27.12", city: "paris", hi: 11, lo: 7, cond: "מעונן עם גשם קל אפשרי, כנראה בעיקר קל ולסירוגין. רוח קלה עד בינונית", light: "08:43–16:59", kind: "forecast", rain: 33, updated: "20.12" },
     { date: "28.12", city: "paris", hi: 10, lo: 7, cond: "מעונן, אולי טפטוף קל. סיכוי נמוך לגשם", light: "08:43–17:00", kind: "forecast", rain: 3, updated: "20.12" },
     { date: "29.12", city: "paris", hi: 11, lo: 7, cond: "מעונן, כנראה יבש", light: "08:43–17:01", kind: "forecast", rain: 22, updated: "20.12" }
