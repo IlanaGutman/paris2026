@@ -104,7 +104,7 @@
   /* ---------- Tabs ---------- */
   const TABS = [
     ["days", "תכנון ימים"], ["strasbourg", "שטרסבורג"], ["colmar", "קולמר"], ["paris", "פריז"],
-    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה ונסיעות"], ["weather", "מזג אוויר"], ["pack", "מה לארוז"]
+    ["markets", "שווקים"], ["food", "מסעדות"], ["stay", "לינה ונסיעות"], ["weather", "מזג אוויר"]
   ];
 
   // Notes as numbered points: one sentence per line
@@ -865,7 +865,7 @@
 
   function viewWeather() {
     return `<h2 class="sect">🌨️ מזג אוויר</h2>
-      <p class="hint">תחזית מ-Open-Meteo, בהשוואה בין כמה מודלים: נבדקה ב-20.12. 3–9 ימים קדימה התחזית עוד יכולה להשתנות. אף מודל לא צופה שלג. לבדוק שוב ב-22.12.</p>` +
+      <p class="hint">תחזית מ-Open-Meteo, בהשוואה בין כמה מודלים: נבדקה ב-23.12 אחר הצהריים. הסיכוי לגשם הוא לשעות 07:00–23:00. אף מודל לא צופה שלג. התחזית לפריז עוד יכולה להשתנות.</p>` +
       T.weather.map(weatherCard).join("");
   }
 
@@ -881,7 +881,6 @@
     else if (active === "food") v.innerHTML = viewFood(sub, sub2);
     else if (active === "stay") v.innerHTML = viewStay();
     else if (active === "weather") v.innerHTML = viewWeather();
-    else if (active === "pack") v.innerHTML = viewPack();
     const cur = $("tabs").querySelector('[aria-current]');
     if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
     initMaps();
