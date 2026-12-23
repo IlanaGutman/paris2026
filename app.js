@@ -33,6 +33,11 @@
     const p = pts.filter((q, i) => q && q !== pts[i - 1]);
     if (p.length < 2) return "";
     const e = encodeURIComponent, tr = mode === "transit";
+    // Google Maps in a phone browser keeps only 3 waypoints (5 stops), so split longer walks into legs that share a stop
+    if (!tr && p.length > 5) {
+      const legs = Math.ceil((p.length - 1) / 4), per = Math.ceil((p.length - 1) / legs);
+      return Array.from({ length: legs }, (_, i) => routeLink(p.slice(i * per, (i + 1) * per + 1), `${label}: קטע ${i + 1} מתוך ${legs}`, mode)).join(" ");
+    }
     // Google Maps does not take waypoints for public transport: only origin and destination
     const url = `https://www.google.com/maps/dir/?api=1&travelmode=${tr ? "transit" : "walking"}&origin=${e(p[0])}&destination=${e(p[p.length - 1])}` +
       (!tr && p.length > 2 ? `&waypoints=${p.slice(1, -1).map(e).join("%7C")}` : "");
