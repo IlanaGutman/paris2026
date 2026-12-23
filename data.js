@@ -103,22 +103,22 @@ window.TRIP = {
       alert: "כל השווקים נסגרים סופית ב-18:00. שעות השווקים ב-24.12: 11:30–18:00 לפי התוכנית הרשמית 2026. הקתדרלה סגורה ב-24.12 אחר הצהריים.",
       parts: [
         {
-          name: "חלק א'", range: "08:00–11:30", title: "אטרקציות באור יום",
+          name: "חלק א'", range: "09:10–11:45", title: "אטרקציות באור יום",
           rows: [
-            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "08:00", end: "08:45", kind: "breakfast", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה", img: "strasbourg" },
-            { t: "08:45", end: "09:00", kind: "sight", what: "יציאה מהמלון והליכה לתצפית", img: "strasbourg" },
-            { site: "https://www.strasbourg.eu/lieu/-/entity/id/685990/grande-ecluse-de-fortification-barrage-vauban", map: "Barrage Vauban, Strasbourg", t: "09:00", end: "09:25", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "מרפסת הגג פתוחה בחורף 08:30–16:00, המעבר התחתון 06:00–21:00. הביקור ב-09:00 מתאים. אומת ב-20.12.", img: "vauban" },
-            { map: "Ponts Couverts, Strasbourg", t: "09:30", end: "09:45", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
-            { map: "Petite France, Strasbourg", t: "09:50", end: "10:10", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
-            { map: "Place Gutenberg, Strasbourg", t: "10:20", end: "10:30", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
-            { map: "Rue Mercière, Strasbourg", t: "10:30", end: "10:45", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "2 דק'", pri: "גבוהה", img: "merciere" },
-            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "10:45", end: "11:25", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "צמוד", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הביקור בבוקר בסדר, אבל אחר הצהריים הקתדרלה סגורה למבקרים (מיסות ב-17:00 ובחצות), אז לא לתכנן כניסה נוספת. השעון האסטרונומי לא פועל בתקופת השוק. אומת ב-20.12.", img: "cathedral" }
+            { map: "Mercure Strasbourg Centre, 25 Rue Thomann, Strasbourg", t: "09:10", end: "09:45", kind: "breakfast", what: "ארוחת בוקר במלון", note: "לבדוק אם כלולה, ועד איזו שעה מגישים. לצאת עד 09:45", img: "strasbourg" },
+            { t: "09:45", end: "10:00", kind: "sight", what: "יציאה מהמלון והליכה לתצפית", img: "strasbourg" },
+            { site: "https://www.strasbourg.eu/lieu/-/entity/id/685990/grande-ecluse-de-fortification-barrage-vauban", map: "Barrage Vauban, Strasbourg", t: "10:00", end: "10:15", kind: "sight", what: "Barrage Vauban, מרפסת התצפית, חינם", walk: "15 דק'", pri: "גבוהה", note: "מרפסת הגג פתוחה בחורף 08:30–16:00, המעבר התחתון 06:00–21:00. הביקור ב-10:00 מתאים. אומת ב-20.12.", img: "vauban" },
+            { map: "Ponts Couverts, Strasbourg", t: "10:20", end: "10:30", kind: "sight", what: "Ponts Couverts", walk: "3 דק'", pri: "גבוהה", img: "ponts-couverts" },
+            { map: "Petite France, Strasbourg", t: "10:35", end: "10:50", kind: "sight", what: "La Petite France", walk: "4 דק'", pri: "חובה", note: "Rue du Bain-aux-Plantes, Maison des Tanneurs, Pont du Faisan, Place Benjamin Zix, Grand'Rue", img: "tanneurs" },
+            { map: "Place Gutenberg, Strasbourg", t: "11:00", end: "11:05", kind: "sight", what: "Place Gutenberg", walk: "7 דק'", pri: "אפשר לקצר", img: "gutenberg" },
+            { map: "Rue Mercière, Strasbourg", t: "11:05", end: "11:15", kind: "sight", what: "Rue du Maroquin ו-Rue Mercière", walk: "2 דק'", pri: "גבוהה", img: "merciere" },
+            { site: "https://www.cathedrale-strasbourg.fr/", map: "Cathédrale Notre-Dame de Strasbourg", t: "11:15", end: "11:45", kind: "sight", what: "קתדרלת נוטרדאם, ביקור בפנים, כניסה חופשית", walk: "צמוד", pri: "חובה", note: "בתקופת השוק פתוח שני עד שבת ברצף 08:30–17:45, כניסה מצד Place du Château. ב-24.12 הביקור בבוקר בסדר, אבל אחר הצהריים הקתדרלה סגורה למבקרים (מיסות ב-17:00 ובחצות), אז לא לתכנן כניסה נוספת. השעון האסטרונומי לא פועל בתקופת השוק. אומת ב-20.12.", img: "cathedral" }
           ]
         },
         {
-          name: "חלק ב'", range: "11:30–15:00", title: "שווקים וצהריים",
+          name: "חלק ב'", range: "11:45–15:00", title: "שווקים וצהריים",
           rows: [
-            { map: "Place du Château, Strasbourg", t: "11:30", end: "12:10", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", img: "chateau" },
+            { map: "Place du Château, Strasbourg", t: "11:45", end: "12:10", kind: "market", what: "שוק הקתדרלה ו-Place du Château", walk: "צמוד", pri: "גבוהה", note: "לצאת עד 12:10 כדי להגיע בזמן ל-Bravo, השולחן הוזמן ל-12:30.", img: "chateau" },
             { map: "Place Saint-Thomas, Strasbourg", t: "13:40", end: "14:00", kind: "market", what: "שוק Place Saint-Thomas", walk: "כ-10 דק' מהמסעדה", pri: "גבוהה", img: "saint-thomas" },
             { map: "Place Benjamin Zix, Strasbourg", t: "14:05", end: "14:25", kind: "market", what: "שוק Place Benjamin Zix", walk: "3 דק'", pri: "גבוהה", img: "zix" },
             { map: "Square Louise Weiss, Strasbourg", t: "14:30", end: "15:00", kind: "market", what: "שוק Square Louise Weiss (היצרנים הקטנים)", walk: "3 דק'", pri: "גבוהה", img: "louiseweiss" }
