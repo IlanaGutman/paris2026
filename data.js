@@ -15,9 +15,10 @@ window.TRIP = {
     paris:      { name: "פריז",     color: "var(--paris)",      dates: "26–29.12", nights: "3 לילות", img: "paris", days: ["d27", "d28", "d29"] }
   },
 
+  // doneAt = when the ride is over, in Paris time (used for the "done" mark)
   flights: [
     { date: "23.12", no: "LY323", from: "תל אביב", to: "פריז CDG", dep: "09:00", arr: "13:00" },
-    { date: "29.12", no: "LY320", from: "פריז CDG", to: "תל אביב", dep: "11:00", arr: "16:30" }
+    { date: "29.12", no: "LY320", from: "פריז CDG", to: "תל אביב", dep: "11:00", arr: "16:30", doneAt: "15:30" }
   ],
 
   trains: [
@@ -74,8 +75,8 @@ window.TRIP = {
       title: "טיסה, רכבת לשטרסבורג ושוק ערב ראשון",
       note: "הערב היחיד עם שווקים מוארים בשטרסבורג.",
       items: [
-        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "09:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
-        { map: "Gare de l'Est, Paris", t: "13:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "09:00", doneAt: "13:00", kind: "transport", status: "booked", what: "טיסת אל על LY323 תל אביב ← פריז CDG", note: "המראה 09:00, נחיתה 13:00", img: "flight" },
+        { map: "Gare de l'Est, Paris", t: "13:45", doneAt: "14:45", kind: "transport", status: "plan", what: "מהשדה ל-Gare de l'Est", place: "CDG ← Gare du Nord ← Gare de l'Est", guide: "cdg",
           note: "כ-50 דקות: RER B ל-Gare du Nord (כ-35 דקות) ועוד כ-10 דקות הליכה.",
           notes: [
             "הנחיתה ב-13:00 והרכבת ב-15:55, כלומר שעתיים ו-55 דקות לביקורת דרכונים, מזוודות והדרך לתחנה. זה מספיק ביום רגיל, אבל איחור של שעה בטיסה מסכן את הרכבת.",
@@ -525,8 +526,8 @@ window.TRIP = {
       title: "טיסה הביתה",
       note: "יציאה מוקדמת לשדה.",
       items: [
-        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "07:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
-        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "11:00", end: "16:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "07:30", doneAt: "08:30", kind: "transport", status: "plan", what: "יציאה לשדה התעופה CDG", note: "RER B מ-Gare du Nord או Châtelet, כ-35–45 דקות, או מונית במחיר קבוע. להגיע שלוש שעות לפני הטיסה.", img: "gare-est" },
+        { map: "Aéroport Paris-Charles de Gaulle Terminal 2", t: "11:00", end: "16:30", doneAt: "15:30", kind: "transport", status: "booked", what: "טיסת אל על LY320 פריז CDG ← תל אביב", note: "המראה 11:00, נחיתה 16:30", img: "flight" }
       ]
     }
   ],

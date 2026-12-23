@@ -602,3 +602,11 @@ table.mksum tr.extra td { background: #f7f5fb; }
 tr.mk-row.in-plan > th.nm { background: #fff6dc; box-shadow: inset -4px 0 0 #f5c542; }
 .mk-go { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .mk-go:hover, .mk-go:focus-visible { filter: brightness(1.1); text-decoration: underline; }
+
+/* Flights and rides that are over */
+.trip-tag { display: none; }
+.trip-done .trip-tag { display: inline-block; background: #e4efe7; border-color: #b9d3c1; color: #1f6b45; }
+.trip-done .tag:has(+ .trip-tag) { display: none; }
+.pcard.trip-done { background: color-mix(in srgb, var(--surface) 82%, #8a8a8a); }
+.pcard.trip-done > img, .row.trip-done .thumb { filter: grayscale(.8); opacity: .55; }
+.pcard.trip-done .in > :not(.tags), .row.trip-done .t, .row.trip-done .body > :not(.tags) { opacity: .6; }

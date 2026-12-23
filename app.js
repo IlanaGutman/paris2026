@@ -122,6 +122,22 @@
   const statusTag = { booked: ["booked", "הוזמן"], tobook: ["tobook", "להזמין"], plan: ["", "בתכנית"], idea: ["", "רעיון"], opt: ["opt", "רשות"] };
   const kindName = { transport: "תחבורה", stay: "לינה", sight: "אטרקציה", market: "שוק", food: "אוכל", breakfast: "ארוחת בוקר", lunch: "ארוחת צהריים", dinner: "ארוחת ערב", walk: "הליכה", photo: "צילום" };
 
+  /* Flights and rides that have ended (Paris time) are faded and tagged as done, without a reload */
+  const DONE_TAG = `<span class="tag trip-tag">✓ בוצע</span>`;
+  const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const tripAttr = (date, end) => ` data-trip="${esc(date)}T${esc(end)}"`;
+  function markTrips() {
+    const q = new URLSearchParams(location.search).get("now"), p = parisNow(); // ?now=25.12T14:10 for testing
+    const key = (dm, min) => { const [a, b] = dm.split(".").map(Number); return (b * 100 + a) * 10000 + min; };
+    const cur = q ? key(q.split("T")[0], toMin(q.split("T")[1])) : p.year > "2026" ? Infinity : key(p.dm, p.min);
+    document.querySelectorAll("[data-trip]").forEach((el) => {
+      const [dm, t] = el.dataset.trip.split("T");
+      el.classList.toggle("trip-done", cur >= key(dm, toMin(t)));
+    });
+  }
+  setInterval(markTrips, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) markTrips(); });
+
   function row(r, d) {
     let isNow = false;
     if (isToday(d.date) && r.t) {
@@ -131,6 +147,7 @@
     const st = statusTag[r.status];
     const tags = [
       st ? `<span class="tag ${st[0]}">${st[1]}</span>` : "",
+      r.kind === "transport" ? DONE_TAG : "",
       r.pri ? `<span class="tag ${priTag[r.pri] || ""}">${esc(r.pri)}</span>` : "",
       r.mk ? `<span class="tag mk">🎄 שוק ${r.mk} מתוך 6</span>` : "",
       r.extra ? `<span class="tag">🎠 אטרקציה, לא אחד מששת השווקים</span>` : "",
@@ -140,7 +157,8 @@
       r.walk ? `<span class="tag">🚶 ${esc(r.walk)}</span>` : "",
       r.unverified ? `<span class="tag warn">לא אומת: ${rich(r.unverified)}</span>` : ""
     ].join("");
-    return `<li class="row${isNow ? " now" : ""}${FOODK.includes(r.kind) ? " fbox k-" + r.kind : ""}">
+    const trip = r.kind === "transport" && r.t ? tripAttr(d.date, r.doneAt || r.end || hm(toMin(r.t) + 30)) : "";
+    return `<li class="row${isNow ? " now" : ""}${FOODK.includes(r.kind) ? " fbox k-" + r.kind : ""}"${trip}>
       <div class="t">${r.t ? ltr(r.t) : ""}${r.end ? `<span class="t-end">${ltr("עד " + r.end)}</span>` : ""}</div>
       <div class="body">
         <div class="ttl">${r.kind ? `<span class="kind ${r.kind}">${kindName[r.kind]}</span>` : ""}${rich(r.what)}</div>
@@ -801,16 +819,16 @@
 
   function viewStay() {
     const flights = T.flights.map((f) => `
-      <article class="pcard" style="--c:var(--paris)">${img("flight", "מטוס אל על")}
+      <article class="pcard" style="--c:var(--paris)"${tripAttr(f.date, f.doneAt || f.arr)}>${img("flight", "מטוס אל על")}
         <div class="in"><span class="when">${esc(f.date)} · אל על ${ltr(f.no)}</span>
         <h3>${esc(f.from)} ← ${esc(f.to)}</h3><span class="big">${ltr(f.dep)} ← ${ltr(f.arr)}</span>
-        <div class="tags"><span class="tag booked">הוזמן</span></div></div></article>`).join("");
+        <div class="tags"><span class="tag booked">הוזמן</span>${DONE_TAG}</div></div></article>`).join("");
     const trains = T.trains.map((r) => `
-      <article class="pcard" style="--c:var(--paris)">${img(r.img, "רכבת " + r.type)}
+      <article class="pcard" style="--c:var(--paris)"${tripAttr(r.date, r.arr)}>${img(r.img, "רכבת " + r.type)}
         <div class="in"><span class="when">${esc(r.date)} · ${ltr(r.type)}</span>
         <h3>${ltr(r.from)} ← ${ltr(r.to)}</h3><span class="big">${ltr(r.dep)} ← ${ltr(r.arr)}</span>
         <span class="s">${rich(r.seat)}</span>
-        <div class="tags"><span class="tag booked">הוזמן</span></div>
+        <div class="tags"><span class="tag booked">הוזמן</span>${DONE_TAG}</div>
         ${r.notes ? `<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}</div></article>`).join("");
     return `<h2 class="sect">🏨 לינה ונסיעות</h2><p class="hint">כל המלונות הוזמנו ואושרו.</p>
       <div class="cards">${T.hotels.map(hotelCard).join("")}</div>
@@ -883,6 +901,7 @@
     else if (active === "weather") v.innerHTML = viewWeather();
     const cur = $("tabs").querySelector('[aria-current]');
     if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+    markTrips();
     initMaps();
     Object.keys(notes).forEach((id) => { const el = document.getElementById(id); if (el) showRowNote(el, notes[id]); });
   }
