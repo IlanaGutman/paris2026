@@ -148,6 +148,12 @@
       const [dm, t] = el.dataset.trip.split("T");
       el.classList.toggle("trip-done", cur >= key(dm, toMin(t)));
     });
+    // Days that are over (after midnight in Paris) get "✓ הושלם" even if nothing was marked by hand
+    document.querySelectorAll("[data-dayof]").forEach((el) => {
+      const k = key(el.dataset.dayof, 0);
+      el.classList.toggle("day-past", cur >= k + 10000);
+      el.classList.toggle("day-today", Math.floor(cur / 10000) === k / 10000);
+    });
   }
   setInterval(markTrips, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markTrips(); });
@@ -164,6 +170,11 @@
       b.textContent = on ? "✓ בוצע · ביטול" : "סימון כבוצע";
       b.setAttribute("aria-pressed", on);
       b.closest("li").classList.toggle("is-done", on);
+    });
+    // Same mark in the list under the day map (a stop can hold several timeline items: all must be done)
+    document.querySelectorAll(".dm-stop").forEach((b) => {
+      const li = [...document.querySelectorAll(`li[id="${b.dataset.stop}"]`)];
+      b.classList.toggle("stop-done", li.length > 0 && li.every((x) => x.matches(".is-done, .trip-done")));
     });
   }
   function setLive(key, act) {
@@ -553,7 +564,7 @@
     const inner = `
       <div class="day-date"><span class="n">${esc(d.n)}</span><span class="w">${esc(d.weekday)}</span></div>
       <div class="day-meta">
-        <span class="city-tag">${esc(cities)}${isToday(d.date) ? " · היום" : ""}</span>
+        <span class="city-tag">${esc(cities)}<span class="today-tag"> · היום</span></span> <span class="past-tag">✓ הושלם</span>
         <h2>${rich(d.title)}</h2>
         ${d.note ? pts([d.note]) : ""}
       </div>`;
@@ -593,7 +604,7 @@
       body += dayExtras(d);
     }
     const live = !opts.compact && d.live ? `<section class="live" data-live="${d.id}">${liveHtml(d)}</section>` : "";
-    return `<article class="day" id="${d.id}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${live}${body}</article>`;
+    return `<article class="day" id="${d.id}" data-dayof="${esc(d.date)}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${live}${body}</article>`;
   }
 
   function todosCard() {
@@ -693,7 +704,7 @@
   function viewDays(sel) {
     const chips = `<div class="chips">
       <a class="chip txt${!sel ? " on" : ""}" href="#days">כל הימים</a>
-      ${T.days.map((d) => `<a class="chip${sel === d.id ? " on" : ""}" style="--c:${cityColor(d.city)}" href="#days/${d.id}"><b>${esc(d.n)}</b>${esc(d.weekday)}</a>`).join("")}
+      ${T.days.map((d) => `<a class="chip${sel === d.id ? " on" : ""}" data-dayof="${esc(d.date)}" style="--c:${cityColor(d.city)}" href="#days/${d.id}"><b>${esc(d.n)}</b>${esc(d.weekday)}</a>`).join("")}
     </div>`;
     if (!sel) {
       return chips + `<p class="hint">לוחצים על יום כדי לראות את התכנון שלו בנפרד.</p>` +
@@ -782,7 +793,7 @@
         const w = WORTH[m.score || 0];
         const pd = inPlan(m);
         const plan = pd.length ? `<span class="mk-plan"><span class="mk-star" title="השוק כבר בלו&quot;ז">⭐ בלו"ז</span>${pd.map((d) =>
-          `<a class="mk-go" href="#days/${d.id}" data-goto="${d.id}|${esc(m.planMap || m.map)}">${esc(d.date)} ←</a>`).join("")}</span>` : "";
+          `<a class="mk-go" data-dayof="${esc(d.date)}" href="#days/${d.id}" data-goto="${d.id}|${esc(m.planMap || m.map)}">${esc(d.date)} ←</a>`).join("")}</span>` : "";
         const pre = `<span class="mk-rank"><b>${i + 1}</b> <span class="mk-stars">${w[1]}</span> <span class="mk-worth w${m.score || 0}">${w[0]}</span></span>${plan}`;
         return `<tr class="mk-row${pd.length ? " in-plan" : ""}">${nameCell(id, m, "", pre)}${days.map((d) => {
           const v = m.hours[d.date] || "לאמת";
@@ -816,7 +827,7 @@
     const pk = PORK[f.pork] || null;
     const best = (f.best || []).map((b) => `<li><b>${rich(b.name)}</b>${b.addr ? ` <span class="s">· ${rich(b.addr)}</span>` : ""}${b.why ? `<div class="s">${rich(b.why)}</div>` : ""}
         <div class="dish-act">${pin(b.mapq || b.name + (b.addr ? ", " + b.addr : ""))}${b.src ? `<a href="${esc(b.src)}" target="_blank" rel="noopener">מקור</a>` : ""}</div></li>`).join("");
-    return `<article class="dish" style="--c:${C[f.city].color}">
+    return `<article class="dish${tasted[f.id] ? " tasted" : ""}" style="--c:${C[f.city].color}">
       ${f.img ? img(f.img, f.name, "dish-img") : ""}
       <div class="in">
         <div class="dish-h"><span class="dish-n">${i + 1}</span><div><h3>${esc(f.he)}</h3><span class="when">${ltr(f.name)}</span></div></div>

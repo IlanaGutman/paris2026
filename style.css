@@ -691,3 +691,35 @@ tr.mk-row.in-plan > th.nm { background: #fff6dc; box-shadow: inset -4px 0 0 #f5c
   input, textarea, select, .dm-note { font-size: 16px !important; }
 }
 footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+
+/* One colour for everything done, tasted or completed */
+:root { --done-bg: #d5edda; --done-line: #2b8a55; --done-ink: #155c36; }
+.row.is-done, .row.trip-done, .meal-row.is-done, .row.now.is-done { background: var(--done-bg); box-shadow: inset -6px 0 0 var(--done-line); }
+.meal-row.is-done .meal { background: #e9f6ec; border-color: var(--done-line); --m: var(--done-ink); }
+.pcard.trip-done, .food .pcard.tasted, .dish.tasted { background: var(--done-bg); border-color: var(--done-line); border-top-color: var(--done-line); }
+.tst.done { background: var(--done-bg); border-color: var(--done-line); }
+.todo.done { background: var(--done-bg); }
+.todo.done label { color: var(--done-ink); }
+/* The colour carries the mark, so text and photos stay readable */
+.row.is-done .t, .row.is-done .body > :not(.done-btn), .meal-row.is-done > :not(.done-btn),
+.pcard.trip-done .in > :not(.tags), .row.trip-done .t, .row.trip-done .body > :not(.tags):not(.done-btn) { opacity: .8; }
+.row.is-done .thumb, .meal-row.is-done .meal-img, .pcard.trip-done > img, .row.trip-done .thumb { filter: none; opacity: .75; }
+.is-done .done-btn { background: var(--done-line); border-color: var(--done-line); color: #fff; }
+.trip-done .trip-tag { background: var(--done-line); border-color: var(--done-line); color: #fff; }
+.dish .in > label.chk, .food label.chk { padding: 6px 0; }
+.dish.tasted label.chk, .food .pcard.tasted label.chk { color: var(--done-ink); }
+.dm-stop.stop-done { background: var(--done-bg); border-color: var(--done-line); }
+.dm-stop.stop-done .dm-l::before { content: "✓ "; font-weight: 800; color: var(--done-ink); }
+/* Days that are over */
+.today-tag, .past-tag { display: none; }
+.day-today .today-tag { display: inline; }
+.day-past .past-tag { display: inline-block; font-size: 13.5px; font-weight: 700; padding: 1px 10px; border-radius: 99px; background: var(--done-line); color: #fff; }
+.day.day-past { border-inline-start-color: var(--done-line); }
+.day.day-past > .day-head { background: var(--done-bg); }
+.chip.day-past { background: #1f5c40; border-color: #3f9a6b; border-bottom-color: #7fd3a4; color: #dff3e6; }
+.chip.day-past b { color: #fff; }
+.chip.day-past b::after { content: " ✓"; font: 800 14px var(--body); }
+.chip.day-past.on { background: var(--done-bg); color: var(--done-ink); }
+.chip.day-past.on b { color: var(--done-ink); }
+.mk-go.day-past { background: var(--done-line); }
+.mk-go.day-past::before { content: "✓\00a0"; }
