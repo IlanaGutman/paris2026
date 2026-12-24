@@ -624,3 +624,12 @@ tr.mk-row.in-plan > th.nm { background: #fff6dc; box-shadow: inset -4px 0 0 #f5c
 .row.trip-done:not(.is-done) .done-btn { display: none; }
 .row.is-done .thumb, .meal-row.is-done .meal-img { filter: grayscale(.8); opacity: .55; }
 .row.is-done .t, .row.is-done .body > :not(.done-btn), .meal-row.is-done > :not(.done-btn) { opacity: .55; }
+
+/* Address with a copy button */
+.addr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; flex-basis: 100%; font-size: 14px; color: var(--ink); }
+.addr bdi { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+.copy-btn {
+  justify-self: start; min-height: 32px; padding: 3px 12px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+  font: 600 13px var(--body); color: var(--paris); background: #fff; border: 1.5px solid var(--line);
+}
+.copy-btn.ok { color: #1f6b45; border-color: #b9d3c1; background: #e4efe7; }

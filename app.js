@@ -24,10 +24,17 @@
   const C = T.cities;
   const cityColor = (c) => (C[c] ? C[c].color : "var(--muted)");
   const dayById = (id) => T.days.find((d) => d.id === id);
-  const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const PL = window.PLACES || {};
+  const pid = (q) => (PL[q] ? PL[q][1] : "");
+  // Exact address: from the table, or from the query itself when it already has a street number
+  const addrOf = (q) => { if (PL[q]) return PL[q][0]; const x = String(q || "").split(", "); return x.length > 2 && /\d/.test(x[1]) ? x.slice(1).join(", ") : ""; };
+  const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}${pid(q) ? "&query_place_id=" + pid(q) : ""}`;
+  const copyBtn = (a) => (a ? `<button type="button" class="copy-btn" data-copy="${esc(a)}" aria-label="העתקת הכתובת ${esc(a)}">📋 העתקה</button>` : "");
   // Official website link
   const web = (u, label) => (u ? `<a class="web" href="${esc(u)}" target="_blank" rel="noopener">${label || "אתר רשמי"}</a>` : "");
-  const pin = (q) => (q ? `<a class="gm" href="${mapUrl(q)}" target="_blank" rel="noopener">Google Maps</a>` : "");
+  // Google Maps link, then the address with a copy button (bare: the card already shows the address)
+  const pin = (q, bare) => { if (!q) return ""; const a = addrOf(q);
+    return `<a class="gm" href="${mapUrl(q)}" target="_blank" rel="noopener">Google Maps</a>` + (a ? (bare ? copyBtn(a) : `<span class="addr"><bdi dir="ltr">${esc(a)}</bdi>${copyBtn(a)}</span>`) : ""); };
   // Walking route through the places of a part / day, in order
   function routeLink(pts, label, mode) {
     const p = pts.filter((q, i) => q && q !== pts[i - 1]);
@@ -39,8 +46,10 @@
       return Array.from({ length: legs }, (_, i) => routeLink(p.slice(i * per, (i + 1) * per + 1), `${label}: קטע ${i + 1} מתוך ${legs}`, mode)).join(" ");
     }
     // Google Maps does not take waypoints for public transport: only origin and destination
-    const url = `https://www.google.com/maps/dir/?api=1&travelmode=${tr ? "transit" : "walking"}&origin=${e(p[0])}&destination=${e(p[p.length - 1])}` +
-      (!tr && p.length > 2 ? `&waypoints=${p.slice(1, -1).map(e).join("%7C")}` : "");
+    const last = p[p.length - 1], mid = p.slice(1, -1);
+    const url = `https://www.google.com/maps/dir/?api=1&travelmode=${tr ? "transit" : "walking"}&origin=${e(p[0])}&destination=${e(last)}` +
+      (pid(p[0]) ? "&origin_place_id=" + pid(p[0]) : "") + (pid(last) ? "&destination_place_id=" + pid(last) : "") +
+      (!tr && mid.length ? `&waypoints=${mid.map(e).join("%7C")}` + (mid.every(pid) ? `&waypoint_place_ids=${mid.map(pid).join("%7C")}` : "") : "");
     return `<a class="route-link${tr ? " tr" : ""}" href="${url}" target="_blank" rel="noopener">${tr ? "🚇" : "🗺️"} ${esc(label)}${tr ? "" : ` <small>(${p.length} עצירות)</small>`}</a>`;
   }
 
@@ -294,7 +303,7 @@
       <div class="in">
         <span class="when">${rich(r.type)}${r.when ? " · " + rich(r.when) : ""}</span>
         <h3>${rich(r.name)}</h3>
-        ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
+        ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>${copyBtn(addrOf(r.map) || r.addr)}` : r.map ? `<div class="links">${pin(r.map)}</div>` : ""}
         ${r.order ? `<div class="s"><b>מה להזמין:</b><ul>${r.order.map((o) => `<li>${rich(o)}</li>`).join("")}</ul></div>` : ""}
         ${pts([r.note, kv("שעות", r.hours)], "s")}
         ${r.menu ? `<details class="menu"><summary>${rich(r.menuTitle)}</summary><ul>${r.menu.map((m) => `<li>${rich(m)}</li>`).join("")}</ul></details>` : ""}
@@ -501,7 +510,7 @@
     const n = parisNow(); return { dm: n.year === "2026" ? n.dm : "", min: n.min };
   }
   // In Paris the days mix walking and metro, so let Google Maps offer public transport too
-  const navUrl = (q, mode = "walking") => `https://www.google.com/maps/dir/?api=1&travelmode=${mode}&destination=${encodeURIComponent(q)}`;
+  const navUrl = (q, mode = "walking") => `https://www.google.com/maps/dir/?api=1&travelmode=${mode}&destination=${encodeURIComponent(q)}${pid(q) ? "&destination_place_id=" + pid(q) : ""}`;
   const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} שע' ${m % 60 ? (m % 60) + " דק'" : ""}` : `${m} דק'`);
   function liveHtml(d) {
     const L0 = (LIVE[d.id] || []).filter((x) => x.t).slice().sort((a, b) => a.t.localeCompare(b.t));
@@ -646,7 +655,7 @@
       <div class="in">
         <span class="when">${esc(c.name)} · ${ltr(h.dates)} · ${esc(h.nights)}</span>
         <h3 dir="ltr" style="text-align:right">${esc(h.name)}</h3>
-        <a class="lnk" href="${mapUrl(h.name + ", " + h.addr)}" target="_blank" rel="noopener">📍 ${ltr(h.addr)}</a>
+        <a class="lnk" href="${mapUrl(h.name + ", " + h.addr)}" target="_blank" rel="noopener">📍 ${ltr(h.addr)}</a>${copyBtn(h.addr)}
         ${h.site ? `<div class="links">${web(h.site, "אתר המלון")}</div>` : ""}
         <div class="tags"><span class="tag booked">הוזמן ואושר</span></div>
         ${h.notes ? `<ul>${h.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul>` : ""}
@@ -791,9 +800,9 @@
       ${r.pick ? `<div class="rec-pick">${esc(r.pick)}</div>` : ""}
       ${r.rating ? `<div class="rec-rate">${r.rating.split(" · ").map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${pts([r.why, kv("בלי חזיר", r.order), kv("מחיר", r.price), kv("שעות", r.open), kv("הזמנה", r.book)], "s")}
-      ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>` : ""}
+      ${r.addr ? `<a class="lnk" href="${mapUrl(r.map || r.name + ", " + r.addr)}" target="_blank" rel="noopener">📍 ${ltr(r.addr)}</a>${copyBtn(addrOf(r.map) || r.addr)}` : ""}
       ${r.unverified ? `<div class="tags"><span class="tag warn">לא אומת: ${rich(r.unverified)}</span></div>` : ""}
-      <div class="acts">${r.addr ? pin(r.map || r.name + ", " + r.addr) : ""}${web(r.site)}${r.src ? `<a class="lnk" href="${esc(r.src)}" target="_blank" rel="noopener">⭐ מישלן</a>` : ""}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
+      <div class="acts">${r.addr ? pin(r.map || r.name + ", " + r.addr, true) : ""}${web(r.site)}${r.src ? `<a class="lnk" href="${esc(r.src)}" target="_blank" rel="noopener">⭐ מישלן</a>` : ""}${r.tel ? `<a class="lnk" href="tel:${esc(r.tel)}">📞 להתקשר</a>` : ""}</div>
     </article>`;
   }
 
@@ -1035,6 +1044,20 @@
     if (!n) { n = document.createElement("div"); n.className = "my-note"; rowEl.appendChild(n); }
     n.textContent = "📝 " + txt;
   }
+
+  // Copy an address
+  $("view").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch {
+      const t = document.createElement("textarea"); t.value = b.dataset.copy; t.style.cssText = "position:fixed;top:0;opacity:0"; t.readOnly = true;
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, 999);
+      try { ok = document.execCommand("copy"); } catch {} t.remove();
+    }
+    b.textContent = ok ? "✓ הועתק" : "לא הועתק, לחיצה ארוכה על הכתובת";
+    b.classList.toggle("ok", ok); clearTimeout(b._t);
+    b._t = setTimeout(() => { b.textContent = "📋 העתקה"; b.classList.remove("ok"); }, 2000);
+  });
 
   // Markets: click a name to show its pictures and map
   $("view").addEventListener("click", (e) => {
