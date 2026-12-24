@@ -143,7 +143,28 @@
   setInterval(markTrips, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markTrips(); });
 
-  function row(r, d) {
+  /* "Done" button on every timeline item. Saved on this device, shared with the "what now" box.
+     The key has no time in it, so a mark survives schedule changes. */
+  const liveState = store.get("live");
+  const KEYS = {};
+  const itemKey = (d, k) => { const c = (KEYS[d.id] = KEYS[d.id] || {}); c[k] = (c[k] || 0) + 1; return c[k] > 1 ? `${k}#${c[k]}` : k; };
+  const doneBtn = (d, key) => `<button type="button" class="done-btn" data-done="${esc(d.id + "|" + key)}"></button>`;
+  function markDone() {
+    document.querySelectorAll("[data-done]").forEach((b) => {
+      const on = liveState[b.dataset.done] === "done";
+      b.textContent = on ? "✓ בוצע · ביטול" : "סימון כבוצע";
+      b.setAttribute("aria-pressed", on);
+      b.closest("li").classList.toggle("is-done", on);
+    });
+  }
+  function setLive(key, act) {
+    if (act) liveState[key] = act; else delete liveState[key];
+    store.set("live", liveState);
+    markDone();
+    document.querySelectorAll("section.live[data-live]").forEach((el) => { const d = dayById(el.dataset.live); if (d) el.innerHTML = liveHtml(d); });
+  }
+
+  function row(r, d, key) {
     let isNow = false;
     if (isToday(d.date) && r.t) {
       const s = toMin(r.t), e = r.end ? toMin(r.end) : s + 30;
@@ -151,7 +172,7 @@
     }
     const st = statusTag[r.status];
     const tags = [
-      st ? `<span class="tag ${st[0]}">${st[1]}</span>` : "",
+      st ? `<span class="tag st ${st[0]}">${st[1]}</span>` : "",
       r.kind === "transport" ? DONE_TAG : "",
       r.pri ? `<span class="tag ${priTag[r.pri] || ""}">${esc(r.pri)}</span>` : "",
       r.mk ? `<span class="tag mk">🎄 שוק ${r.mk} מתוך 6</span>` : "",
@@ -175,6 +196,7 @@
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
         ${r.map || r.tel || r.site ? `<div class="links">${pin(r.map)}${web(r.site)}${r.tel ? `<a class="call" href="tel:${esc(r.tel)}">📞 להתקשר להזמנה</a>` : ""}</div>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
+        ${key ? doneBtn(d, key) : ""}
       </div>
       ${r.img ? img(r.img, r.what, "thumb") : "<span></span>"}
       ${r._chooser || ""}
@@ -245,19 +267,21 @@
         if (!S || !o.map || !base) return;
         S.push({ id: `${d.id}-alt${S.length + 1}`, n: base.n + "אבגד"[i + 1], alt: true, map: o.map, day: d.id, t: o.time || x.m.time || x.m.at, kind: x.k, label: `אפשרות ${i + 2}: ` + o.where, note: o.note, site: o.site });
       });
-      LV.push({ key: x.k + "@" + x.m.at, t: x.m.at, end: (x.m.time || "").split("–")[1] || "", what: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, map: x.m.map, anchor: aid });
+      const key = itemKey(d, x.k);
+      LV.push({ key, t: x.m.at, end: (x.m.time || "").split("–")[1] || "", what: (x.k === "lunch" ? "ארוחת צהריים: " : "ארוחת ערב: ") + x.m.where, map: x.m.map, anchor: aid });
       const box = x.m.options
         ? `<div class="meal-opts">${x.m.options.map((o, i) => `<div class="meal-opt"><span class="opt-n">אפשרות ${i + 1}</span>${mealBox(x.k, o)}</div>`).join("")}</div>`
         : mealBox(x.k, x.m);
-      out += tagId(`<li class="meal-row">${box}</li>`, aid); if (x.m.map) pts.push(x.m.map);
+      out += tagId(`<li class="meal-row">${box}${doneBtn(d, key)}</li>`, aid); if (x.m.map) pts.push(x.m.map);
     } };
     rows.forEach((r) => {
       flush(r.t || "99:99");
       const sk = r.stopKind || (r.show && r.kind === "sight" ? "show" : r.kind);
       const sid = r.map && sk !== "transport" || r.stopKind ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: sk, label: r.what, note: r.note, site: r.site }) : "";
       const aid = sid || rid();
-      if (d.live && r.t) LV.push({ key: r.t + "|" + r.what, t: r.t, end: r.end || "", what: r.what, map: r.map, opt: r.status === "opt", anchor: aid });
-      out += tagId(row(r, d), aid);
+      const key = itemKey(d, r.what);
+      if (d.live && r.t) LV.push({ key, t: r.t, end: r.end || "", what: r.what, map: r.map, opt: r.status === "opt", anchor: aid });
+      out += tagId(row(r, d, key), aid);
       if (r.map && (sk !== "transport" || r.stopKind)) pts.push(r.map);
     });
     flush(null);
@@ -471,7 +495,6 @@
   }
 
   /* ---------- "What now?" live view (France time) ---------- */
-  const liveState = store.get("live");
   function liveClock() {
     const q = new URLSearchParams(location.search).get("now"); // for testing: ?now=25.12T14:10
     if (q && /^\d\d\.\d\dT\d\d:\d\d$/.test(q)) { const [dm, hm] = q.split("T"); return { dm, min: toMin(hm) }; }
@@ -532,7 +555,7 @@
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
       let rows = "";
       const S = (STOPS[d.id] = []);
-      LIVE[d.id] = []; RID[d.id] = 0;
+      LIVE[d.id] = []; RID[d.id] = 0; KEYS[d.id] = {};
       if (d.parts) {
         rows = d.parts.map((p, i) => {
           const [from, to] = p.range.split("–");
@@ -907,6 +930,7 @@
     const cur = $("tabs").querySelector('[aria-current]');
     if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
     markTrips();
+    markDone();
     initMaps();
     Object.keys(notes).forEach((id) => { const el = document.getElementById(id); if (el) showRowNote(el, notes[id]); });
   }
@@ -936,9 +960,11 @@
     const lv = e.target.closest("[data-live]");
     if (lv && lv.tagName === "BUTTON") {
       const parts = lv.dataset.live.split("|"), act = parts.pop(), key = parts.join("|");
-      if (act === "undo") delete liveState[key]; else liveState[key] = act;
-      keepScroll(() => store.set("live", liveState));
+      setLive(key, act === "undo" ? "" : act);
+      return;
     }
+    const db = e.target.closest("[data-done]");
+    if (db) setLive(db.dataset.done, liveState[db.dataset.done] === "done" ? "" : "done");
   });
   $("view").addEventListener("change", (e) => {
     const c = e.target.closest("[data-taste]"); if (!c) return;

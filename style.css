@@ -609,4 +609,18 @@ tr.mk-row.in-plan > th.nm { background: #fff6dc; box-shadow: inset -4px 0 0 #f5c
 .trip-done .tag:has(+ .trip-tag) { display: none; }
 .pcard.trip-done { background: color-mix(in srgb, var(--surface) 82%, #8a8a8a); }
 .pcard.trip-done > img, .row.trip-done .thumb { filter: grayscale(.8); opacity: .55; }
-.pcard.trip-done .in > :not(.tags), .row.trip-done .t, .row.trip-done .body > :not(.tags) { opacity: .6; }
+.pcard.trip-done .in > :not(.tags), .row.trip-done .t, .row.trip-done .body > :not(.tags):not(.done-btn) { opacity: .6; }
+
+/* "Done" button on timeline items */
+.done-btn {
+  justify-self: start; margin-top: 8px; min-height: 36px; padding: 5px 14px; border-radius: 99px; cursor: pointer;
+  font: 600 13.5px var(--body); color: #1f6b45; background: #fff; border: 1.5px solid #b9d3c1;
+}
+.done-btn::before { content: "○ "; }
+.is-done .done-btn { background: #e4efe7; }
+.is-done .done-btn::before { content: none; }
+.meal-row > .done-btn { margin-inline-start: 4px; }
+.is-done .tag.st, .is-done .trip-tag { display: none; }
+.row.trip-done:not(.is-done) .done-btn { display: none; }
+.row.is-done .thumb, .meal-row.is-done .meal-img { filter: grayscale(.8); opacity: .55; }
+.row.is-done .t, .row.is-done .body > :not(.done-btn), .meal-row.is-done > :not(.done-btn) { opacity: .55; }
