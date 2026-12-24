@@ -444,7 +444,7 @@
       return `<article class="dn${o.id === cur ? " on" : ""}">
         ${img(o.img, o.title, "dn-img")}
         <div class="in">
-          <span class="when">${d.dinner.options.length > 1 ? `אפשרות ${esc(o.label)} · ` : ""}${ltr(o.time)}</span>
+          <span class="when">אפשרות ${esc(o.label)} · ${ltr(o.time)}</span>
           <h3>${rich(o.title)}</h3>
           <div class="s">📍 ${rich(o.where)}</div>
           ${o.swap ? `<div class="dn-swap">⚠️ ${rich(o.swap)}</div>` : ""}
@@ -456,12 +456,11 @@
           ${o.alt ? `<div class="meal-alt">${rich(o.alt)}</div>` : ""}
           <div class="tags">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ""}${o.unverified ? `<span class="tag warn">לא אומת: ${rich(o.unverified)}</span>` : ""}</div>
           <div class="acts">${o.tel ? `<a class="lnk" href="tel:${esc(o.tel)}">📞 להתקשר</a>` : ""}${web(o.site)}${o.link ? `<a class="lnk" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel)}</a>` : ""}</div>
-          ${d.dinner.options.length < 2 ? "" : `<button type="button" class="btn dn-pick" data-dinner="${d.id}:${o.id}" ${o.id === cur ? "disabled" : ""}>${o.id === cur ? "✓ האפשרות שנבחרה" : "לבחור באפשרות הזו"}</button>`}
+          <button type="button" class="btn dn-pick" data-dinner="${d.id}:${o.id}" ${o.id === cur ? "disabled" : ""}>${o.id === cur ? "✓ האפשרות שנבחרה" : "לבחור באפשרות הזו"}</button>
         </div></article>`;
     };
     // Shown inside the dinner row of the schedule: a switch between the options, and the full comparison folded away
     const n = d.dinner.options.length;
-    if (n < 2) return `<div class="dn-choose"><details class="dn-cmp"><summary>פרטי המסעדה: תפריט, מחירים והזמנה</summary><div class="dn-grid">${card(d.dinner.options[0])}</div></details></div>`;
     return `<div class="dn-choose">
       <div class="dn-sw" role="group" aria-label="בחירת ארוחת ערב">${d.dinner.options.map((o) =>
         `<button type="button" data-dinner="${d.id}:${o.id}" aria-pressed="${o.id === cur}"${o.id === cur ? ' class="on"' : ""}>אפשרות ${esc(o.label)}: ${rich(o.title)}</button>`).join("")}</div>
