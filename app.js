@@ -16,7 +16,7 @@
     while ((m = RICH.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr">${esc(m[0])}</bdi>`; last = m.index + m[0].length; }
     return out + esc(s.slice(last));
   };
-  const img = (k, alt, cls = "") => `<img src="images/${esc(k)}.jpg" alt="${esc(alt)}" loading="lazy"${cls ? ` class="${cls}"` : ""}>`;
+  const img = (k, alt, cls = "") => `<img src="images/s/${esc(k)}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ""}>`;
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem("trip26:" + k) || "{}"); } catch { return {}; } },
     set: (k, v) => { try { localStorage.setItem("trip26:" + k, JSON.stringify(v)); } catch {} }
@@ -323,6 +323,7 @@
     return `<section class="daymap" data-day="${d.id}">
       <h3>🗺️ המסלול של היום</h3>
       <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר${Object.keys(ROUTES).some((k) => (k === d.id || k.startsWith(d.id + "-")) && ROUTES[k].segs && ROUTES[k].segs.some((g) => g.m === "transit")) ? "; קו כחול מקווקו = נסיעה במטרו או RER" : ""}. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
+      <p class="hint touch-hint">מזיזים ומגדילים את המפה בשתי אצבעות.</p>
       <div class="dm-map" id="map-${d.id}"></div>
       ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
       <div class="dm-detail" hidden></div>
@@ -360,13 +361,15 @@
     return out;
   }
   const MAPS = {};
+  // On a touch screen one finger scrolls the page and two fingers move the map
+  const TOUCH = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
   function initMaps() {
     const LF = window.L; if (!LF || !LF.map) return;
     document.querySelectorAll(".daymap").forEach((box) => {
       const id = box.dataset.day, el = box.querySelector(".dm-map");
       if (!el || el._leaflet_id) return;
       const on = stopsOnMap(STOPS[id] || []);
-      const map = LF.map(el, { scrollWheelZoom: false, tap: true });
+      const map = LF.map(el, { scrollWheelZoom: false, dragging: !TOUCH });
       LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
       const col = getComputedStyle(box.closest(".day") || box).getPropertyValue("--c").trim() || "#b3282d";
       // Saved walking routes: "d25" and variants like "d25-B" (dinner choice); use the one made for exactly these stops
@@ -711,7 +714,7 @@
     const c = C[key];
     const hotel = T.hotels.find((h) => h.city === key);
     const wx = T.weather.filter((w) => c.days.some((id) => dayById(id).date === w.date));
-    let html = `<section class="banner" style="--c:${c.color};background-image:url('images/${c.img}.jpg')">
+    let html = `<section class="banner" style="--c:${c.color};background-image:url('images/s/${c.img}.jpg')">
         <div class="in"><h2>${esc(c.name)}</h2><p>${ltr(c.dates)} · ${esc(c.nights)}</p></div>
       </section>
       <div class="minirow" style="--c:${c.color}">
@@ -1162,7 +1165,36 @@
     }
   });
 
+  // A photo that failed on a weak connection: try again shortly, and when the connection is back
+  const retry = (i) => { const u = i.src.split("?")[0]; i.src = u + "?r=" + Date.now(); };
+  document.addEventListener("error", (e) => {
+    const i = e.target; if (!i || i.tagName !== "IMG" || !i.src.includes("/images/")) return;
+    const n = +(i.dataset.tries || 0) + 1; i.dataset.tries = n; i.dataset.bad = "1";
+    if (n <= 3) setTimeout(() => retry(i), n * 2000);
+  }, true);
+  document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") delete e.target.dataset.bad; }, true);
+  window.addEventListener("online", () => document.querySelectorAll("img[data-bad]").forEach(retry));
+
   render();
+
+  // The map library loads on its own, so a slow connection does not hold back the page
+  const lf = $("leaflet"); if (lf && !window.L) lf.addEventListener("load", initMaps);
+
+  // Save the page and its photos on the device, a few at a time, for a weak or missing connection
+  if ("serviceWorker" in navigator && window.caches) {
+    navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
+      if (navigator.connection && navigator.connection.saveData) return;
+      await new Promise((r) => setTimeout(r, 4000));
+      const files = [...document.querySelectorAll('link[rel="stylesheet"][href*="?v="],script[src*="?v="]')].map((x) => x.href || x.src);
+      const core = await caches.open("trip-core"), pics = await caches.open("trip-img");
+      const save = async (c, u) => { try { if (!(await c.match(u))) await c.add(u); } catch {} };
+      if (!(await core.match(new URL("./", location.href).href))) await save(core, new URL("./", location.href).href);
+      for (const u of files) await save(core, u);
+      const keys = new Set(["flight"]);
+      (function walk(o) { if (o && typeof o === "object") for (const k in o) { if (k === "img" && typeof o[k] === "string") keys.add(o[k]); else walk(o[k]); } })(T);
+      for (const k of keys) await save(pics, new URL(`images/s/${k}.jpg`, location.href).href);
+    }).catch(() => {});
+  }
 
   // Snow
   (function snow() {

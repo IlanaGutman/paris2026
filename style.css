@@ -633,3 +633,61 @@ tr.mk-row.in-plan > th.nm { background: #fff6dc; box-shadow: inset -4px 0 0 #f5c
   font: 600 13px var(--body); color: var(--paris); background: #fff; border: 1.5px solid var(--line);
 }
 .copy-btn.ok { color: #1f6b45; border-color: #b9d3c1; background: #e4efe7; }
+
+/* Long labels wrap instead of pushing the card out of the screen */
+.pcard .in, .meal { grid-template-columns: minmax(0, 1fr); }
+.tag { white-space: normal; max-width: 100%; border-radius: 12px; overflow-wrap: anywhere; }
+
+/* Phone: large photos, text over the full width, finger-sized buttons */
+.back-all { display: inline-block; margin-bottom: 10px; }
+.touch-hint { display: none; }
+@media (pointer: coarse) { .touch-hint { display: block; } }
+@media (max-width: 620px) {
+  .wrap { padding-inline: 12px; }
+  header.top .wrap { padding-top: 12px; }
+  .route { flex-wrap: nowrap; gap: 6px; margin-top: 12px; }
+  .route li { flex: 1 1 0; min-width: 0; }
+  .route a { flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 8px; height: 100%; }
+  .route span { font-size: 13px; line-height: 1.3; }
+  .stats { margin-top: 10px; gap: 2px 14px; font-size: 14px; }
+  .skyline { margin-top: 6px; }
+  main { padding-top: 14px; }
+
+  .row { grid-template-columns: 50px minmax(0, 1fr); gap: 4px 10px; padding: 14px 12px; }
+  .row > .thumb { grid-column: 1 / -1; grid-row: 1; width: 100%; height: 170px; margin-bottom: 8px; border-radius: 8px; }
+  .row > span:empty { display: none; }
+  .meal.has-img { min-height: 0; }
+  .meal-img { height: 170px; }
+  .mk-img { height: 180px; }
+  .step img { min-height: 0; }
+
+  .row .nts, .row .fact, .row .nlist, .row .plc, .meal-order, .meal-note, .meal-alt, .pcard .s, .pcard ul, .rec .s, .rec-facts, .mk-info .s, .guide p { font-size: 15px; }
+  .tag, .kind, .rec-rate span, .day-alert, .row .t-end, .chip, .mk-rank, .mk-sub, .dm-stop .dm-t { font-size: 13px; }
+
+  .links { gap: 8px; }
+  .links .addr { order: 1; }
+  .row > .thumb { height: 150px; }
+  a.gm, a.web, .links a.call, .meal a.call, .pcard a.lnk, .rec a.lnk, .copy-btn, .mk-open {
+    display: inline-flex; align-items: center; min-height: 42px; padding: 6px 14px; box-sizing: border-box;
+    font-size: 14.5px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none;
+  }
+  .pcard a.lnk, .rec a.lnk { width: 100%; }
+  .pcard .acts a.lnk, .rec .acts a.lnk { width: auto; flex: 1 1 auto; justify-content: center; }
+  .addr { font-size: 15px; justify-content: space-between; }
+  .addr bdi { flex: 1 1 130px; text-align: right; }
+  .route-link { min-height: 42px; border-radius: 10px; font-size: 14.5px; }
+  .btn, .guide-btn, .done-btn { min-height: 44px; }
+  .done-btn { width: 100%; }
+  a.mk-go { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; font-size: 13.5px; }
+  .mk-name { min-height: 32px; font-size: 16px; }
+  .pager .btn { flex: 1; text-align: center; padding-inline: 8px; }
+  .dm-stop { min-height: 44px; font-size: 15px; }
+  .dm-stop .dm-l { white-space: normal; }
+  .dm-x { padding: 8px 12px; }
+  .todo input, .food label.chk input, .dish label.chk input { width: 24px; height: 24px; }
+  .todo .td-act button { min-width: 40px; height: 40px; }
+  .todo .td-drag { width: 36px; height: 40px; }
+  /* Below 16px an iPhone zooms the page when typing starts */
+  input, textarea, select, .dm-note { font-size: 16px !important; }
+}
+footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
