@@ -53,8 +53,7 @@ window.TRIP = {
     { id: "c25-luggage", day: "d25", text: "לאשר מול Grand Hôtel Bristol שאפשר להשאיר מזוודות לפני הצ'ק-אין (25.12 ב-08:05)", due: "22.12" },
     { id: "c25-checkin", day: "d25", text: "לאשר מול המלון צ'ק-אין מאוחר ב-25.12 (21:30–22:00)", due: "22.12" },
     { id: "c25-lunch", day: "d25", text: "לאשר ש-La Cour des Anges פתוחה ב-25.12 בצהריים ולהזמין שולחן לשניים ל-12:50 (טל' 03 89 24 98 02)", due: "22.12" },
-    { id: "dinner25", day: "d25", text: "להחליט על ארוחת הערב ב-25.12: שוק הגורמה או מסעדה (Brasserie L'Auberge)", due: "21.12" },
-    { id: "c25-dinner-book", day: "d25", text: "אם בוחרים מסעדה: להזמין שולחן לשניים ל-20:15 ב-Brasserie L'Auberge (reservation@grand-hotel-bristol.com או 03 89 23 59 59, נדרשת ערבות בכרטיס)", due: "22.12" },
+    { id: "c25-dinner-book", day: "d25", text: "ארוחת ערב ב-25.12: להזמין שולחן לשניים ל-20:15 ב-Brasserie L'Auberge (reservation@grand-hotel-bristol.com או 03 89 23 59 59, נדרשת ערבות בכרטיס)", due: "22.12" },
     { id: "c25-xmas-menu", day: "d25", text: "לבדוק אם המסעדות של 25.12 מגישות רק תפריט חג", due: "22.12" },
     { id: "c25-nopork", day: "d25", text: "לוודא מול המסעדות אילו מנות אפשר להכין בלי חזיר", due: "23.12" },
     { id: "p27-eiffel", day: "d27", text: "אם רוצים לעלות למגדל אייפל ב-27.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "22.12" },
@@ -209,7 +208,7 @@ window.TRIP = {
               notesTitle: "מה עושים", notes: ["גגות קולמר ואורות החג מלמעלה", "אם התור ארוך, הראות גרועה או מזג האוויר לא מתאים: לדחות או לוותר"],
               hours: "כל יום 11:00–22:00 (גם 25.12)", note: "מחיר: מבוגר 10 €, ילד מתחת ל-1.20 מ' 8 €, לפי האתר הרשמי.", img: "grande-roue" },
             { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "18:00", end: "18:25", kind: "market", mk: 6, status: "plan", dur: "25 דק'", walk: "צמוד", what: "Marché Gourmand – השוק הגורמה", place: "Plateau sportif de la Montagne Verte, ‏2 Rue de la Montagne Verte",
-              notesTitle: "מה עושים", notes: ["דוכני האוכל של השפים (9 בקתות שפים)", "נשנוש קטן או משקה", "אם בוחרים ארוחת ערב בשוק: לבדוק עכשיו מה רוצים לאכול אחר כך"], hours: "כל יום 11:00–22:00 (גם 25.12)", img: "colmar-noel" },
+              notesTitle: "מה עושים", notes: ["דוכני האוכל של השפים (9 בקתות שפים)", "נשנוש קטן או משקה", "לא ארוחת ערב: השולחן ב-Brasserie L'Auberge ב-20:15"], hours: "כל יום 11:00–22:00 (גם 25.12)", img: "colmar-noel" },
             { map: "Place Jeanne d'Arc, Colmar", t: "18:30", end: "18:50", kind: "market", mk: 3, night: true, status: "plan", dur: "20 דק'", walk: "4 דק'", what: "Place Jeanne d'Arc בחושך", notesTitle: "מה עושים", notes: ["הבתים המוארים ודוכני האוכל", "להשלים קניות של אוכל מקומי ומתנות"], hours: "עד 20:00", img: "jeanne-darc" },
             { map: "Rue des Clefs, Colmar", t: "18:50", end: "19:00", kind: "photo", status: "plan", dur: "10 דק', כולל הליכה", walk: "3 דק'", what: "Rue des Clefs", notesTitle: "מה עושים", notes: ["רחוב הקניות המקושט", "לצלם את אורות החג ואת חלונות הראווה"], img: "colmar-nuit" },
             { map: "Place des Dominicains, Colmar", t: "19:00", end: "19:20", kind: "market", mk: 2, night: true, status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "3 דק'", what: "Place des Dominicains בחושך",
@@ -219,21 +218,12 @@ window.TRIP = {
               notesTitle: "מה עושים", notes: ["ה-Koïfhus והמדרגות ההיסטוריות מוארים", "לצלם את מזרקת Schwendi", "האווירה האחרונה של השוק לפני שהבקתות נסגרות ב-20:00"], hours: "עד 20:00", img: "ancienne-douane" }
           ]
         },
-        { name: "חלק ה'", range: "20:00–22:00", title: "ארוחת ערב (לבחור אפשרות)", dinner: true, rows: [] }
+        { name: "חלק ה'", range: "20:00–22:00", title: "ארוחת ערב במסעדה", dinner: true, rows: [] }
       ],
       dinner: {
-        def: "A",
+        def: "B",
         options: [
-          { id: "A", label: "א'", title: "ארוחת ערב בשוק הגורמה", where: "Marché Gourmand, Montagne Verte", time: "20:00–21:15", img: "colmar-noel", status: "plan",
-            desc: ["ארוחה קלילה בשוק החג", "לעבור בין התפריטים של השפים", "לבחור כמה מנות לחלוק", "לטעום מאכלים מקומיים שלא אכלנו בשטרסבורג", "לחפש פירות ים, בקר, מנות צמחוניות, גבינות וקינוחים, בלי חזיר", "משקה חם או קינוח"],
-            pros: ["לא צריך להזמין מקום", "זמן ארוחה גמיש", "טועמים הרבה מנות שונות", "אווירת שוק חג המולד", "השוק פתוח עד 22:00"],
-            cons: ["ייתכנו תורים", "פחות נוח ממסעדה", "אין מקום ישיבה מובטח", "מזג האוויר משפיע"],
-            budget: "כ-20–40 € לאדם (הערכה)", unverified: "אילו שפים ומנות משתתפים בעונת 2026",
-            rows: [
-              { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F235015379_marche-de-noel-marche-gourmand-colmar", map: "Plateau sportif de la Montagne Verte, Colmar", t: "20:00", end: "21:15", kind: "dinner", status: "plan", dur: "75 דק'", walk: "2 דק' מ-Ancienne Douane", what: "ארוחת ערב ב-Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", note: "השוק הגורמה ממש מאחורי Ancienne Douane, כ-200 מ'.", unverified: "אילו שפים ומנות משתתפים ב-2026", img: "colmar-noel" },
-              { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "21:15", end: "22:00", kind: "stay", status: "booked", dur: "45 דק'", walk: "כ-22 דק' (1.7 ק\"מ) עד המלון", what: "סיבוב אחרון בעיר המוארת, חזרה למלון וצ'ק-אין", unverified: "שאפשר לעשות צ'ק-אין מאוחר, לאשר מול המלון", img: "colmar-gare" }
-            ] },
-          { id: "B", label: "ב'", title: "ארוחת ערב במסעדה: Brasserie L'Auberge", where: "Brasserie L'Auberge, Grand Hôtel Bristol, ‏7 Place de la Gare", time: "20:15–21:30", img: "colmar-nuit", status: "tobook",
+          { id: "B", label: "ב'", title: "ארוחת ערב ב-Brasserie L'Auberge", where: "Brasserie L'Auberge, Grand Hôtel Bristol, ‏7 Place de la Gare", time: "20:15–21:30", img: "colmar-nuit", status: "tobook",
             swap: "Meistermann (שהוצע במקור) סגור בערב 25.12 לפי רשימת המסעדות הרשמית של לשכת התיירות (עודכנה 9.12), ובצהריים מלא. במקומו: הבראסרי של המלון שלנו, שפתוחה ב-25.12 בערב.",
             desc: ["בראסרי אלזסית מסורתית בתוך המלון, מול התחנה", "תפריט חג à la carte ל-25 ו-26.12, 19:00–22:00", "אחרי הארוחה עולים ישר לחדר"],
             dishes: ["Filet de bœuf, רוטב מורילים – 36 €", "Filet de canard, רוטב הדרים – 30 €", "Timbale de la mer – ‏32 €", "Wellington צמחוני – 26 €", "סלמון כבוש – 22 € · 6 צדפות – 18 €", "Bûche 3 chocolats – ‏9 €", "לא להזמין: Pâté en croûte (כמעט תמיד עם חזיר)"],
@@ -255,8 +245,7 @@ window.TRIP = {
         { name: "אחר הצהריים", km: 1.3, min: 18, stops: ["La Cour des Anges, 4 Place de l'Ancienne Douane, Colmar", "Grand'Rue, Colmar", "Collégiale Saint-Martin, Colmar", "Koïfhus, Colmar", "Place de l'Ancienne Douane, Colmar", "Place Rapp, Colmar"] },
         { name: "שקיעה", km: 1.3, min: 18, stops: ["Place Rapp, Colmar", "Rue des Tanneurs, Colmar", "Rue de Turenne, Colmar", "Place des Six Montagnes Noires, Colmar", "Quai de la Poissonnerie, Colmar", "Grande Roue, 2 Rue de la Montagne Verte, Colmar", "Plateau sportif de la Montagne Verte, Colmar"] },
         { name: "השווקים המוארים", km: 1.3, min: 17, stops: ["Plateau sportif de la Montagne Verte, Colmar", "Place Jeanne d'Arc, Colmar", "Rue des Clefs, Colmar", "Place des Dominicains, Colmar", "Rue des Marchands, Colmar", "Maison Pfister, 11 Rue des Marchands, Colmar", "Place de l'Ancienne Douane, Colmar"] },
-        { name: "ארוחת ערב, אפשרות א'", km: 1.8, min: 25, opt: "A", stops: ["Place de l'Ancienne Douane, Colmar", "Plateau sportif de la Montagne Verte, Colmar", "Grand Hôtel Bristol, 7 Place de la Gare, Colmar"] },
-        { name: "ארוחת ערב, אפשרות ב'", km: 1.5, min: 20, opt: "B", stops: ["Place de l'Ancienne Douane, Colmar", "Grand Hôtel Bristol, 7 Place de la Gare, Colmar"] }
+        { name: "לארוחת הערב ולמלון", km: 1.5, min: 20, opt: "B", stops: ["Place de l'Ancienne Douane, Colmar", "Grand Hôtel Bristol, 7 Place de la Gare, Colmar"] }
       ],
       streets: {
         title: "הרחובות המקושטים ונקודות הצילום שאסור לפספס",
@@ -298,7 +287,7 @@ window.TRIP = {
         { mk: 3, name: "Place Jeanne d'Arc", hours: "10:00–20:00", visits: ["12:05–12:40", "18:30–18:50"], total: "55 דק'", what: "אוכל מקומי, גבינות, יין, עוגיות" },
         { mk: 4, name: "Koïfhus (מקורה)", hours: "10:00–20:00", visits: ["14:40–15:15"], total: "35 דק'", what: "אומנים, מלאכת יד, מקום חם" },
         { mk: 5, name: "Place de l'Ancienne Douane", hours: "10:00–20:00", visits: ["15:15–16:00", "19:30–19:50"], total: "65 דק'", what: "כ-50 בקתות, מזרקת Schwendi, ה-Koïfhus מואר" },
-        { mk: 6, name: "Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", visits: ["18:00–18:25", "+ ארוחת ערב 20:00–21:15 באפשרות א'"], total: "25 דק' (+75 באפשרות א')", what: "9 בקתות שפים, ליד הגלגל הענק" },
+        { mk: 6, name: "Marché Gourmand", place: "Montagne Verte", hours: "11:00–22:00", visits: ["18:00–18:25"], total: "25 דק'", what: "9 בקתות שפים, ליד הגלגל הענק" },
         { extra: true, name: "Noël Féérique", place: "Place Rapp", hours: "11:00–20:00", visits: ["16:10–16:30"], total: "20 דק'", what: "Carrousel 1900 ומתקנים, אטרקציה ולא שוק" }
       ]
     },
@@ -309,7 +298,7 @@ window.TRIP = {
       items: [
         { map: "Place de l'Ancienne Douane, Colmar", t: "10:00", kind: "market", status: "plan", what: "בוקר בשווקי קולמר", note: "בבוקר פחות עמוס.", hours: "26.12: 10:00–20:00", img: "colmar-noel" },
         { site: "https://www.musee-unterlinden.com/", map: "Musée Unterlinden, Colmar", t: "14:00", kind: "sight", status: "idea", what: "מוזיאון Unterlinden", note: "מזבח איזנהיים.", hours: "26.12 (שבת): 09:00–18:00, כניסה אחרונה 17:30. סגור בימי שלישי וב-25.12", img: "unterlinden" },
-        { map: "Petite Venise, Colmar", t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת בשוק הגורמה, ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
+        { map: "Petite Venise, Colmar", t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת (עוד לא נבחר איפה), ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
         { map: "Gare de Colmar", t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
         { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:45", kind: "stay", status: "booked", what: "צ'ק-אין: Hotel London", note: "32 Boulevard des Italiens. לוודא שהמלון מקבל צ'ק-אין מאוחר.", img: "italiens" }
       ]
@@ -551,7 +540,7 @@ window.TRIP = {
     { score: 3, site: "https://www.noel-colmar.com/", map: "Place des Six Montagnes Noires, Colmar", city: "colmar", name: "Petite Venise, שוק הילדים", img: "colmar", why: "ב-Place des Six-Montagnes-Noires, התפאורה הכי ציורית בעיר לאורך התעלה.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
-    { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לארוחת ערב מוקדמת.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 3.1, וב-31.12 עד 17:00.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לנשנוש גם בערב.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 3.1, וב-31.12 עד 17:00.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
     { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי עמוד השעות הרשמי: 25.12 ‏11:00–20:00, ובסופי שבוע 10:00–20:00. השעות 11:00–22:00 הופיעו רק באתרים לא רשמיים.", hours: { "25.12": "11:00–20:00", "26.12": "10:00–20:00" }, unverified: "26.12 מחושב לפי השעות של סוף שבוע, אין שורה מפורשת ליום הזה" },
 
     // פריז: 27.12 יום ראשון, 28.12 יום שני
@@ -794,15 +783,15 @@ window.TRIP = {
       hours: "24.12: 11:30–18:00 לפי התוכנית הרשמית של העירייה, ואז סגירה סופית. השם הרשמי ב-2026: Le quai des saveurs et des savoir-faire." },
     { site: "https://www.letirebouchon.fr/", city: "strasbourg", name: "Le Tire-Bouchon", type: "ויינשטוב", addr: "5 Rue des Tailleurs de Pierre, Strasbourg", img: "cathedral",
       status: "idea", note: "ויינשטוב ליד הקתדרלה, בלי הזמנות בתקופת השוק.", hours: "כל יום 11:30–22:00" },
-    { city: "colmar", name: "ארוחת ערב 25.12", type: "עוד לא נבחרה מסעדה", img: "colmar-noel", slot: true,
-      when: "25.12, 19:30", status: "tobook",
-      note: "ב-25.12 חלק גדול מהמסעדות סגור, להזמין מקום מראש. לשכת התיירות פרסמה רשימת מסעדות שפתוחות בחג (עודכנה 9.12), ראו בחלק ב'. חלופה: השוק הגורמה פתוח עד 22:00.", link: "https://www.noel-colmar.com/images/2026/Liste-restaurants_noel_2026_Colmar.pdf", linkLabel: "הרשימה הרשמית ←" },
+    { site: "https://grand-hotel-bristol.com/fr/restaurant/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", city: "colmar", name: "Brasserie L'Auberge", type: "בראסרי אלזסית, במלון שלנו", img: "colmar-gare",
+      when: "25.12, ארוחת ערב 20:15", status: "tobook", addr: "7 Place de la Gare, Colmar", tel: "+33389235959",
+      note: "להזמין שולחן לשניים ל-20:15, רק בהזמנה ועם ערבות בכרטיס אשראי. תפריט חג à la carte ל-25 ו-26.12.", hours: "25.12: 19:00–22:00", link: "https://grand-hotel-bristol.com/assets/uploads/2026/10/25-26_De%CC%81cembre.pdf", linkLabel: "תפריט 25–26.12 (PDF)" },
     { site: "https://wistub-brenner.fr/", city: "colmar", name: "Wistub Brenner", type: "ויינשטוב", addr: "1 Rue Turenne, Colmar", img: "colmar",
       status: "idea",
       note: "סגור ב-24, 25 ו-26.12 (צהריים וערב) לפי רשימת לשכת התיירות. לא מתאים לטיול הזה.",
       hours: "לפי האתר: כל יום 12:00–14:00, תפריט אחר הצהריים עד 15:45, ערב 19:00–22:00.", link: "https://www.noel-colmar.com/images/2026/Liste-restaurants_noel_2026_Colmar.pdf", linkLabel: "הרשימה הרשמית ←" },
     { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
-      when: "חלופה ל-25.12 בערב, צהריים 26.12", status: "idea",
+      when: "צהריים 26.12 (רעיון), נשנוש ב-25.12", status: "idea",
       addr: "2 Rue de la Montagne Verte, Colmar",
       note: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", hours: "כל יום 11:00–22:00 (גם 25 ו-26.12), ב-31.12 עד 17:00." },
     { site: "https://www.angelina-paris.fr/", city: "paris", name: "Angelina", type: "שוקו חם", addr: "226 Rue de Rivoli, Paris", img: "angelina",
@@ -1015,7 +1004,7 @@ window.TRIP = {
     d26: {
       lunch: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
         alt: "או Bartholdi / Bord'eau / JY'S: פתוחות ב-26.12 לפי רשימת לשכת התיירות (Wistub Brenner סגור)" },
-      dinner: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת ב-Marché gourmand", time: "אחרי 17:00", status: "plan",
+      dinner: { at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת בקולמר, עוד לא נבחר איפה", time: "אחרי 17:00", status: "idea",
         note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
     },
     d27: {
