@@ -2,6 +2,10 @@
   const T = window.TRIP;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Town names in English, shown next to the Hebrew ones
+  const EN = { "שטרסבורג": "Strasbourg", "קולמר": "Colmar", "פריז": "Paris", "טורקהיים": "Turckheim", "מונסטר": "Munster" };
+  const en = (he) => EN[he] ? ` <span class="en" dir="ltr" lang="en">${EN[he]}</span>` : "";
+  const enLeg = (l) => `<span class="en leg" dir="ltr" lang="en">${EN[l.a]} → ${EN[l.b]}</span>`;
   const ltr = (s) => `<span class="ltr">${esc(s)}</span>`;
 
   // Isolate Latin names and number ranges so they read correctly inside Hebrew text
@@ -83,7 +87,7 @@
   setInterval(() => { const el = document.getElementById("countdown"); if (el && el.textContent !== countdownText()) renderSub(); }, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) renderSub(); });
   $("route").innerHTML = Object.entries(C).map(([k, c]) =>
-    `<li><a href="#${k}" style="--c:${c.color}"><b>${esc(c.name)}</b><span>${ltr(c.dates)} · ${esc(c.nights)}</span></a></li>`).join("");
+    `<li><a href="#${k}" style="--c:${c.color}"><b>${esc(c.name)}${en(c.name)}</b><span>${ltr(c.dates)} · ${esc(c.nights)}</span></a></li>`).join("");
 
   const todoState = store.get("todos");
   // Per-device task edits: order, edited text/due date, deleted ids
@@ -237,7 +241,7 @@
     const L = d.transport.legs.filter((l) => l.plan), R = L.map((l) => l.rows.filter((r) => r[2] === "TER"));
     const n = Math.max(...R.map((r) => r.length));
     return `<section class="day-trans"><h3>🚆 כל הרכבות ${ltr(d.date)}</h3>
-      <table><thead><tr>${L.map((l) => `<th scope="col">${esc(l.a)} ← ${esc(l.b)}</th>`).join("")}</tr></thead>
+      <table><thead><tr>${L.map((l) => `<th scope="col">${esc(l.a)} ← ${esc(l.b)}${enLeg(l)}</th>`).join("")}</tr></thead>
       <tbody>${Array.from({ length: n }, (_, i) => `<tr>${R.map((r, k) => { const x = r[i]; if (!x) return "<td></td>";
         const on = x[0] === L[k].plan;
         return `<td${on ? ' class="on"' : ""}><bdi dir="rtl">${ltr(x[0])} ← ${ltr(x[1])}</bdi>${on ? ' <span role="img" aria-label="בתכנון">⭐</span>' : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
@@ -257,10 +261,10 @@
     }
     dlg.style.setProperty("--c", cityColor(d.city));
     dlg.innerHTML = `<div class="tr-top"><h2 id="trans-h">כל אפשרויות התחבורה ${ltr(d.date)}</h2><button type="button" data-trans-x aria-label="סגירה">✕</button></div>
-      <div class="tr-chips">${X.legs.map((l) => `<button type="button" data-leg="${l.id}">${esc(l.a)} ← ${esc(l.b)}</button>`).join("")}</div>
+      <div class="tr-chips">${X.legs.map((l) => `<button type="button" data-leg="${l.id}">${esc(l.a)} ← ${esc(l.b)}${enLeg(l)}</button>`).join("")}</div>
       <div class="tr-body">${X.legs.map((l) => {
         const next = today ? l.rows.findIndex((r) => toMin(r[0]) >= t.min) : -1;
-        return `<section id="tr-${l.id}" hidden><h3>${esc(l.a)} ← ${esc(l.b)}</h3>${l.note ? `<p>${rich(l.note)}</p>` : ""}<ul>${l.rows.map(([x, y, k], i) => {
+        return `<section id="tr-${l.id}" hidden><h3>${esc(l.a)} ← ${esc(l.b)}${enLeg(l)}</h3>${l.note ? `<p>${rich(l.note)}</p>` : ""}<ul>${l.rows.map(([x, y, k], i) => {
           const on = k === "TER" && x === l.plan, late = l.b === C[d.city].name && toMin(y) > toMin(X.lateFor), gone = today && toMin(x) < t.min;
           return `<li class="${on ? "on" : ""}${late || gone ? " off" : ""}"><bdi class="tr-h" dir="rtl">${ltr(x)} ← ${ltr(y)}</bdi><span>${k === "TER" ? "🚆 רכבת" : "🚌 אוטובוס " + ltr(k)} · ${toMin(y) - toMin(x)} דק'</span>${on ? "<b>⭐ בתכנון</b>" : ""}${i === next ? "<b>הבא</b>" : ""}${gone ? "<em>יצא</em>" : late ? "<em>מאוחר מדי ל-TGV</em>" : ""}</li>`;
         }).join("")}</ul></section>`; }).join("")}
@@ -611,11 +615,11 @@
   }
 
   function dayHead(d, link) {
-    const cities = [d.city, d.city2].filter(Boolean).map((c) => C[c].name).join(" ← ");
+    const cities = [d.city, d.city2].filter(Boolean).map((c) => esc(C[c].name) + en(C[c].name)).join(" ← ");
     const inner = `
       <div class="day-date"><span class="n">${esc(d.n)}</span><span class="w">${esc(d.weekday)}</span></div>
       <div class="day-meta">
-        <span class="city-tag">${esc(cities)}<span class="today-tag"> · היום</span></span> <span class="past-tag">✓ הושלם</span>
+        <span class="city-tag">${cities}<span class="today-tag"> · היום</span></span> <span class="past-tag">✓ הושלם</span>
         <h2>${rich(d.title)}</h2>
         ${d.note ? pts([d.note]) : ""}
       </div>`;
@@ -777,7 +781,7 @@
     const hotel = T.hotels.find((h) => h.city === key);
     const wx = T.weather.filter((w) => c.days.some((id) => dayById(id).date === w.date));
     let html = `<section class="banner" style="--c:${c.color};background-image:url('images/s/${c.img}.jpg')">
-        <div class="in"><h2>${esc(c.name)}</h2><p>${ltr(c.dates)} · ${esc(c.nights)}</p></div>
+        <div class="in"><h2>${esc(c.name)}${en(c.name)}</h2><p>${ltr(c.dates)} · ${esc(c.nights)}</p></div>
       </section>
       <div class="minirow" style="--c:${c.color}">
         <a class="mini" href="#stay"><b>🏨 <span dir="ltr">${esc(hotel.name)}</span></b><span>${ltr(hotel.addr)}</span></a>
