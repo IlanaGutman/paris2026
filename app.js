@@ -144,15 +144,17 @@
     const q = new URLSearchParams(location.search).get("now"), p = parisNow(); // ?now=25.12T14:10 for testing
     const key = (dm, min) => { const [a, b] = dm.split(".").map(Number); return (b * 100 + a) * 10000 + min; };
     const cur = q ? key(q.split("T")[0], toMin(q.split("T")[1])) : p.year > "2026" ? Infinity : key(p.dm, p.min);
+    const closed = (dm) => T.days.some((d) => d.date === dm && d.done); // day marked done by hand in data.js
     document.querySelectorAll("[data-trip]").forEach((el) => {
       const [dm, t] = el.dataset.trip.split("T");
-      el.classList.toggle("trip-done", cur >= key(dm, toMin(t)));
+      el.classList.toggle("trip-done", closed(dm) || cur >= key(dm, toMin(t)));
     });
     // Days that are over (after midnight in Paris) get "✓ הושלם" even if nothing was marked by hand
     document.querySelectorAll("[data-dayof]").forEach((el) => {
       const k = key(el.dataset.dayof, 0);
-      el.classList.toggle("day-past", cur >= k + 10000);
-      el.classList.toggle("day-today", Math.floor(cur / 10000) === k / 10000);
+      const over = closed(el.dataset.dayof) || cur >= k + 10000;
+      el.classList.toggle("day-past", over);
+      el.classList.toggle("day-today", !over && Math.floor(cur / 10000) === k / 10000);
     });
   }
   setInterval(markTrips, 60000);
@@ -652,7 +654,7 @@
       body += dayMapBox(d, S);
       body += dayExtras(d);
     }
-    const live = !opts.compact && d.live ? `<section class="live" data-live="${d.id}">${liveHtml(d)}</section>` : "";
+    const live = !opts.compact && d.live && !d.done ? `<section class="live" data-live="${d.id}">${liveHtml(d)}</section>` : "";
     return `<article class="day" id="${d.id}" data-dayof="${esc(d.date)}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${!opts.compact && d.transport ? trainTable(d) : ""}${live}${body}</article>`;
   }
 
