@@ -230,6 +230,17 @@
     const l = leg && d.transport.legs.find((x) => x.id === leg);
     return `<button type="button" class="guide-btn trans-btn" data-trans="${d.id}|${leg || ""}">🕒 ${l ? `כל השעות: ${esc(l.a)} ← ${esc(l.b)}` : "כל אפשרויות התחבורה"}</button>`;
   }
+  // Train times of the planned legs, side by side at the top of the day
+  function trainTable(d) {
+    const L = d.transport.legs.filter((l) => l.plan), R = L.map((l) => l.rows.filter((r) => r[2] === "TER"));
+    const n = Math.max(...R.map((r) => r.length));
+    return `<section class="day-trans"><h3>🚆 כל הרכבות ${ltr(d.date)}</h3>
+      <table><thead><tr>${L.map((l) => `<th scope="col">${esc(l.a)} ← ${esc(l.b)}</th>`).join("")}</tr></thead>
+      <tbody>${Array.from({ length: n }, (_, i) => `<tr>${R.map((r, k) => { const x = r[i]; if (!x) return "<td></td>";
+        const on = x[0] === L[k].plan;
+        return `<td${on ? ' class="on"' : ""}><bdi dir="rtl">${ltr(x[0])} ← ${ltr(x[1])}</bdi>${on ? ' <span role="img" aria-label="בתכנון">⭐</span>' : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
+      <p>יציאה ← הגעה · ⭐ בתכנון שלנו · <span class="tag warn">לא אומת מול SNCF</span></p>${transBtn(d)}</section>`;
+  }
   function openTransport(d, leg) {
     const X = d.transport, q = new URLSearchParams(location.search).get("now"); // ?now=26.12T10:00 for testing
     const t = q ? { dm: q.split("T")[0], min: toMin(q.split("T")[1]) } : parisNow(), today = t.dm === d.date;
@@ -614,7 +625,6 @@
     if (!opts.compact) {
       if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
-      if (d.transport) body += `<div class="day-trans">${transBtn(d)}</div>`;
       let rows = "";
       const S = (STOPS[d.id] = []);
       LIVE[d.id] = []; RID[d.id] = 0; KEYS[d.id] = {};
@@ -643,7 +653,7 @@
       body += dayExtras(d);
     }
     const live = !opts.compact && d.live ? `<section class="live" data-live="${d.id}">${liveHtml(d)}</section>` : "";
-    return `<article class="day" id="${d.id}" data-dayof="${esc(d.date)}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${live}${body}</article>`;
+    return `<article class="day" id="${d.id}" data-dayof="${esc(d.date)}" style="--c:${cityColor(d.city)}">${dayHead(d, opts.compact)}${!opts.compact && d.transport ? trainTable(d) : ""}${live}${body}</article>`;
   }
 
   function todosCard() {
