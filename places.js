@@ -1,6 +1,7 @@
 // Map query -> [address to show and copy, Google Maps place id]. Read from Google Maps on 24.12.2026.
 // With the place id a link opens that exact place instead of a text search.
 window.PLACES = {
+  "Le Mar's, 26 Avenue de la République, Colmar": ["26 Avenue de la République, 68000 Colmar", "ChIJaTqiQU9lkUcRTpFDHadjmM0"],
   "Gare de Turckheim": ["Gare de Turckheim, 68230 Turckheim", "ChIJ83MTiv5jkUcR5uGrNRp28zA"],
   "Porte de France, Turckheim": ["12 Place Turenne, 68230 Turckheim", "ChIJDXAofP5jkUcRdGRjEXTQtjc"],
   "Hôtel de Ville, Turckheim": ["6 Rue du Conseil, 68230 Turckheim", "ChIJ15vr4P1jkUcR1Zwm4aoh6m8"],
