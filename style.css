@@ -725,7 +725,26 @@ footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .mk-go.day-past::before { content: "✓\00a0"; }
 
 /* All departures of a local train */
-.trains { margin: 8px 0; }
-.trains ul { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
-.trains li { border: 1px solid var(--line, #d9d2c3); border-radius: 8px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
-.trains li.on { grid-column: 1 / -1; font-weight: 700; border: 2px solid var(--c); }
+.day-trans { margin: 0 16px 14px; }
+.day-trans .trans-btn { width: 100%; font-size: 16px; }
+#trans { width: min(520px, 100vw); max-width: none; height: min(86vh, 780px); max-height: none; margin: auto auto 0; padding: 0; border: 0; border-radius: 16px 16px 0 0; background: var(--surface); color: var(--ink); overflow: hidden; }
+#trans[open] { display: flex; flex-direction: column; }
+#trans::backdrop { background: rgba(10, 16, 34, .65); }
+.tr-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 4px; }
+.tr-top h2 { margin: 0; font: 700 20px/1.3 var(--display); }
+.tr-top button { width: 44px; height: 44px; border: 0; background: none; font-size: 20px; }
+.tr-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 16px 10px; border-bottom: 1px solid var(--line); }
+.tr-chips button { min-height: 44px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 10px; background: none; font-weight: 600; font-size: 14.5px; }
+.tr-chips button[aria-pressed="true"] { background: var(--paris); border-color: var(--paris); color: var(--surface); }
+.tr-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px calc(20px + env(safe-area-inset-bottom)); }
+.tr-body h3 { margin: 0 0 4px; font-size: 17px; }
+.tr-body p { margin: 0 0 8px; }
+.tr-body ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.tr-body li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.tr-body li.on { border: 2px solid var(--c); border-radius: 10px; }
+.tr-body li.off .tr-h, .tr-body li.off span { color: var(--muted); }
+.tr-h { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.tr-body li > span { font-size: 14px; }
+.tr-body li b { font-size: 14px; } .tr-body li em { font-style: normal; font-size: 13.5px; color: var(--warn); }
+.tr-note { font-size: 14px; }
+.tr-body .btn { margin-top: 12px; display: inline-flex; align-items: center; }

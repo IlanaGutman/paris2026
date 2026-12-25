@@ -211,7 +211,7 @@
         ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
         ${r.note ? pts([r.note], "nts") : ""}
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
-        ${r.trains ? `<div class="trains"><b>כל הרכבות ב-${esc(d.date)} (יציאה ← הגעה):</b><ul>${r.trains.map(([x, y]) => `<li${x === r.t ? ' class="on"' : ""}><bdi dir="rtl">${ltr(x)} ← ${ltr(y)}</bdi>${x === r.t ? " ⭐ בתכנון" : ""}</li>`).join("")}</ul>${r.trainsNote ? pts([r.trainsNote], "nts") : ""}</div>` : ""}
+        ${r.leg && d.transport ? transBtn(d, r.leg) : ""}
         ${r.photo ? `<div class="photo-tip">📷 ${rich(r.photo)}</div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
@@ -223,6 +223,43 @@
       ${r._chooser || ""}
       ${r.guide ? guidePanel(T.guides[r.guide]) : ""}
     </li>`;
+  }
+
+  // All trains and buses of the day, in one panel
+  function transBtn(d, leg) {
+    const l = leg && d.transport.legs.find((x) => x.id === leg);
+    return `<button type="button" class="guide-btn trans-btn" data-trans="${d.id}|${leg || ""}">🕒 ${l ? `כל השעות: ${esc(l.a)} ← ${esc(l.b)}` : "כל אפשרויות התחבורה"}</button>`;
+  }
+  function openTransport(d, leg) {
+    const X = d.transport, q = new URLSearchParams(location.search).get("now"); // ?now=26.12T10:00 for testing
+    const t = q ? { dm: q.split("T")[0], min: toMin(q.split("T")[1]) } : parisNow(), today = t.dm === d.date;
+    let dlg = $("trans");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "trans"; dlg.setAttribute("aria-labelledby", "trans-h"); document.body.append(dlg);
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg || e.target.closest("[data-trans-x]")) { dlg.close(); return; }
+        const g = e.target.closest("[data-leg]"); if (g) showLeg(dlg, g.dataset.leg);
+      });
+      dlg.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    }
+    dlg.style.setProperty("--c", cityColor(d.city));
+    dlg.innerHTML = `<div class="tr-top"><h2 id="trans-h">כל אפשרויות התחבורה ${ltr(d.date)}</h2><button type="button" data-trans-x aria-label="סגירה">✕</button></div>
+      <div class="tr-chips">${X.legs.map((l) => `<button type="button" data-leg="${l.id}">${esc(l.a)} ← ${esc(l.b)}</button>`).join("")}</div>
+      <div class="tr-body">${X.legs.map((l) => {
+        const next = today ? l.rows.findIndex((r) => toMin(r[0]) >= t.min) : -1;
+        return `<section id="tr-${l.id}" hidden><h3>${esc(l.a)} ← ${esc(l.b)}</h3>${l.note ? `<p>${rich(l.note)}</p>` : ""}<ul>${l.rows.map(([x, y, k], i) => {
+          const on = k === "TER" && x === l.plan, late = l.b === C[d.city].name && toMin(y) > toMin(X.lateFor), gone = today && toMin(x) < t.min;
+          return `<li class="${on ? "on" : ""}${late || gone ? " off" : ""}"><bdi class="tr-h" dir="rtl">${ltr(x)} ← ${ltr(y)}</bdi><span>${k === "TER" ? "🚆 רכבת" : "🚌 אוטובוס " + ltr(k)} · ${toMin(y) - toMin(x)} דק'</span>${on ? "<b>⭐ בתכנון</b>" : ""}${i === next ? "<b>הבא</b>" : ""}${gone ? "<em>יצא</em>" : late ? "<em>מאוחר מדי ל-TGV</em>" : ""}</li>`;
+        }).join("")}</ul></section>`; }).join("")}
+      <p class="tr-note">${rich(X.note)}</p><span class="tag warn">לא אומת: ${rich(X.unverified)}</span>
+      <a class="btn" href="https://www.sncf-connect.com/" target="_blank" rel="noopener">לבדוק ב-SNCF Connect</a></div>`;
+    dlg.showModal(); document.documentElement.style.overflow = "hidden";
+    showLeg(dlg, leg || X.legs[0].id);
+  }
+  function showLeg(dlg, id) {
+    dlg.querySelectorAll("section").forEach((x) => { x.hidden = x.id !== "tr-" + id; });
+    dlg.querySelectorAll("[data-leg]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.leg === id));
+    dlg.querySelector(".tr-body").scrollTop = 0;
   }
 
   function guidePanel(g) {
@@ -577,6 +614,7 @@
     if (!opts.compact) {
       if (d.alert) body += `<div class="day-alert">⚠️ ${rich(d.alert)}</div>`;
       if (d.facts) body += `<div class="day-facts">${d.facts.map((f) => `<span>${rich(f)}</span>`).join("")}</div>`;
+      if (d.transport) body += `<div class="day-trans">${transBtn(d)}</div>`;
       let rows = "";
       const S = (STOPS[d.id] = []);
       LIVE[d.id] = []; RID[d.id] = 0; KEYS[d.id] = {};
@@ -976,6 +1014,11 @@
     }
   });
   let goTo = null;
+
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-trans]"); if (!b) return;
+    const [id, leg] = b.dataset.trans.split("|"); openTransport(dayById(id), leg);
+  });
 
   // 25.12: dinner choice, live view, tasting checklist
   $("view").addEventListener("click", (e) => {
