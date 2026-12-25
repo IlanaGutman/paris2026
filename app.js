@@ -704,7 +704,7 @@
       <div class="wx-top">
         <div class="day-date"><span class="n">${esc(d ? d.n : "")}</span><span class="w">${esc(d ? d.weekday : "")}</span></div>
         <div class="wx-body">
-          <span class="city-tag">${esc(C[w.city].name)}</span>
+          <span class="city-tag">${esc(w.place || C[w.city].name)}${en(w.place || C[w.city].name)}</span>
           <p>${rich(w.cond)}</p>
           <div class="tags">${kind}</div>
         </div>
@@ -785,7 +785,7 @@
       </section>
       <div class="minirow" style="--c:${c.color}">
         <a class="mini" href="#stay"><b>🏨 <span dir="ltr">${esc(hotel.name)}</span></b><span>${ltr(hotel.addr)}</span></a>
-        ${wx.map((w) => `<a class="mini" href="#weather"><b>${esc(w.date)} · ${ltr(w.hi + "° / " + w.lo + "°")}</b><span>${rich(w.cond)}</span></a>`).join("")}
+        ${wx.map((w) => `<a class="mini" href="#weather"><b>${w.place ? esc(w.place) + " · " : ""}${esc(w.date)} · ${ltr(w.hi + "° / " + w.lo + "°")}</b><span>${rich(w.cond)}</span></a>`).join("")}
         <a class="mini" href="#markets/${key}"><b>🎄 שווקים ב${esc(c.name)}</b><span>שעות פתיחה ותמונות</span></a>
       </div>`;
     html += c.days.map((id) => dayCard(dayById(id))).join("");
