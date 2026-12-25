@@ -333,7 +333,7 @@
     const off = S.filter((x) => !G[x.map]);
     return `<section class="daymap" data-day="${d.id}">
       <h3>🗺️ המסלול של היום</h3>
-      <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ב${esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר${Object.keys(ROUTES).some((k) => (k === d.id || k.startsWith(d.id + "-")) && ROUTES[k].segs && ROUTES[k].segs.some((g) => g.m === "transit")) ? "; קו כחול מקווקו = נסיעה במטרו או RER" : ""}. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
+      <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ${d.area ? esc(d.area) : "ב" + esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר${Object.keys(ROUTES).some((k) => (k === d.id || k.startsWith(d.id + "-")) && ROUTES[k].segs && ROUTES[k].segs.some((g) => g.m === "transit")) ? "; קו כחול מקווקו = נסיעה ברכבת, במטרו או ב-RER" : ""}. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
       <p class="hint touch-hint">מזיזים ומגדילים את המפה בשתי אצבעות.</p>
       <div class="dm-map" id="map-${d.id}"></div>
       ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}

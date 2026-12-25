@@ -1,6 +1,16 @@
 // Map query -> [address to show and copy, Google Maps place id]. Read from Google Maps on 24.12.2026.
 // With the place id a link opens that exact place instead of a text search.
 window.PLACES = {
+  "Gare de Turckheim": ["Gare de Turckheim, 68230 Turckheim", "ChIJ83MTiv5jkUcR5uGrNRp28zA"],
+  "Porte de France, Turckheim": ["12 Place Turenne, 68230 Turckheim", "ChIJDXAofP5jkUcRdGRjEXTQtjc"],
+  "Hôtel de Ville, Turckheim": ["6 Rue du Conseil, 68230 Turckheim", "ChIJ15vr4P1jkUcR1Zwm4aoh6m8"],
+  "Église Sainte-Anne, Turckheim": ["Rue Sainte-Anne, 68230 Turckheim", "ChIJ8_-pCP5jkUcRDJEs6lZAtrM"],
+  "Porte de Munster, Turckheim": ["1 Rue des Tuileries, 68230 Turckheim", "ChIJ1_nFLONjkUcRbcEIvKfnf1Y"],
+  "Restaurant La Cigogne Munster 68140": ["4 Place du Marché, 68140 Munster", "ChIJJd-k7UjYk0cRvjfikEYlD1k"],
+  "Gare de Munster, 68140 Munster": ["Gare de Munster, 68140 Munster", "ChIJAZ8w_EnYk0cRH-1jfrLyS6o"],
+  "Place du Marché, 68140 Munster": ["Place du Marché, 68140 Munster", "ChIJDeRh7UjYk0cRuc6pJgKzV1E"],
+  "Abbaye Saint-Grégoire, 68140 Munster": ["12 Cour de l'Abbaye, 68140 Munster", "ChIJxWwsXkjYk0cRexbFM7O6XIc"],
+  "Église Saint-Léger, 68140 Munster": ["Rue de la République, 68140 Munster", "ChIJ8bSjnUjYk0cRGphyY-RrTCE"],
   "Petite Venise, Colmar": ["Quai de la Poissonnerie, 68000 Colmar", "ChIJPaYGUO9lkUcRFZDjcl0JWOc"],
   "Grand Hôtel Bristol, 7 Place de la Gare, Colmar": ["7 Place de la Gare, 68000 Colmar", "ChIJbahXccNlkUcR9w68-4EUE9w"],
   "Quai de la Poissonnerie, Colmar": ["Quai de la Poissonnerie, 68000 Colmar", "ChIJ7-OZ4-VlkUcRKPNchx0HI_w"],

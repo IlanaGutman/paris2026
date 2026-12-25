@@ -56,6 +56,9 @@ window.TRIP = {
     { id: "c25-dinner-pick", day: "d25", text: "לבחור מסעדה לארוחת הערב ב-25.12 בקולמר, ולהזמין אם צריך", due: "25.12" },
     { id: "c25-xmas-menu", day: "d25", text: "לבדוק אם המסעדות של 25.12 מגישות רק תפריט חג", due: "22.12" },
     { id: "c25-nopork", day: "d25", text: "לוודא מול המסעדות אילו מנות אפשר להכין בלי חזיר", due: "23.12" },
+    { id: "c26-luggage", day: "d26", text: "לאשר בקבלה של Grand Hôtel Bristol שהמזוודות נשארות ב-26.12 אחרי הצ'ק-אאוט עד 19:00", due: "25.12" },
+    { id: "c26-lunch", day: "d26", text: "26.12 בצהריים: להתקשר ל-La Cigogne במונסטר, לוודא שפתוח ולהזמין שולחן לשניים ל-12:10 (טל' 03 89 77 32 27)", due: "26.12" },
+    { id: "c26-ter", day: "d26", text: "26.12: לבדוק ב-SNCF Connect ולקנות כרטיסי TER: קולמר–טורקהיים 09:34, טורקהיים–מונסטר 11:44, מונסטר–קולמר 16:28", due: "26.12" },
     { id: "p27-eiffel", day: "d27", text: "אם רוצים לעלות למגדל אייפל ב-27.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "22.12" },
     { id: "p27-lunch", day: "d27", text: "27.12 בצהריים: לוודא ש-Bistro Saint-Dominique פתוח בראשון ולהזמין שולחן לשניים ל-12:15 (טל' 01 45 55 80 42 או TheFork)", due: "24.12" },
     { id: "p27-nd", day: "d27", text: "לשריין חלון כניסה חינם לנוטרדאם ב-27.12 בסביבות 16:30 (באתר או באפליקציה הרשמיים)", due: "26.12" },
@@ -278,15 +281,47 @@ window.TRIP = {
       ]
     },
     {
-      id: "d26", n: "26", date: "26.12", weekday: "שבת", city: "colmar", city2: "paris",
-      title: "יום בקולמר ורכבת ערב לפריז",
-      note: "צ'ק-אאוט בבוקר, המזוודות נשארות במלון. רכבת ב-19:44, הגעה לפריז ב-22:13.",
-      items: [
-        { map: "Place de l'Ancienne Douane, Colmar", t: "10:00", kind: "market", status: "plan", what: "בוקר בשווקי קולמר", note: "בבוקר פחות עמוס.", hours: "26.12: 10:00–20:00", img: "colmar-noel" },
-        { site: "https://www.musee-unterlinden.com/", map: "Musée Unterlinden, Colmar", t: "14:00", kind: "sight", status: "idea", what: "מוזיאון Unterlinden", note: "מזבח איזנהיים.", hours: "26.12 (שבת): 09:00–18:00, כניסה אחרונה 17:30. סגור בימי שלישי וב-25.12", img: "unterlinden" },
-        { map: "Petite Venise, Colmar", t: "17:00", kind: "sight", status: "plan", what: "אורות ערב בעיר העתיקה", note: "התאורה נדלקת עם רדת החשכה. אחרי זה ארוחה מוקדמת (עוד לא נבחר איפה), ולאסוף מזוודות עד 19:00.", hours: "מרדת החשכה, בערך 17:00. הדוכנים עד 20:00", img: "colmar-nuit" },
-        { map: "Gare de Colmar", t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
-        { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:45", kind: "stay", status: "booked", what: "צ'ק-אין: Hotel London", note: "32 Boulevard des Italiens. לוודא שהמלון מקבל צ'ק-אין מאוחר.", img: "italiens" }
+      id: "d26", n: "26", date: "26.12", weekday: "שבת", city: "colmar", city2: "paris", live: true, area: "בטורקהיים, במונסטר ובקולמר",
+      title: "טורקהיים, מונסטר ורכבת ערב לפריז",
+      note: "צ'ק-אאוט בבוקר, המזוודות נשארות במלון בקולמר. רכבת מקומית לטורקהיים, ממנה למונסטר, וחזרה לקולמר ב-16:53. TGV לפריז ב-19:44, הגעה ב-22:13.",
+      facts: ["🚆 קולמר 09:34 ← טורקהיים 09:43", "🚆 טורקהיים 11:44 ← מונסטר 11:57", "🚆 מונסטר 16:28 ← קולמר 16:53", "🎄 שוק טורקהיים 10:00–20:00", "🎄 שוק מונסטר 14:00–19:00", "🚄 TGV לפריז 19:44"],
+      alert: "26.12 הוא חג באלזס, והרכבות המקומיות נוסעות רק בערך פעם בשעתיים. לבדוק את השעות בבוקר ב-SNCF Connect. אם מפספסים את 16:28 ממונסטר, הרכבת הבאה היא 18:29 ומגיעה לקולמר ב-18:53: מספיק בשביל המזוודות וה-TGV, אבל בלי ערב בקולמר.",
+      parts: [
+        { name: "חלק א'", range: "08:45–09:43", title: "יציאה מקולמר", rows: [
+          { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:45", end: "09:10", kind: "stay", status: "plan", dur: "25 דק'", what: "צ'ק-אאוט והשארת המזוודות במלון", note: "לומר בקבלה שחוזרים לקחת אותן בסביבות 19:00.", unverified: "שהמלון שומר מזוודות אחרי הצ'ק-אאוט עד 19:00, לאשר בקבלה", img: "hotel-bristol" },
+          { map: "Gare de Colmar", stopKind: "transport", t: "09:34", end: "09:43", kind: "transport", status: "plan", dur: "9 דק'", walk: "2 דק' מהמלון", what: "רכבת TER קולמר ← טורקהיים", note: "קו Colmar–Munster–Metzeral. לקנות כרטיסים מראש ב-SNCF Connect או במכונה בתחנה, ולהיות ברציף ב-09:25.", site: "https://www.sncf-connect.com/", img: "colmar-gare" }
+        ] },
+        { name: "חלק ב'", range: "09:43–11:57", title: "טורקהיים", rows: [
+          { map: "Porte de France, Turckheim", t: "09:45", end: "10:00", kind: "photo", status: "plan", pri: "חובה", dur: "15 דק'", walk: "2 דק' מהתחנה", what: "Porte de France ו-Place Turenne", place: "שער הכניסה לעיר העתיקה, מהמאה ה-14",
+            notesTitle: "מה עושים", notes: ["נכנסים לעיר דרך השער", "Corps de Garde, בית המשמר, והמזרקה שלידו", "בתי העץ סביב הכיכר לפני שהשוק נפתח"], hours: "אזור פתוח, בלי שעות" },
+          { site: "https://www.turckheim.fr/noel-a-turckheim/", map: "Hôtel de Ville, Turckheim", t: "10:00", end: "10:30", kind: "market", status: "plan", pri: "חובה", dur: "30 דק'", walk: "2 דק'", what: "Marché des Lutins – שוק הגמדים", place: "Place de l'Hôtel de Ville",
+            notesTitle: "מה עושים", notes: ["בקתות עקומות ומיוחדות של אומנים מקומיים", "לוח השנה הענק של חג המולד על הכיכר (החלונות נפתחו עד 24.12)"], hours: "26.12: 10:00–20:00" },
+          { site: "https://www.turckheim.fr/noel-a-turckheim/", map: "Hôtel de Ville, Turckheim", t: "10:30", end: "10:55", kind: "food", status: "plan", dur: "25 דק'", walk: "צמוד", what: "Wiehnacht's Stewala – בית הקפה של חג המולד", place: "בתוך בניין העירייה",
+            notesTitle: "מה עושים", notes: ["קפה, שוקו חם או יין חם עם עוגיות bredala", "תערוכת צעצועים ישנים", "כדורי הזכוכית של Meisenthal"], hours: "26.12: 10:00–20:00", img: "bredele" },
+          { map: "Église Sainte-Anne, Turckheim", t: "10:55", end: "11:05", kind: "sight", status: "plan", dur: "10 דק'", walk: "2 דק'", what: "Église Sainte-Anne", note: "מגדל פעמונים שתחילתו ב-1190.", unverified: "שהכנסייה פתוחה לביקור בפנים" },
+          { map: "Porte de Munster, Turckheim", t: "11:05", end: "11:25", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק', כולל הליכה", what: "Grand'Rue עד Porte de Munster", place: "הרחוב הראשי של העיר העתיקה",
+            notesTitle: "מה עושים", notes: ["Sentier des Contes: עמדות עם סיפורי חג לאורך הרחוב", "תיבת הדואר של סנטה ליד סדנת הגמדים", "השער מהמאה ה-14 בקצה הרחוב"], hours: "אזור פתוח, בלי שעות" },
+          { t: "11:25", end: "11:40", kind: "walk", status: "plan", dur: "15 דק'", what: "חזרה לתחנת הרכבת של טורקהיים", note: "לא לאחר: הרכבת הבאה למונסטר היא רק ב-13:44." },
+          { map: "Gare de Turckheim", stopKind: "transport", t: "11:44", end: "11:57", kind: "transport", status: "plan", dur: "13 דק'", what: "רכבת TER טורקהיים ← מונסטר", site: "https://www.sncf-connect.com/" }
+        ] },
+        { name: "חלק ג'", range: "11:57–16:53", title: "מונסטר", rows: [
+          { t: "11:57", end: "12:10", kind: "walk", status: "plan", dur: "כ-10 דק'", what: "הליכה מהתחנה ל-Place du Marché" },
+          { site: "https://www.munster.alsace/visiter-munster-et-sa-vallee/decouvrir-la-ville/", map: "Abbaye Saint-Grégoire, 68140 Munster", t: "13:25", end: "13:45", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "2 דק'", what: "שרידי מנזר Saint-Grégoire", note: "המנזר נוסד ב-660, וסביבו צמחה העיר.", hours: "פתוח 24 שעות לפי Google Maps" },
+          { map: "Église Saint-Léger, 68140 Munster", t: "13:45", end: "14:00", kind: "sight", status: "plan", dur: "15 דק'", walk: "3 דק'", what: "Église Saint-Léger והרחובות סביבה", note: "בדרך להסתכל על הגגות: לפי אתר העירייה חסידות מקננות במרכז העיר.", unverified: "שהכנסייה פתוחה לביקור, ושרואים חסידות בחורף" },
+          { site: "https://www.noel-colmar.com/fr/agenda-de-noel/F231001855_marche-de-noel-au-coeur-des-montagnes-munster", map: "Place du Marché, 68140 Munster", t: "14:00", end: "15:15", kind: "market", status: "plan", pri: "חובה", dur: "75 דק'", walk: "3 דק'", what: "שוק חג המולד של מונסטר", place: "Place du Marché, ליד הכנסייה הפרוטסטנטית",
+            notesTitle: "מה עושים", notes: ["דוכנים של עמק מונסטר", "לטעום ולקנות גבינת Munster (לקחת ארוזה היטב, הריח חזק)", "הכנסייה הפרוטסטנטית מ-1867–1873, מבחוץ"], hours: "26.12: נפתח רק ב-14:00, עד 19:00", img: "munster" },
+          { t: "15:15", end: "16:10", kind: "walk", status: "opt", dur: "55 דק'", what: "זמן חופשי במונסטר", notesTitle: "רעיונות", notes: ["קפה ועוגה במרכז", "Parc André Hartmann, בצד של תחנת הרכבת", "שוק האומנים של העמק, 12 Rue Saint-Grégoire (עד 27.12)"], unverified: "שעות שוק האומנים ב-26.12" },
+          { map: "Gare de Munster, 68140 Munster", stopKind: "transport", t: "16:28", end: "16:53", kind: "transport", status: "plan", dur: "25 דק'", walk: "להיות בתחנה ב-16:20", what: "רכבת TER מונסטר ← קולמר", site: "https://www.sncf-connect.com/" }
+        ] },
+        { name: "חלק ד'", range: "16:53–19:30", title: "ערב אחרון בקולמר", rows: [
+          { map: "Gare de Colmar", stopKind: "transport", t: "16:53", end: "17:15", kind: "walk", status: "plan", dur: "כ-20 דק'", what: "הליכה מהתחנה לעיר העתיקה" },
+          { map: "Petite Venise, Colmar", t: "17:15", end: "17:50", kind: "sight", status: "plan", dur: "35 דק'", what: "אורות ערב ב-Petite Venise", note: "פרידה מקולמר בחושך, עם התאורה.", hours: "הדוכנים עד 20:00", img: "colmar-nuit" },
+          { map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "19:00", end: "19:15", kind: "stay", status: "plan", dur: "15 דק'", walk: "כ-20 דק' מהעיר העתיקה, לצאת ב-18:40", what: "איסוף המזוודות מהמלון", img: "hotel-bristol" }
+        ] },
+        { name: "חלק ה'", range: "19:30–23:00", title: "רכבת לפריז", rows: [
+          { map: "Gare de Colmar", t: "19:44", end: "22:13", kind: "transport", status: "booked", what: "TGV קולמר ← Paris Gare de l'Est", note: "קרון 6, מושבים 632, 633. להיות ברציף עד 19:30.", img: "tgv" },
+          { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:45", kind: "stay", status: "booked", what: "צ'ק-אין: Hotel London", note: "32 Boulevard des Italiens. לוודא שהמלון מקבל צ'ק-אין מאוחר.", img: "italiens" }
+        ] }
       ]
     },
     {
@@ -527,6 +562,8 @@ window.TRIP = {
     { score: 2, site: "https://www.noel-colmar.com/", map: "Koïfhus, Colmar", city: "colmar", name: "Koïfhus, השוק המקורה", img: "ancienne-douane", why: "אומנים מקומיים בתוך בניין המכס מהמאה ה-15. מקום טוב להתחמם.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Place Jeanne d'Arc, Colmar", city: "colmar", name: "Place Jeanne d'Arc", img: "colmar-noel", why: "מוצרי אזור לטעימה במקום או לקחת: גבינות, נקניקים, יין אלזסי, מאפי חג.", hours: { "25.12": "10:00–20:00", "26.12": "11:00–20:00" }, note: "ב-26.12 נפתח ב-11:00 לפי עמוד השוק הרשמי.", unverified: "עמוד השעות הכללי כותב 10:00 ב-26.12" },
     { score: 2, site: "https://www.noel-colmar.com/", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand, Montagne Verte", img: "colmar-nuit", why: "דוכני אוכל של שפים מקומיים. היחיד שפתוח עד 22:00, טוב לנשנוש גם בערב.", note: "2 Rue de la Montagne Verte. כל יום 11:00–22:00 עד 3.1, וב-31.12 עד 17:00.", hours: { "25.12": "11:00–22:00", "26.12": "11:00–22:00" } },
+    { score: 3, site: "https://www.turckheim.fr/noel-a-turckheim/", map: "Hôtel de Ville, Turckheim", city: "colmar", name: "טורקהיים, Marché des Lutins", img: "bredele", why: "שוק גמדים קטן עם בקתות עקומות בלב עיירה מוקפת חומה, 9 דק' ברכבת מקולמר.", note: "פתוח 27.11–30.12. ב-26.12 ערב מוזיקה 18:00–20:00.", hours: { "25.12": "סגור", "26.12": "10:00–20:00" } },
+    { score: 2, site: "https://www.noel-colmar.com/fr/agenda-de-noel/F231001855_marche-de-noel-au-coeur-des-montagnes-munster", map: "Place du Marché, 68140 Munster", city: "colmar", name: "מונסטר, Place du Marché", img: "munster", why: "שוק של עמק הגבינות, בין ההרים, 25 דק' ברכבת מקולמר.", note: "ב-26.12 נפתח רק ב-14:00.", hours: { "25.12": "סגור", "26.12": "14:00–19:00" } },
     { score: 1, site: "https://www.noel-colmar.com/", map: "Place Rapp, Colmar", city: "colmar", name: "Noël Féérique, Place Rapp", img: "colmar-nuit", why: "גלגל ענק ואטרקציות. לא שוק, אבל נחמד לערב.", note: "לפי עמוד השעות הרשמי: 25.12 ‏11:00–20:00, ובסופי שבוע 10:00–20:00. השעות 11:00–22:00 הופיעו רק באתרים לא רשמיים.", hours: { "25.12": "11:00–20:00", "26.12": "10:00–20:00" }, unverified: "26.12 מחושב לפי השעות של סוף שבוע, אין שורה מפורשת ליום הזה" },
 
     // פריז: 27.12 יום ראשון, 28.12 יום שני
@@ -772,12 +809,15 @@ window.TRIP = {
     { city: "colmar", name: "ארוחת ערב 25.12", type: "עוד לא נבחרה מסעדה", img: "ancienne-douane", slot: true,
       when: "25.12, בסביבות 20:00", status: "idea",
       note: "ב-25.12 חלק גדול מהמסעדות סגור. לשכת התיירות פרסמה רשימת מסעדות שפתוחות בחג (עודכנה 9.12), ראו בחלק ב'.", link: "https://www.noel-colmar.com/images/2026/Liste-restaurants_noel_2026_Colmar.pdf", linkLabel: "הרשימה הרשמית ←" },
+    { site: "https://cigogne-munster.fr/", map: "Restaurant La Cigogne Munster 68140", city: "colmar", name: "La Cigogne, מונסטר", type: "בראסרי על כיכר השוק", addr: "4 Place du Marché, 68140 Munster", tel: "+33389773227",
+      when: "26.12, צהריים 12:10", status: "tobook", note: "פורל עם שקדים, ירקות וגבינת Munster מקומית. טארט פלמבה עם בייקון, לא להזמין.", hours: "שלישי עד ראשון 12:00–14:30, 19:00–21:30", unverified: "שפתוח ב-26.12",
+      link: "https://cigogne-munster.fr/carte-du-restaurant/" },
     { site: "https://wistub-brenner.fr/", city: "colmar", name: "Wistub Brenner", type: "ויינשטוב", addr: "1 Rue Turenne, Colmar", img: "colmar",
       status: "idea",
       note: "סגור ב-24, 25 ו-26.12 (צהריים וערב) לפי רשימת לשכת התיירות. לא מתאים לטיול הזה.",
       hours: "לפי האתר: כל יום 12:00–14:00, תפריט אחר הצהריים עד 15:45, ערב 19:00–22:00.", link: "https://www.noel-colmar.com/images/2026/Liste-restaurants_noel_2026_Colmar.pdf", linkLabel: "הרשימה הרשמית ←" },
     { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", city: "colmar", name: "Marché gourmand", type: "דוכני שפים מקומיים", img: "colmar-nuit",
-      when: "צהריים 26.12 (רעיון), נשנוש ב-25.12", status: "idea",
+      when: "נשנוש ב-25.12", status: "idea",
       addr: "2 Rue de la Montagne Verte, Colmar",
       note: "דוכני אוכל של שפים מקומיים. היחיד שפתוח בערב, וממשיך עד 3.1.", hours: "כל יום 11:00–22:00 (גם 25 ו-26.12), ב-31.12 עד 17:00." },
     { site: "https://www.angelina-paris.fr/", city: "paris", name: "Angelina", type: "שוקו חם", addr: "226 Rue de Rivoli, Paris", img: "angelina",
@@ -988,10 +1028,14 @@ window.TRIP = {
         alt: "חלופה שפתוחה בוודאות לפי הרשימה הרשמית: Brasserie chez Jeanne, ‏4 Place Jeanne d'Arc (מקבלים הזמנות), או Chez Hansi, ‏23 Rue des Marchands" }
     },
     d26: {
-      lunch: { site: "https://www.noel-colmar.com", map: "Plateau sportif de la Montagne Verte, Colmar", at: "12:30", img: "colmar", where: "Marché gourmand", time: "12:30", status: "idea", note: "דוכני אוכל של שפים מקומיים, 11:00–22:00.",
-        alt: "או Bartholdi / Bord'eau / JY'S: פתוחות ב-26.12 לפי רשימת לשכת התיירות (Wistub Brenner סגור)" },
-      dinner: { at: "17:30", img: "colmar-nuit", where: "ארוחה מוקדמת בקולמר, עוד לא נבחר איפה", time: "אחרי 17:00", status: "idea",
-        note: "לפני איסוף המזוודות עד 19:00 והרכבת לפריז ב-19:44." }
+      lunch: { site: "https://cigogne-munster.fr/carte-du-restaurant/", map: "Restaurant La Cigogne Munster 68140", tel: "+33389773227", at: "12:10", time: "12:10–13:20", where: "La Cigogne, ‏4 Place du Marché, מונסטר", status: "tobook",
+        orderTitle: "מה להזמין (לפי התפריט באתר)",
+        order: ["Truite aux amandes: פורל עם שקדים, אורז וסלט – 22.50 €", "Assiette de crudités: ירקות העונה – 7.90 / 10.90 €", "Munster fermier: גבינה מקומית – 4.90 €", "Crème brûlée – ‏6.50 €", "לא להזמין: טארט פלמבה, Salade au Munster chaud וגם Oeuf cocotte (עם בייקון)"],
+        note: "על הכיכר של השוק. בשבת צהריים 12:00–14:30. להזמין שולחן לשניים בטלפון 03 89 77 32 27.",
+        unverified: "שהמסעדה פתוחה ב-26.12 (חג באלזס). לא נמצאה הודעה על סגירה",
+        alt: "חלופות: La Table des Malker, ‏4 Grand Rue (שבת 11:30–22:00, טל' 03 89 77 06 17), או Côté Gare, ‏1 Rue de la Gare (שבת 12:00–13:30, טל' 03 89 77 30 37; מבקשים להתקשר לגבי ימי החג). Winstub S'Stewla סגור מ-22.12 עד 6.1." },
+      dinner: { at: "17:50", img: "colmar-nuit", where: "ארוחה מוקדמת בקולמר, עוד לא נבחר איפה", time: "17:50–18:40", status: "idea",
+        note: "לפני איסוף המזוודות ב-19:00 והרכבת לפריז ב-19:44." }
     },
     d27: {
       lunch: { map: "Bistro Saint-Dominique, 131 Rue Saint-Dominique, 75007 Paris", at: "12:15", time: "12:15–13:30", where: "Bistro Saint-Dominique",
