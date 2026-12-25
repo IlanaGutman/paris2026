@@ -56,6 +56,7 @@ window.TRIP = {
     { id: "p27-eiffel", day: "d27", text: "אם רוצים לעלות למגדל אייפל ב-27.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "22.12" },
     { id: "p27-lunch", day: "d27", text: "27.12 בצהריים: לוודא ש-Bistro Saint-Dominique פתוח בראשון ולהזמין שולחן לשניים ל-12:15 (טל' 01 45 55 80 42 או TheFork)", due: "24.12" },
     { id: "p27-nd", day: "d27", text: "לשריין כניסה חינם לנוטרדאם ל-27.12 ב-16:30, לשני אנשים, באתר או באפליקציה הרשמיים. לבדוק ב-26.12 בערב ואחרי חצות, וב-27.12 מ-08:00 כל שעה, ובמיוחד ב-12:30", due: "27.12" },
+    { id: "p27-ice", day: "d27", text: "לבחור אם להחליק על הקרח ב-Grand Palais. אחר הצהריים (14:00–19:00) 32 € לאדם, בערב (20:00–02:00) 39 €, כולל מחליקיים. כרטיסים רק באתר הרשמי, בלי החזר. חובה כפפות", due: "26.12" },
     { id: "p27-dinner", day: "d27", text: "להחליט על הערב של 27.12 (שייט ו-Allard, או Saint-Germain ו-Semilla) ולהזמין שולחן לשניים", due: "24.12" },
     { id: "p28-lunch", day: "d28", text: "להזמין שולחן לשניים ב-Les Canailles Pigalle ל-28.12 ב-12:15 (דרך האתר או 01 48 74 10 48)", due: "24.12" },
     { id: "p28-louvre", day: "d28", text: "רק אם רוצים להיכנס ללובר ב-28.12: להזמין חלון זמן מראש (חובה בין 19.12 ל-4.1, 32 € לאדם)", due: "26.12" },
@@ -362,9 +363,9 @@ window.TRIP = {
               unverified: "מסמך של משרד ההגנה נותן 10:00–17:00; השעות לא אומתו באתר הרשמי", img: "invalides" },
             { map: "Pont Alexandre III, Paris", t: "14:30", end: "14:45", kind: "photo", status: "plan", pri: "גבוהה", dur: "15 דק'", walk: "13 דק'", what: "Pont Alexandre III", place: "מעל הסיין",
               notesTitle: "מה עושים", notes: ["הפנסים והפסלים המוזהבים", "התצפית על הסיין לשני הכיוונים"], photo: "מאמצע הגשר: מגדל אייפל מצד אחד, הכיפה של Invalides מהצד השני.", hours: "גשר פתוח", img: "pont-alexandre" },
-            { map: "Grand Palais, Paris", t: "14:50", end: "15:05", kind: "sight", status: "plan", dur: "15 דק'", walk: "4 דק'", what: "Grand Palais", place: "Avenue Winston-Churchill",
-              notesTitle: "מה עושים", notes: ["חזית הזכוכית והפלדה מבחוץ", "בפנים יש משטח החלקה, Grand Palais de Glace (12.12–6.1, בתשלום, הזמנה אונליין בלבד). לא בתכנית"],
-              hours: "מבחוץ", unverified: "תאריכי ההחלקה ומחיריה ממקורות משניים", img: "grand-palais" },
+            { site: "https://legrandpalaisdeglace.fr/", map: "Grand Palais, Paris", t: "14:50", end: "15:05", kind: "sight", status: "plan", dur: "15 דק'", walk: "4 דק'", what: "Grand Palais", place: "Avenue Winston-Churchill",
+              notesTitle: "מה עושים", notes: ["חזית הזכוכית והפלדה מבחוץ", "בפנים יש משטח החלקה, Grand Palais de Glace. עוד לא החלטנו אם להחליק", "החלקה: 10:00–13:00 (27 €), 14:00–19:00 (32 €), 20:00–02:00 (39 €), כולל מחליקיים. כרטיסים רק באתר הרשמי, חובה כפפות"],
+              hours: "מבחוץ. ההחלקה פתוחה 12.12–6.1", img: "grand-palais" },
             { site: "https://xmaschampselysees.com/", map: "Rond-Point des Champs-Élysées, Paris", t: "15:10", end: "16:00", kind: "market", mk: 1, status: "plan", pri: "חובה", dur: "50 דק'", walk: "10 דק'", what: "שוק Champs-Élysées", place: "בגנים שבתחתית השדרה, בין Concorde ל-Rond-Point",
               notesTitle: "מה עושים", notes: ["חוזר השנה אחרי עשר שנים, כמאתיים בקתות", "נשנוש חם ויין חם", "אורות השדרה נדלקים ב-17:00, ואנחנו כבר בדרך לנוטרדאם"], hours: "27.12: 10:00–23:00 (נבדק ב-18.12)", img: "champs" }
           ]
