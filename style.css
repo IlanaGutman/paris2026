@@ -723,3 +723,9 @@ footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .chip.day-past.on b { color: var(--done-ink); }
 .mk-go.day-past { background: var(--done-line); }
 .mk-go.day-past::before { content: "✓\00a0"; }
+
+/* All departures of a local train */
+.trains { margin: 8px 0; }
+.trains ul { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.trains li { border: 1px solid var(--line, #d9d2c3); border-radius: 8px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
+.trains li.on { grid-column: 1 / -1; font-weight: 700; border: 2px solid var(--c); }

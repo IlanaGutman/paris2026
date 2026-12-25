@@ -682,5 +682,65 @@ window.CREDITS = [
   "file": "Escaliers_de_Montmartre_(Rue_Foyatier)_-_panoramio.jpg",
   "author": "oswaldo bautista",
   "license": "CC BY-SA 3.0"
+ },
+ {
+  "k": "turckheim-porte",
+  "file": "F_Grand-Est_Turckheim_28.jpg",
+  "author": "PaulT (Gunther Tschuch)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "turckheim-hdv",
+  "file": "Turckheim_(Haut-Rhin)_-_Hôtel_de_Ville_(XVIe)_et_église_Sainte-Anne_(51132817666).jpg",
+  "author": "Patrick from Compiègne, France",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "k": "turckheim-eglise",
+  "file": "F_Grand-Est_Turckheim_05.jpg",
+  "author": "PaulT (Gunther Tschuch)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "turckheim-munster",
+  "file": "Porte_de_Munster_in_Turckheim_(3).jpg",
+  "author": "Tournasol7",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "turckheim-gare",
+  "file": "Gare_Turckheim.jpg",
+  "author": "Petrsv",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "munster-cigogne",
+  "file": "Munster,_Place_du_Marché_4,_Hôtel_La_Cigogne.jpg",
+  "author": "Runi Gerardsen",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "munster-abbaye",
+  "file": "Abbaye_(ruines_)_20241029_145959.jpg",
+  "author": "Jocelyne",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "munster-leger",
+  "file": "Munster_(Haut-Rhin)_2017_DSCN7779_(48676066783).jpg",
+  "author": "John Seb Barber from Leeds, UK",
+  "license": "CC BY 2.0"
+ },
+ {
+  "k": "munster-noel",
+  "file": "Weihnachtsmarkt_Munster_im_Dezember_2022-_Gegenüber_der_lutherischen_Kirche-_IHFOGK.jpg",
+  "author": "Anthospace",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "k": "munster-gare",
+  "file": "Gare_Munster_20241029_153217.jpg",
+  "author": "Jocelyne",
+  "license": "CC BY 4.0"
  }
 ];

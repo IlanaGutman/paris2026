@@ -211,6 +211,7 @@
         ${r.place ? `<div class="plc">${rich(r.place)}</div>` : ""}
         ${r.note ? pts([r.note], "nts") : ""}
         ${r.notes ? `<div class="nlist">${r.notesTitle ? `<b>${esc(r.notesTitle)}:</b>` : ""}<ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></div>` : ""}
+        ${r.trains ? `<div class="trains"><b>כל הרכבות ב-${esc(d.date)} (יציאה ← הגעה):</b><ul>${r.trains.map(([x, y]) => `<li${x === r.t ? ' class="on"' : ""}><bdi dir="rtl">${ltr(x)} ← ${ltr(y)}</bdi>${x === r.t ? " ⭐ בתכנון" : ""}</li>`).join("")}</ul>${r.trainsNote ? pts([r.trainsNote], "nts") : ""}</div>` : ""}
         ${r.photo ? `<div class="photo-tip">📷 ${rich(r.photo)}</div>` : ""}
         ${r.guide ? `<button type="button" class="guide-btn" data-guide aria-expanded="false">🧭 איך מגיעים? הסבר עם תמונות</button>` : ""}
         ${r.hours ? `<div class="fact"><b>שעות:</b> ${rich(r.hours)}</div>` : ""}
