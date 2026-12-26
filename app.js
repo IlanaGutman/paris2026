@@ -392,7 +392,7 @@
       <p class="hint touch-hint">מזיזים ומגדילים את המפה בשתי אצבעות.</p>
       ${d.zooms ? `<div class="dm-zooms" role="group" aria-label="תצוגת המפה">${d.zooms.map((z, i) => `<button type="button" data-zoom="${i}" aria-pressed="false">${esc(z.name)}${en(z.name)}</button>`).join("")}<button type="button" data-zoom="all" aria-pressed="true">כל המסלול</button></div>` : ""}
       <div class="dm-map" id="map-${d.id}"></div>
-      ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
+      ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span data-k="${k}"><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
       <div class="dm-detail" hidden></div>
       <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop k-${esc(x.kind || "")}${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
       ${off.length ? `<p class="hint">לא על המפה: ${off.map((x) => rich(x.label)).join(", ")}</p>` : ""}
@@ -479,8 +479,14 @@
     const mm = MAPS[box.dataset.day], z = (dayById(box.dataset.day).zooms || [])[k];
     if (!mm) return;
     box.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.zoom === String(k)));
+    // The list and the colour key below show only this town's stops
+    const all = stopsOnMap(STOPS[box.dataset.day] || []), mine = z ? all.filter((x) => x.map.includes(z.has)) : all;
+    const ids = new Set(mine.map((x) => x.id)), kinds = new Set(mine.map((x) => x.kind));
+    box.querySelectorAll(".dm-list [data-stop]").forEach((b) => { b.closest("li").hidden = !ids.has(b.dataset.stop); b.classList.remove("on"); });
+    box.querySelectorAll(".dm-legend [data-k]").forEach((s) => { s.hidden = !kinds.has(s.dataset.k); });
+    box.querySelector(".dm-detail").hidden = true;
     if (!z) return mm.fit();
-    const p = stopsOnMap(STOPS[box.dataset.day] || []).filter((x) => x.map.includes(z.has)).map((x) => G[x.map]);
+    const p = mine.map((x) => G[x.map]);
     if (p.length) mm.map.fitBounds(window.L.latLngBounds(p), { padding: [34, 34], maxZoom: 17, animate: false });
   }
   const CITY_C = { strasbourg: [48.5839, 7.7455], colmar: [48.0794, 7.3585], paris: [48.8566, 2.3522] };

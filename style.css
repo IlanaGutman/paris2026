@@ -765,3 +765,4 @@ footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .dm-zooms button { flex: 1 1 40%; }
 .dm-zooms button[aria-pressed="true"] { background: #2b3a67; color: #fff; border-color: #2b3a67; }
 .part-map { display: inline-flex; align-items: center; margin: 8px 0; margin-inline-end: 8px; }
+.dm-list li[hidden], .dm-legend span[hidden] { display: none; }
