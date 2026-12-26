@@ -312,7 +312,7 @@
   // Numbered stops for the day map: one per place (consecutive repeats merged)
   const STOPS = {};
   const FOODK = ["breakfast", "lunch", "dinner", "food"];
-  const PIN_KINDS = [["breakfast", "ארוחת בוקר"], ["lunch", "צהריים"], ["dinner", "ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
+  const PIN_KINDS = [["breakfast", "ארוחת בוקר"], ["lunch", "ארוחת צהריים"], ["dinner", "ארוחת ערב"], ["food", "קפה ונשנושים"], ["market", "שוק"], ["sight", "אטרקציה"], ["show", "מופע אור"], ["photo", "נקודת צילום"], ["stay", "מלון"], ["transport", "תחבורה"]];
   function addStop(S, d, map, info) {
     if (!S || !map) return "";
     const main = S.filter((x) => !x.alt), last = main[main.length - 1];
@@ -392,7 +392,11 @@
       <p class="hint touch-hint">מזיזים ומגדילים את המפה בשתי אצבעות.</p>
       ${d.zooms ? `<div class="dm-zooms" role="group" aria-label="תצוגת המפה">${d.zooms.map((z, i) => `<button type="button" data-zoom="${i}" aria-pressed="false">${esc(z.name)}${en(z.name)}</button>`).join("")}<button type="button" data-zoom="all" aria-pressed="true">כל המסלול</button></div>` : ""}
       <div class="dm-map" id="map-${d.id}"></div>
-      ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span data-k="${k}"><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
+      ${(() => {
+        const ks = new Set(on.map((x) => x.kind || "sight"));
+        const segs = Object.keys(ROUTES).filter((k) => k === d.id || k.startsWith(d.id + "-")).flatMap((k) => ROUTES[k].segs || []);
+        return `<div class="dm-legend"><b>מקרא הצבעים</b>${PIN_KINDS.filter(([k]) => ks.has(k)).map(([k, n]) => `<span data-k="${k}"><i class="k-${k}"></i>${n}</span>`).join("")}<span><i class="ln"></i>דרך הליכה</span>${segs.some((g) => g.m === "transit") ? '<span><i class="ln tr"></i>נסיעה</span>' : ""}</div>`;
+      })()}
       <div class="dm-detail" hidden></div>
       <ol class="dm-list">${on.map((x) => `<li><button type="button" class="dm-stop k-${esc(x.kind || "")}${notes[x.id] ? " has-note" : ""}" data-stop="${x.id}"><b>${x.n}</b><span class="dm-t">${ltr(x.t || "")}</span><span class="dm-l">${rich(x.label)}</span></button></li>`).join("")}</ol>
       ${off.length ? `<p class="hint">לא על המפה: ${off.map((x) => rich(x.label)).join(", ")}</p>` : ""}
@@ -400,7 +404,7 @@
   }
   function stopDetail(x) {
     return `<div class="dm-box" style="--c:${cityColor(dayById(x.day).city)}">
-      <div class="dm-head"><b class="dm-n">${x.n}</b><div><span class="dm-t">${ltr(x.t || "")}</span><h4>${rich(x.label)}</h4></div>
+      <div class="dm-head"><b class="dm-n k-${esc(x.kind || "sight")}">${x.n}</b><div><span class="dm-t">${ltr(x.t || "")}</span><h4>${rich(x.label)}</h4></div>
         <button type="button" class="dm-x" data-close aria-label="סגירה">✕</button></div>
       ${x.note ? pts([x.note], "s") : ""}
       <div class="links">${pin(x.map)}${web(x.site)}</div>
@@ -461,8 +465,11 @@
       const markers = {}, byPlace = {};
       on.forEach((x) => (byPlace[x.map] = byPlace[x.map] || []).push(x));
       Object.values(byPlace).forEach((g) => {
-        const lbl = g.map((x) => x.n).join("·"), w = Math.max(28, 10 + lbl.length * 8);
-        const m = LF.marker(G[g[0].map], { icon: LF.divIcon({ className: "dm-pin k-" + (g[0].kind || "sight"), html: `<span style="width:${w}px">${lbl}</span>`, iconSize: [w, 28], iconAnchor: [w / 2, 14] }), title: g.map((x) => x.label).join(" / ") });
+        const lbl = g.map((x) => x.n).join("·"), kd = (x) => x.kind || "sight";
+        // Several stops at one place: when their colours differ, each number keeps its own colour inside the pin
+        const mixed = g.some((x) => kd(x) !== kd(g[0])), w = mixed ? 4 + g.length * 24 : Math.max(28, 10 + lbl.length * 8);
+        const inner = mixed ? g.map((x) => `<i class="k-${kd(x)}">${x.n}</i>`).join("") : lbl;
+        const m = LF.marker(G[g[0].map], { icon: LF.divIcon({ className: "dm-pin k-" + (g[0].kind || "sight"), html: `<span${mixed ? ' class="mixed"' : ""} style="width:${w}px">${inner}</span>`, iconSize: [w, 28], iconAnchor: [w / 2, 14] }), title: g.map((x) => x.label).join(" / ") });
         let k = 0;
         m.on("click", () => { openStop(box, g[k % g.length].id); k++; });
         m.addTo(map); g.forEach((x) => (markers[x.id] = m));
@@ -481,7 +488,7 @@
     box.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.zoom === String(k)));
     // The list and the colour key below show only this town's stops
     const all = stopsOnMap(STOPS[box.dataset.day] || []), mine = z ? all.filter((x) => x.map.includes(z.has)) : all;
-    const ids = new Set(mine.map((x) => x.id)), kinds = new Set(mine.map((x) => x.kind));
+    const ids = new Set(mine.map((x) => x.id)), kinds = new Set(mine.map((x) => x.kind || "sight"));
     box.querySelectorAll(".dm-list [data-stop]").forEach((b) => { b.closest("li").hidden = !ids.has(b.dataset.stop); b.classList.remove("on"); });
     box.querySelectorAll(".dm-legend [data-k]").forEach((s) => { s.hidden = !kinds.has(s.dataset.k); });
     box.querySelector(".dm-detail").hidden = true;
