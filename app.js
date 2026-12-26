@@ -390,6 +390,7 @@
       <h3>🗺️ המסלול של היום</h3>
       <p class="hint">${ROUTES[d.id] && ROUTES[d.id].city ? `הנקודות ${d.area ? esc(d.area) : "ב" + esc(C[ROUTES[d.id].city].name)}. ` : ""}הקו הוא דרך הליכה משוערת בין הנקודות לפי הסדר${Object.keys(ROUTES).some((k) => (k === d.id || k.startsWith(d.id + "-")) && ROUTES[k].segs && ROUTES[k].segs.some((g) => g.m === "transit")) ? "; קו כחול מקווקו = נסיעה ברכבת, במטרו או ב-RER" : ""}. לוחצים על מספר כדי לראות פרטים ולהוסיף הערה.</p>
       <p class="hint touch-hint">מזיזים ומגדילים את המפה בשתי אצבעות.</p>
+      ${d.zooms ? `<div class="dm-zooms" role="group" aria-label="תצוגת המפה">${d.zooms.map((z, i) => `<button type="button" data-zoom="${i}" aria-pressed="false">${esc(z.name)}${en(z.name)}</button>`).join("")}<button type="button" data-zoom="all" aria-pressed="true">כל המסלול</button></div>` : ""}
       <div class="dm-map" id="map-${d.id}"></div>
       ${(() => { const seen = new Set(), ks = new Set(); on.forEach((x) => { if (!seen.has(x.map)) { seen.add(x.map); ks.add(x.kind); } }); const L = PIN_KINDS.filter(([k]) => ks.has(k)); return L.length > 1 ? `<div class="dm-legend">${L.map(([k, n]) => `<span><i class="k-${k}"></i>${n}</span>`).join("")}</div>` : ""; })()}
       <div class="dm-detail" hidden></div>
@@ -470,8 +471,17 @@
       const bounds = LF.latLngBounds(pts.length ? pts : on.map((x) => G[x.map]));
       const fit = () => { map.invalidateSize(); if (pts.length > 1) map.fitBounds(bounds, { padding: [20, 20], maxZoom: 17 }); else map.setView(bounds.getCenter(), 16); };
       fit(); setTimeout(fit, 250);
-      MAPS[id] = { map, markers };
+      MAPS[id] = { map, markers, fit };
     });
+  }
+  // Days with several towns: buttons that bring the map close to one town
+  function zoomMap(box, k) {
+    const mm = MAPS[box.dataset.day], z = (dayById(box.dataset.day).zooms || [])[k];
+    if (!mm) return;
+    box.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.zoom === String(k)));
+    if (!z) return mm.fit();
+    const p = stopsOnMap(STOPS[box.dataset.day] || []).filter((x) => x.map.includes(z.has)).map((x) => G[x.map]);
+    if (p.length) mm.map.fitBounds(window.L.latLngBounds(p), { padding: [34, 34], maxZoom: 17, animate: false });
   }
   const CITY_C = { strasbourg: [48.5839, 7.7455], colmar: [48.0794, 7.3585], paris: [48.8566, 2.3522] };
   const near = (p, c) => Math.hypot(p[0] - CITY_C[c][0], p[1] - CITY_C[c][1]) < 0.25;
@@ -645,7 +655,7 @@
             prow[k] = Object.assign({}, prow[k], { _chooser: dinnerPicker(d) });
           }
           const w = withMeals(prow, d, from, i === d.parts.length - 1 ? "99:99" : to, S);
-          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` +
+          return `<li class="part"><div class="part-t">${esc(p.name)}: ${esc(p.title)} ${ltr(p.range)}</div>${p.zoom != null ? `<button type="button" class="part-map" data-partmap="${p.zoom}">🗺️ מפה של ${esc(d.zooms[p.zoom].name)}</button>` : ""}${routeLink(w.pts, "מסלול הליכה לחלק הזה")}</li>` +
             w.html;
         }).join("");
       } else {
@@ -1103,6 +1113,9 @@
     }
     const gt = e.target.closest("[data-goto]");
     if (gt) { const i = gt.dataset.goto.indexOf("|"); goTo = [gt.dataset.goto.slice(0, i), gt.dataset.goto.slice(i + 1)]; }
+    const zb = e.target.closest("[data-zoom]"); if (zb) { zoomMap(zb.closest(".daymap"), zb.dataset.zoom); return; }
+    const pm = e.target.closest("[data-partmap]");
+    if (pm) { const bx = pm.closest(".day").querySelector(".daymap"); zoomMap(bx, pm.dataset.partmap); bx.querySelector(".dm-zooms").scrollIntoView({ block: "start" }); return; }
     const jp = e.target.closest("[data-jump]");
     if (jp) {
       e.preventDefault();

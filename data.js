@@ -277,6 +277,7 @@ window.TRIP = {
     },
     {
       id: "d26", n: "26", date: "26.12", weekday: "שבת", city: "colmar", city2: "paris", live: true, area: "בטורקהיים, במונסטר ובקולמר",
+      zooms: [{ name: "טורקהיים", has: "Turckheim" }, { name: "מונסטר", has: "68140" }, { name: "קולמר", has: "Colmar" }],
       title: "טורקהיים (Turckheim), מונסטר (Munster) ורכבת ערב לפריז",
       note: "צ'ק-אאוט בבוקר, המזוודות נשארות במלון בקולמר. רכבת מקומית לטורקהיים, ממנה למונסטר, וחזרה לקולמר ב-16:53. TGV לפריז ב-19:44, הגעה ב-22:13.",
       facts: ["🚆 קולמר 09:34 ← טורקהיים 09:43", "🚆 טורקהיים 11:44 ← מונסטר 11:57", "🚆 מונסטר 16:28 ← קולמר 16:53", "🎄 שוק טורקהיים 10:00–20:00", "🎄 שוק מונסטר 14:00–19:00", "🚄 TGV לפריז 19:44", "🌫️ טורקהיים בבוקר: ערפל, 5 עד 8 מעלות", "🌤️ מונסטר בצהריים: 8 עד 11 מעלות, יבש"],
@@ -299,7 +300,7 @@ window.TRIP = {
           { site: "https://grand-hotel-bristol.com/fr/", map: "Grand Hôtel Bristol, 7 Place de la Gare, Colmar", t: "08:45", end: "09:10", kind: "stay", status: "plan", dur: "25 דק'", what: "צ'ק-אאוט והשארת המזוודות במלון", note: "לומר בקבלה שחוזרים לקחת אותן בסביבות 19:00.", img: "hotel-bristol" },
           { map: "Gare de Colmar", stopKind: "transport", t: "09:34", end: "09:43", kind: "transport", status: "plan", dur: "9 דק'", walk: "2 דק' מהמלון", what: "רכבת TER קולמר ← טורקהיים", leg: "ct", note: "קו Colmar–Munster–Metzeral. לקנות כרטיסים מראש ב-SNCF Connect או במכונה בתחנה, ולהיות ברציף ב-09:25.", site: "https://www.sncf-connect.com/", img: "colmar-gare" }
         ] },
-        { name: "חלק ב'", range: "09:43–11:57", title: "טורקהיים", rows: [
+        { name: "חלק ב'", range: "09:43–11:57", title: "טורקהיים", zoom: 0, rows: [
           { map: "Porte de France, Turckheim", t: "09:45", end: "10:00", kind: "photo", status: "plan", pri: "חובה", dur: "15 דק'", walk: "2 דק' מהתחנה", what: "Porte de France ו-Place Turenne", place: "השער הצרפתי, הכניסה לעיירה המוקפת חומה, מהמאה ה-14",
             notesTitle: "מה עושים", notes: ["נכנסים לעיר דרך השער", "Corps de Garde, בית המשמר, והמזרקה שלידו", "בתי העץ הצבעוניים סביב הכיכר, לפני שהשוק נפתח"], hours: "אזור פתוח, בלי שעות", img: "turckheim-porte" },
           { site: "https://www.turckheim.fr/noel-a-turckheim/", map: "Hôtel de Ville, Turckheim", t: "10:00", end: "10:30", kind: "market", status: "plan", pri: "חובה", dur: "30 דק'", walk: "2 דק'", what: "Marché des Lutins – שוק הגמדים", place: "Place de l'Hôtel de Ville",
@@ -312,7 +313,7 @@ window.TRIP = {
           { t: "11:25", end: "11:40", kind: "walk", status: "plan", dur: "15 דק'", what: "חזרה לתחנת הרכבת של טורקהיים", note: "לא לאחר: הרכבת הבאה למונסטר היא רק ב-13:44." },
           { map: "Gare de Turckheim", stopKind: "transport", t: "11:44", end: "11:57", kind: "transport", status: "plan", dur: "13 דק'", what: "רכבת TER טורקהיים ← מונסטר", leg: "tm", site: "https://www.sncf-connect.com/", img: "turckheim-gare" }
         ] },
-        { name: "חלק ג'", range: "11:57–16:53", title: "מונסטר", rows: [
+        { name: "חלק ג'", range: "11:57–16:53", title: "מונסטר", zoom: 1, rows: [
           { t: "11:57", end: "12:10", kind: "walk", status: "plan", dur: "כ-10 דק'", what: "הליכה מהתחנה ל-Place du Marché" },
           { site: "https://www.munster.alsace/visiter-munster-et-sa-vallee/decouvrir-la-ville/", map: "Abbaye Saint-Grégoire, 68140 Munster", t: "13:25", end: "13:45", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "2 דק'", what: "שרידי מנזר Saint-Grégoire", note: "המנזר נוסד ב-660, וסביבו צמחה העיר.", hours: "פתוח 24 שעות לפי Google Maps", img: "munster-abbaye" },
           { map: "Église Saint-Léger, 68140 Munster", t: "13:45", end: "14:00", kind: "sight", status: "plan", dur: "15 דק'", walk: "3 דק'", what: "Église Saint-Léger והרחובות סביבה", note: "בדרך להסתכל על הגגות: לפי אתר העירייה חסידות מקננות במרכז העיר.", unverified: "שהכנסייה פתוחה לביקור, ושרואים חסידות בחורף", img: "munster-leger" },
