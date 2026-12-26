@@ -771,6 +771,134 @@
           </div></article>`).join("")}</div>`;
   }
 
+  /* ---------- Moving the marks to another device ----------
+     Everything is saved per browser, so the marks travel inside a link (after the #, which is never sent to a server).
+     The receiving side only adds: nothing that is already marked there is removed. */
+  const XF = ["live", "todos", "taste", "foods", "dishes"]; // plain "name: marked" lists
+  const XF_BAD = ["__proto__", "constructor", "prototype"];
+  const b64 = (u8) => { let s = ""; u8.forEach((x) => (s += String.fromCharCode(x))); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0));
+  const pipe = async (u8, T2) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(T2)).arrayBuffer());
+  async function xferLink(withNotes) {
+    const o = {};
+    XF.forEach((k) => { const v = store.get(k), y = {}; Object.keys(v).forEach((i) => { if (v[i]) y[i] = v[i]; }); if (Object.keys(y).length) o[k] = y; });
+    const dn = store.get("dinner"); if (Object.keys(dn).length) o.dinner = dn;
+    const te = store.get("todoEdit"); if (Object.keys(te).length) o.todoEdit = te;
+    if (withNotes) { const n = store.get("notes"); if (Object.keys(n).length) o.notes = n; }
+    const raw = new TextEncoder().encode(JSON.stringify(o));
+    let code;
+    try { code = "z" + b64(await pipe(raw, new CompressionStream("deflate-raw"))); } catch { code = "j" + b64(raw); }
+    return { url: location.origin + location.pathname + "#import=" + code, empty: !Object.keys(o).length, sum: xferSum(o) };
+  }
+  // Only known lists with short text values are accepted from a link
+  function xferClean(o) {
+    const map = (v, max) => { const y = {}; if (v && typeof v === "object" && !Array.isArray(v)) Object.keys(v).slice(0, 500).forEach((k) => { const x = v[k]; if (!XF_BAD.includes(k) && k.length < 300 && (x === true || x === 1 || (typeof x === "string" && x && x.length <= max))) y[k] = x; }); return y; };
+    const r = {}; if (!o || typeof o !== "object") return r;
+    XF.concat("dinner").forEach((k) => { const y = map(o[k], 20); if (Object.keys(y).length) r[k] = y; });
+    const n = map(o.notes, 4000); if (Object.keys(n).length) r.notes = n;
+    const e = o.todoEdit;
+    if (e && typeof e === "object") {
+      const t = { text: map(e.text, 1000), due: map(e.due, 20), del: map(e.del, 20), order: Array.isArray(e.order) ? e.order.filter((x) => typeof x === "string" && x.length < 60).slice(0, 200) : [] };
+      if (t.order.length || ["text", "due", "del"].some((k) => Object.keys(t[k]).length)) r.todoEdit = t;
+    }
+    return r;
+  }
+  async function xferRead(text) {
+    const m = /#import=([zj])([\w-]+)/.exec(text || ""); if (!m || m[2].length > 60000) return null;
+    try {
+      let u = unb64(m[2]); if (m[1] === "z") u = await pipe(u, new DecompressionStream("deflate-raw"));
+      const r = xferClean(JSON.parse(new TextDecoder().decode(u)));
+      return Object.keys(r).length ? r : null;
+    } catch { return null; }
+  }
+  function xferSum(o) {
+    const n = (k) => Object.keys(o[k] || {}).length, s = [];
+    if (n("live")) s.push(n("live") === 1 ? "פעילות אחת שסומנה" : `${n("live")} פעילויות שסומנו`);
+    if (n("todos")) s.push(n("todos") === 1 ? "משימה אחת שהושלמה" : `${n("todos")} משימות שהושלמו`);
+    const f = n("taste") + n("foods") + n("dishes"); if (f) s.push(f === 1 ? "מאכל אחד שטעמתם" : `${f} מאכלים שטעמתם`);
+    if (n("dinner")) s.push("בחירת ארוחות הערב");
+    if (o.todoEdit) s.push("שינויים ברשימת המשימות");
+    if (n("notes")) s.push(n("notes") === 1 ? "הערה אחת" : `${n("notes")} הערות`);
+    return s;
+  }
+  function xferApply(o) {
+    XF.concat("dinner").forEach((k) => { if (o[k]) store.set(k, Object.assign(store.get(k), o[k])); });
+    if (o.notes) store.set("notes", Object.assign({}, o.notes, store.get("notes"))); // a note already here wins
+    if (o.todoEdit) {
+      const me = Object.assign({ order: [], text: {}, due: {}, del: {} }, store.get("todoEdit"));
+      ["text", "due", "del"].forEach((k) => Object.assign(me[k], o.todoEdit[k]));
+      if (o.todoEdit.order.length) me.order = o.todoEdit.order;
+      store.set("todoEdit", me);
+    }
+    // Check that this browser really keeps it (private browsing may not)
+    return Object.keys(o).every((k) => Object.keys(store.get(k)).length);
+  }
+  const xferCard = () => `<section class="card xfer"><h3>🔄 העברת הסימונים</h3>
+    <p class="hint">הסימונים נשמרים רק במכשיר הזה. אפשר לשלוח אותם בקישור לטלפון או למחשב אחר.</p>
+    <button type="button" class="btn" data-xfer>להעביר או לקבל סימונים</button></section>`;
+  function xferDlg(html) {
+    let dlg = $("xfer");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "xfer"; dlg.setAttribute("aria-labelledby", "xfer-h"); document.body.append(dlg);
+      dlg.addEventListener("click", xferClick);
+      dlg.addEventListener("change", (e) => { if (e.target.matches("[data-xf-notes]")) xferFill(dlg); });
+      dlg.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    }
+    dlg.innerHTML = `<div class="tr-top"><h2 id="xfer-h">🔄 העברת הסימונים</h2><button type="button" data-xf-x aria-label="סגירה">✕</button></div><div class="tr-body">${html}</div>`;
+    if (!dlg.open) dlg.showModal();
+    document.documentElement.style.overflow = "hidden";
+    return dlg;
+  }
+  function openXfer() {
+    const dlg = xferDlg(`<h3>1. לשלוח מהמכשיר הזה</h3><p class="xf-sum"></p>
+      ${Object.keys(store.get("notes")).length ? '<label class="chk"><input type="checkbox" data-xf-notes> לצרף גם את ההערות שכתבתי</label>' : ""}
+      <div class="xf-btns"><button type="button" class="btn" data-xf-share hidden>📤 שליחה</button><button type="button" class="btn" data-xf-copy hidden>📋 העתקת הקישור</button></div>
+      <h3>2. לקבל במכשיר הזה</h3>
+      <p>קיבלתם קישור? לוחצים עליו, או מדביקים אותו כאן. אם פותחים את האתר מהאייקון במסך הבית, צריך להדביק כאן.</p>
+      <label for="xf-in">הקישור שקיבלתי</label><textarea id="xf-in" rows="3" dir="ltr" autocomplete="off"></textarea>
+      <button type="button" class="btn" data-xf-paste>הוספת הסימונים</button>
+      <p class="xf-msg" role="status"></p>`);
+    xferFill(dlg);
+  }
+  let xfUrl = "";
+  async function xferFill(dlg) {
+    const nb = dlg.querySelector("[data-xf-notes]"), r = await xferLink(!!(nb && nb.checked));
+    xfUrl = r.url;
+    dlg.querySelector(".xf-sum").textContent = r.empty ? "עוד אין כאן סימונים לשלוח." : "בקישור: " + r.sum.join(", ") + ".";
+    dlg.querySelector("[data-xf-share]").hidden = r.empty || !navigator.share;
+    dlg.querySelector("[data-xf-copy]").hidden = r.empty;
+  }
+  function xferAsk(o) {
+    const dlg = xferDlg(`<h3>להוסיף את הסימונים למכשיר הזה?</h3><p>${esc(xferSum(o).join(", "))}.</p>
+      <p>מה שכבר סימנתם כאן יישאר.</p>
+      <div class="xf-btns"><button type="button" class="btn" data-xf-yes>כן, להוסיף</button><button type="button" class="btn" data-xf-x>לא עכשיו</button></div><p class="xf-msg" role="status"></p>`);
+    dlg._data = o;
+  }
+  async function xferClick(e) {
+    const dlg = e.currentTarget, on = (s) => e.target.closest(s), msg = (t) => { const m = dlg.querySelector(".xf-msg"); if (m) m.textContent = t; };
+    if (e.target === dlg || on("[data-xf-x]")) return dlg.close();
+    if (on("[data-xf-share]")) { try { await navigator.share({ title: "הסימונים שלנו מהטיול", url: xfUrl }); } catch {} return; }
+    if (on("[data-xf-copy]")) {
+      const b = on("[data-xf-copy]"); let ok = false;
+      try { await navigator.clipboard.writeText(xfUrl); ok = true; } catch {
+        const t = document.createElement("textarea"); t.value = xfUrl; t.readOnly = true; dlg.append(t); t.select(); // inside the dialog: the rest of the page is inert
+        try { ok = document.execCommand("copy"); } catch {} t.remove();
+      }
+      b.textContent = ok ? "✓ הקישור הועתק" : "ההעתקה לא הצליחה"; return;
+    }
+    if (on("[data-xf-paste]")) { const o = await xferRead(dlg.querySelector("#xf-in").value); return o ? xferAsk(o) : msg("הקישור לא תקין. צריך להעתיק את כולו, כמו שנשלח."); }
+    if (on("[data-xf-yes]")) {
+      if (!xferApply(dlg._data)) return msg("הדפדפן הזה לא שומר נתונים. אולי זו גלישה פרטית.");
+      location.reload(); // all lists are read again from what was saved
+    }
+  }
+  async function xferFromHash() {
+    if (!location.hash.startsWith("#import=")) return;
+    const h = location.hash; history.replaceState(null, "", location.pathname + location.search + "#days");
+    const o = await xferRead(h);
+    if (o) xferAsk(o); else xferDlg("<h3>הקישור לא תקין</h3><p>אולי הוא נחתך בדרך. כדאי לבקש שישלחו אותו שוב.</p>");
+  }
+
   /* ---------- Views ---------- */
   function viewDays(sel) {
     const chips = `<div class="chips">
@@ -779,7 +907,7 @@
     </div>`;
     if (!sel) {
       return chips + `<p class="hint">לוחצים על יום כדי לראות את התכנון שלו בנפרד.</p>` +
-        T.days.map((d) => `<div id="all-${d.id}">${dayCard(d, { compact: true })}</div>`).join("") + todosCard();
+        T.days.map((d) => `<div id="all-${d.id}">${dayCard(d, { compact: true })}</div>`).join("") + todosCard() + xferCard();
     }
     const i = T.days.findIndex((d) => d.id === sel);
     const d = T.days[i];
@@ -789,7 +917,7 @@
       ${prev ? `<a class="btn" href="#days/${prev.id}">→ יום קודם: ${esc(prev.date)}</a>` : "<span></span>"}
       ${next ? `<a class="btn" href="#days/${next.id}">יום הבא: ${esc(next.date)} ←</a>` : "<span></span>"}
     </div>`;
-    return chips + pager + dayCard(d);
+    return chips + pager + dayCard(d) + xferCard();
   }
 
   function viewCity(key) {
@@ -1029,6 +1157,7 @@
     Object.keys(notes).forEach((id) => { const el = document.getElementById(id); if (el) showRowNote(el, notes[id]); });
   }
   window.addEventListener("hashchange", () => {
+    xferFromHash();
     render();
 
     // Start each view at its top, just under the sticky tabs
@@ -1047,6 +1176,7 @@
   });
   let goTo = null;
 
+  $("view").addEventListener("click", (e) => { if (e.target.closest("[data-xfer]")) openXfer(); });
   $("view").addEventListener("click", (e) => {
     const b = e.target.closest("[data-trans]"); if (!b) return;
     const [id, leg] = b.dataset.trans.split("|"); openTransport(dayById(id), leg);
@@ -1265,6 +1395,7 @@
   document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") delete e.target.dataset.bad; }, true);
   window.addEventListener("online", () => document.querySelectorAll("img[data-bad]").forEach(retry));
 
+  xferFromHash();
   render();
 
   // The map library loads on its own, so a slow connection does not hold back the page
