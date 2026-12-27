@@ -201,7 +201,7 @@
       st ? `<span class="tag st ${st[0]}">${st[1]}</span>` : "",
       r.kind === "transport" ? DONE_TAG : "",
       r.pri ? `<span class="tag ${priTag[r.pri] || ""}">${esc(r.pri)}</span>` : "",
-      r.mk ? `<span class="tag mk">🎄 שוק ${r.mk} מתוך 6</span>` : "",
+      r.mk ? `<span class="tag mk">🎄 שוק ${r.mk} מתוך ${d.city === "paris" ? 5 : 6}</span>` : "",
       r.extra ? `<span class="tag">🎠 אטרקציה, לא אחד מששת השווקים</span>` : "",
       r.night ? `<span class="tag night">🌙 ביקור בחושך</span>` : "",
       r.dur ? `<span class="tag">⏱️ ${esc(r.dur)}</span>` : "",
@@ -955,7 +955,7 @@
     const x = (T.mkSplit || {})[ck]; if (!x) return "";
     const total = x.days.reduce((a, d) => a + d.markets.length, 0);
     return `<section class="mksplit" style="--c:${cityColor(ck)}"><h3>${esc(x.title)}</h3><div class="mks-box">
-      ${x.days.map((d) => `<div class="mks-day"><div class="mks-h"><a href="#days/${d.day}"><b>${esc(d.label)}</b></a><span class="mks-n">${d.markets.length} שווקים</span></div>
+      ${x.days.map((d) => `<div class="mks-day"><div class="mks-h"><a href="#days/${d.day}"><b>${esc(d.label)}</b></a><span class="mks-n">${d.markets.length === 1 ? "שוק אחד" : d.markets.length + " שווקים"}</span></div>
         <ol>${d.markets.map((m) => `<li value="${m.n}"><span dir="ltr">${esc(m.name)}</span>${m.note ? ` <span class="mks-note">${rich(m.note)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}
       <div class="mks-total"><b>${total} שווקים בסך הכול</b>${x.note ? `<p>${rich(x.note)}</p>` : ""}</div></div></section>`;
   }
