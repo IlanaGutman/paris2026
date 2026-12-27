@@ -351,6 +351,8 @@
     } };
     rows.forEach((r) => {
       flush(r.t || "99:99");
+      // A metro/RER ride (or a ride back to the hotel) breaks the walk: null marks the gap
+      if ((r.kind === "transport" && !r.stopKind) || (r.kind === "stay" && /מטרו|RER|מונית|קו \d/.test(r.note || ""))) pts.push(null);
       const sk = r.stopKind || (r.show && r.kind === "sight" ? "show" : r.kind);
       const sid = r.map && sk !== "transport" || r.stopKind ? addStop(S, d, r.map, { t: r.t + (r.end ? "–" + r.end : ""), kind: sk, label: r.what, note: r.note, site: r.site }) : "";
       const aid = sid || rid();
@@ -360,7 +362,9 @@
       if (r.map && (sk !== "transport" || r.stopKind)) pts.push(r.map);
     });
     flush(null);
-    return { html: out, pts };
+    // Walking link: only the longest stretch that is really done on foot
+    const walks = pts.reduce((w, p) => { if (p) w[w.length - 1].push(p); else w.push([]); return w; }, [[]]);
+    return { html: out, pts: walks.reduce((b, w) => (w.length > b.length ? w : b), []) };
   }
 
   function restCard(r) {
