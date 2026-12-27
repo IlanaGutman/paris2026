@@ -376,10 +376,10 @@ window.TRIP = {
             { site: "https://resa.notredamedeparis.fr/en/", map: "Cathédrale Notre-Dame de Paris", t: "16:30", end: "16:50", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "יציאה מתחנת Cité", what: "קתדרלת נוטרדאם", place: "Parvis Notre-Dame",
               notesTitle: "מה עושים", notes: ["החזית והמגדלים אחרי השחזור", "כניסה חינם. אפשר לשריין חלון בחינם באתר או באפליקציה הרשמיים", "החלונות נפתחים בהדרגה, רק כמה שעות לפני הביקור. לבדוק מ-08:00 כל שעה, ובמיוחד סביב 12:30. אם כתוב Sold out, לבדוק שוב אחר כך", "אפשר להיכנס גם בלי שריון. לפי האתר הרשמי ממתינים בממוצע פחות מ-20 דק', אבל בחופשות זה יכול להיות ארוך יותר. אם ארוך: מבחוץ בלבד"],
               hours: "ראשון: 08:15–19:30 (Sortiraparis). מיסות ב-08:30, 10:00, 11:30 ו-18:00", unverified: "לוח מיוחד ל-27.12", img: "notredame" },
-            { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", t: "16:50", end: "17:35", kind: "market", mk: 2, status: "plan", pri: "חובה", dur: "45 דק'", walk: "5 דק'", what: "שוק נוטרדאם – היום האחרון", place: "Square René-Viviani",
-              notesTitle: "מה עושים", notes: ["⭐ היום האחרון של השוק השנה", "שוק אומנים קטן, רק תוצרת צרפתית: הכי טוב למתנות", "הקתדרלה מוארת מעבר לנהר"], hours: "27.12: 10:00–21:00 (נבדק ב-18.12)", night: true, img: "notredame" },
-            { site: "https://www.shakespeareandcompany.com/", map: "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", t: "17:35", end: "18:00", kind: "sight", status: "plan", dur: "25 דק'", walk: "3 דק'", what: "Shakespeare and Company", place: "37 Rue de la Bûcherie",
+            { site: "https://www.shakespeareandcompany.com/", map: "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", t: "16:55", end: "17:20", kind: "sight", status: "plan", dur: "25 דק'", walk: "6 דק'", what: "Shakespeare and Company", place: "37 Rue de la Bûcherie",
               notesTitle: "מה עושים", notes: ["חנות הספרים האנגלית המפורסמת", "📚 לבדוק אם יש: The Housemaid's Wedding", "📚 לבדוק אם יש: Water for Elephants", "הקפה הצמוד"], hours: "ראשון: חנות הספרים 12:00–19:00, הקפה 09:00–19:00 (האתר הרשמי). עלולה להיסגר מוקדם בערבי אירועים", img: "shakespeare" },
+            { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", t: "17:23", end: "18:00", kind: "market", mk: 2, status: "plan", pri: "חובה", dur: "37 דק'", walk: "3 דק'", what: "שוק נוטרדאם – היום האחרון", place: "Square René-Viviani",
+              notesTitle: "מה עושים", notes: ["⭐ היום האחרון של השוק השנה", "שוק אומנים קטן, רק תוצרת צרפתית: הכי טוב למתנות", "הקתדרלה מוארת מעבר לנהר"], hours: "27.12: 10:00–21:00 (נבדק ב-18.12)", night: true, img: "notredame" },
             { site: "https://www.paris.fr/evenements/venez-visiter-le-village-de-noel-sur-le-parvis-de-l-hotel-de-ville-127485", map: "Parvis de l'Hôtel de Ville, Paris", t: "18:10", end: "18:45", kind: "market", mk: 3, night: true, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "10 דק'", what: "כפר חג המולד ב-Hôtel de Ville", place: "הרחבה מול העירייה",
               notesTitle: "מה עושים", notes: ["הכפר ברחבה מול בניין העירייה", "הבניין המואר בחושך"], hours: "27.12: 11:00–21:00 (נבדק ב-18.12)", img: "hotel-de-ville" }
           ]
@@ -422,7 +422,7 @@ window.TRIP = {
         { name: "נסיעה ל-Invalides", mode: "transit", how: "מטרו 8 ישיר, כ-35 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Les Invalides, Paris"] },
         { name: "אחר הצהריים", km: 2.0, min: 26, stops: ["Les Invalides, Paris", "Pont Alexandre III, Paris", "Grand Palais, Paris", "Rond-Point des Champs-Élysées, Paris"] },
         { name: "מעבר לנוטרדאם", mode: "transit", how: "מטרו 1 ואז 4, כ-25 דק'", stops: ["Rond-Point des Champs-Élysées, Paris", "Cathédrale Notre-Dame de Paris"] },
-        { name: "נוטרדאם ו-Hôtel de Ville", km: 1.3, min: 17, stops: ["Cathédrale Notre-Dame de Paris", "Square René Viviani, Paris", "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", "Parvis de l'Hôtel de Ville, Paris"] },
+        { name: "נוטרדאם ו-Hôtel de Ville", km: 1.3, min: 17, stops: ["Cathédrale Notre-Dame de Paris", "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", "Square René Viviani, Paris", "Parvis de l'Hôtel de Ville, Paris"] },
         { name: "אפשרות א': שייט ו-Allard", km: 1.7, min: 22, opt: "A", stops: ["Parvis de l'Hôtel de Ville, Paris", "Vedettes du Pont Neuf, Square du Vert-Galant, Paris", "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris"] },
         { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 7 ואז 8", stops: ["Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
         { name: "אפשרות ב': Saint-Germain", km: 2.1, min: 28, opt: "B", stops: ["Parvis de l'Hôtel de Ville, Paris", "Église Saint-Germain-des-Prés, Paris", "Semilla, 54 Rue de Seine, 75006 Paris"] },
@@ -431,7 +431,7 @@ window.TRIP = {
       mkHint: "3 שווקים היום. שוק נוטרדאם פתוח היום בפעם האחרונה.",
       mkSum: [
         { mk: 1, name: "Champs-Élysées", place: "בין Concorde ל-Rond-Point", hours: "10:00–23:00", visits: ["15:20–16:05"], total: "45 דק'", what: "כמאתיים בקתות, חוזר אחרי עשר שנים" },
-        { mk: 2, name: "Notre-Dame", place: "Square René-Viviani", hours: "10:00–21:00", visits: ["16:50–17:35"], total: "45 דק'", what: "⭐ היום האחרון. אומנים ותוצרת צרפתית" },
+        { mk: 2, name: "Notre-Dame", place: "Square René-Viviani", hours: "10:00–21:00", visits: ["17:23–18:00"], total: "37 דק'", what: "⭐ היום האחרון. אומנים ותוצרת צרפתית" },
         { mk: 3, name: "Hôtel de Ville", place: "הרחבה מול העירייה", hours: "11:00–21:00", visits: ["18:10–18:45"], total: "35 דק'", what: "כפר חג המולד במרכז העיר" }
       ]
     },
