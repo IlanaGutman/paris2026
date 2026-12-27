@@ -334,7 +334,7 @@ window.TRIP = {
       id: "d27", n: "27", date: "27.12", weekday: "ראשון", city: "paris", live: true,
       title: "פריז – מונמארטר, Chez Janou, נוטרדאם ושווקי הכריסמס",
       note: "בוקר במונמארטר, צהריים ב-Chez Janou, ואחר כך Invalides, נוטרדאם ושלושה שווקי כריסמס.",
-      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "⛪ Sacré-Cœur ‏06:30–22:30", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 3 שווקים: Champs-Élysées, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00"],
+      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "⛪ Sacré-Cœur ‏06:30–22:30", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 3 שווקים: Champs-Élysées, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00", "✨ האייפל נוצץ 5 דקות בכל שעה עגולה"],
       alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לצאת מ-Sacré-Cœur עד 11:40. ארוחת הערב עוד לא הוזמנה.",
       parts: [
         {
@@ -342,9 +342,7 @@ window.TRIP = {
           rows: [
             { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:30", end: "09:30", kind: "stay", status: "plan", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
             { t: "09:30", end: "09:55", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו 12 ל-Abbesses", note: "כ-8–10 דק' הליכה ל-Notre-Dame-de-Lorette, ואז 3 תחנות בקו 12. Abbesses תחנה עמוקה: לעלות במעלית. אפשר גם ללכת כל הדרך: כ-23 דק' (1.7 ק\"מ), בעלייה בסוף.", unverified: "זמני הנסיעה הם הערכה. לבדוק ב-Google Maps", img: "step-station" },
-            { map: "La Maison Rose, 2 Rue de l'Abreuvoir, Paris", t: "10:05", end: "10:15", kind: "photo", status: "plan", dur: "10 דק'", walk: "כ-10 דק' מתחנת Abbesses", what: "La Maison Rose", place: "2 Rue de l'Abreuvoir",
-              notesTitle: "מה עושים", notes: ["הבית הוורוד המפורסם", "Rue de l'Abreuvoir, אחד הרחובות היפים במונמארטר"], photo: "מהפינה של Rue de l'Abreuvoir ו-Rue des Saules.", hours: "צילום מבחוץ בלבד", img: "maison-rose" },
-            { map: "Place du Tertre, Paris", t: "10:20", end: "10:45", kind: "sight", status: "plan", dur: "25 דק'", walk: "4 דק'", what: "Place du Tertre", place: "כיכר הציירים",
+            { map: "Place du Tertre, Paris", t: "10:10", end: "10:45", kind: "sight", status: "plan", dur: "35 דק'", walk: "כ-15 דק' מתחנת Abbesses, בעלייה", what: "Place du Tertre", place: "כיכר הציירים",
               notesTitle: "מה עושים", notes: ["הציירים וכני הציור בכיכר", "בתי הקפה מסביב"], hours: "כיכר פתוחה", unverified: "האם הציירים כבר שם בבוקר בדצמבר", img: "tertre" },
             { site: "https://www.sacre-coeur-montmartre.com/", map: "Basilique du Sacré-Cœur, Paris", t: "10:50", end: "11:40", kind: "sight", status: "plan", pri: "חובה", dur: "50 דק'", walk: "5 דק'", what: "Sacré-Cœur", place: "35 Rue du Chevalier de la Barre",
               notesTitle: "מה עושים", notes: ["הבזיליקה מבפנים, כניסה חופשית", "התצפית על פריז מהמדרגות", "המדרגות של Rue Foyatier ממש מתחת", "אין היום זמן לעלייה לכיפה, כי הצהריים הוזמנו ל-12:30"],
@@ -384,7 +382,7 @@ window.TRIP = {
               notesTitle: "מה עושים", notes: ["הכפר ברחבה מול בניין העירייה", "הבניין המואר בחושך"], hours: "27.12: 11:00–21:00 (נבדק ב-18.12)", img: "hotel-de-ville" }
           ]
         },
-        { name: "חלק ד'", range: "18:45–22:30", title: "ערב: שייט או Saint-Germain (לבחור אפשרות)", dinner: true, rows: [] }
+        { name: "חלק ד'", range: "18:45–22:40", title: "ערב: שייט או Saint-Germain (לבחור אפשרות), ואייפל נוצץ", dinner: true, rows: [] }
       ],
       dinner: {
         def: "B",
@@ -392,18 +390,21 @@ window.TRIP = {
           { id: "A", label: "א'", title: "שייט בסיין וארוחת ערב ב-Allard", where: "Vedettes du Pont Neuf ו-Allard, ‏41 Rue Saint-André-des-Arts", time: "19:15–22:00", img: "bateaux", status: "idea",
             desc: ["שייט של שעה עם הסבר, מקצה האי Île de la Cité", "יוצאים ממרכז העיר: ב-Bateaux Parisiens היציאה בדצמבר רק מרגלי המגדל", "אחרי השייט: ארוחת ערב צרפתית מסורתית ב-Allard"],
             pros: ["פריז המוארת מהמים", "סלון פנימי מחומם בסירה", "Allard פתוחה בראשון בערב לפי מישלן"],
-            cons: ["לוח היציאות בערב לא אומת", "ארוחה מאוחרת, ב-20:30", "צריך להזמין את Allard"],
+            cons: ["לוח היציאות בערב לא אומת", "ארוחה מאוחרת, ב-20:30", "הנצנוץ של האייפל רק ב-23:00, וחוזרים למלון ב-23:40", "צריך להזמין את Allard"],
             budget: "שייט: 15 € לאדם אונליין (17 € במחיר מלא) לפי האתר. ארוחה: €€€ לפי מישלן", unverified: "שעות השייט בערב 27.12 ופתיחת Allard באותו ערב",
             rows: [
               { site: "https://www.vedettesdupontneuf.com/", map: "Vedettes du Pont Neuf, Square du Vert-Galant, Paris", tel: "+33146339838", t: "19:15", end: "20:15", kind: "sight", status: "opt", dur: "שעה", walk: "14 דק' מ-Hôtel de Ville", what: "שייט בסיין עם Vedettes du Pont Neuf", place: "1 Square du Vert-Galant",
                 hours: "לפי Offi: כל יום 10:15–22:45, כל 30 דק', משתנה לפי עונה", unverified: "לוח היציאות לדצמבר לא נטען באתר הרשמי. לבדוק לפני", img: "bateaux" },
               { site: "https://www.restaurant-allard.fr/", map: "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", tel: "+33143264823", t: "20:30", end: "21:50", kind: "dinner", status: "idea", dur: "80 דק'", walk: "8 דק'", what: "ארוחת ערב ב-Allard", place: "41 Rue Saint-André-des-Arts",
                 hours: "ראשון בערב 19:00–22:00 (לפי מישלן)", note: "ביסטרו צרפתי מסורתי של קבוצת Ducasse, ברשימת מישלן. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "steakfrites" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Pont Neuf בקו 7 ל-Opéra, ואז קו 8 תחנה אחת ל-Richelieu–Drouot (כ-12 דק' נסיעה). או מונית.", unverified: "זמן הנסיעה לא אומת ב-RATP", img: "italiens" }
+              { t: "21:50", end: "22:35", kind: "transport", status: "plan", dur: "כ-45 דק'", what: "מטרו ל-Trocadéro", note: "מ-Odéon בקו 10 ל-La Motte-Picquet–Grenelle, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
+              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "22:35", end: "23:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
+                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-23:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "23:10", end: "23:40", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "קו 9 ישיר מ-Trocadéro ל-Richelieu–Drouot, ליד המלון (כיוון Mairie de Montreuil). או מונית.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
             ] },
           { id: "B", label: "ב'", title: "Saint-Germain-des-Prés וארוחת ערב ב-Semilla", where: "Semilla, ‏54 Rue de Seine", time: "19:45–21:15", img: "stgermain", status: "idea",
             desc: ["הליכה לגדה השמאלית", "כנסיית Saint-Germain-des-Prés, אחת העתיקות בפריז", "Café de Flore ו-Les Deux Magots, מבחוץ או למשקה חם", "ארוחת ערב ב-Semilla"],
-            pros: ["מתאים לתכנית המקורית: ארוחה ב-19:45", "Semilla פתוחה בראשון בערב 19:00–22:30 לפי מישלן", "חזרה פשוטה במטרו"],
+            pros: ["מתאים לתכנית המקורית: ארוחה ב-19:45", "Semilla פתוחה בראשון בערב 19:00–22:30 לפי מישלן", "מספיקים לנצנוץ של האייפל ב-22:00"],
             cons: ["הליכה של כ-23 דק' (1.7 ק\"מ) מ-Hôtel de Ville", "צריך להזמין"],
             budget: "€€€ לפי מישלן", unverified: "פתיחת Semilla ב-27.12",
             rows: [
@@ -411,22 +412,27 @@ window.TRIP = {
                 notesTitle: "מה עושים", notes: ["הכנסייה מבחוץ, או בפנים אם פתוחה", "Café de Flore ו-Les Deux Magots", "שוק חג המולד הקטן ליד הכנסייה: כעשרים בקתות, פתוח 11:00–21:00"], img: "stgermain" },
               { site: "https://www.semillaparis.com/", map: "Semilla, 54 Rue de Seine, 75006 Paris", tel: "+33143543450", t: "19:45", end: "21:15", kind: "dinner", status: "idea", dur: "90 דק'", walk: "5 דק'", what: "ארוחת ערב ב-Semilla", place: "54 Rue de Seine",
                 hours: "ראשון בערב 19:00–22:30 (לפי מישלן)", note: "ברשימת מישלן. מישלן מזכירים דג (Maigre) צלוי ברוטב Noilly Prat ומרק ארטישוק ירושלמי. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "stgermain" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:15", end: "21:45", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Saint-Germain-des-Prés בקו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 (כיוון Balard) שלוש תחנות ל-Richelieu–Drouot, כ-23 דק'.", unverified: "זמן הנסיעה מאתר מסלולים חיצוני. לבדוק ב-Google Maps", img: "italiens" }
+              { t: "21:15", end: "21:50", kind: "transport", status: "plan", dur: "כ-35 דק'", what: "מטרו ל-Trocadéro", note: "מ-Mabillon בקו 10 ל-La Motte-Picquet–Grenelle, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
+              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "21:50", end: "22:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
+                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-22:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:10", end: "22:40", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "קו 9 ישיר מ-Trocadéro ל-Richelieu–Drouot, ליד המלון (כיוון Mairie de Montreuil). או מונית.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
             ] }
         ]
       },
       routes: [
-        { name: "נסיעה למונמארטר", mode: "transit", how: "מטרו 12 ל-Abbesses, כ-25 דק'", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "La Maison Rose, 2 Rue de l'Abreuvoir, Paris"] },
-        { name: "מונמארטר", km: 0.6, min: 8, stops: ["La Maison Rose, 2 Rue de l'Abreuvoir, Paris", "Place du Tertre, Paris", "Basilique du Sacré-Cœur, Paris"] },
+        { name: "נסיעה למונמארטר", mode: "transit", how: "מטרו 12 ל-Abbesses, כ-25 דק'", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Place du Tertre, Paris"] },
+        { name: "מונמארטר", km: 0.3, min: 4, stops: ["Place du Tertre, Paris", "Basilique du Sacré-Cœur, Paris"] },
         { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 2, 4 ואז 8, כ-45 דק'", stops: ["Basilique du Sacré-Cœur, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
         { name: "נסיעה ל-Invalides", mode: "transit", how: "מטרו 8 ישיר, כ-35 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Les Invalides, Paris"] },
         { name: "אחר הצהריים", km: 2.0, min: 26, stops: ["Les Invalides, Paris", "Pont Alexandre III, Paris", "Grand Palais, Paris", "Rond-Point des Champs-Élysées, Paris"] },
         { name: "מעבר לנוטרדאם", mode: "transit", how: "מטרו 1 ואז 4, כ-25 דק'", stops: ["Rond-Point des Champs-Élysées, Paris", "Cathédrale Notre-Dame de Paris"] },
         { name: "נוטרדאם ו-Hôtel de Ville", km: 1.3, min: 17, stops: ["Cathédrale Notre-Dame de Paris", "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", "Square René Viviani, Paris", "Parvis de l'Hôtel de Ville, Paris"] },
         { name: "אפשרות א': שייט ו-Allard", km: 1.7, min: 22, opt: "A", stops: ["Parvis de l'Hôtel de Ville, Paris", "Vedettes du Pont Neuf, Square du Vert-Galant, Paris", "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris"] },
-        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 7 ואז 8", stops: ["Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
+        { name: "אפשרות א': לאייפל הנוצץ", mode: "transit", opt: "A", how: "מטרו 10 ואז 6", stops: ["Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", "Place du Trocadéro, Paris"] },
+        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
         { name: "אפשרות ב': Saint-Germain", km: 2.1, min: 28, opt: "B", stops: ["Parvis de l'Hôtel de Ville, Paris", "Église Saint-Germain-des-Prés, Paris", "Semilla, 54 Rue de Seine, 75006 Paris"] },
-        { name: "אפשרות ב': חזרה למלון", mode: "transit", opt: "B", how: "מטרו 4 ואז 8, כ-23 דק'", stops: ["Semilla, 54 Rue de Seine, 75006 Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] }
+        { name: "אפשרות ב': לאייפל הנוצץ", mode: "transit", opt: "B", how: "מטרו 10 ואז 6", stops: ["Semilla, 54 Rue de Seine, 75006 Paris", "Place du Trocadéro, Paris"] },
+        { name: "אפשרות ב': חזרה למלון", mode: "transit", opt: "B", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] }
       ],
       mkHint: "3 שווקים היום. שוק נוטרדאם פתוח היום בפעם האחרונה.",
       mkSum: [
@@ -444,7 +450,8 @@ window.TRIP = {
       // Not in the timetable: shown as a list under it
       ifTime: [
         { map: "Square Jehan-Rictus, Paris", kind: "photo", status: "opt", what: "Le Mur des Je t'aime", place: "Square Jehan-Rictus, Place des Abbesses", note: "הקיר עם \"אני אוהב אותך\" ביותר מ-250 שפות. ליד תחנת Abbesses (קו 12).", hours: "28.12 (שני): הגן פתוח 08:00–17:30 (paris.fr)", unverified: "בעמוד של paris.fr יש הודעה בלי תאריך שהקיר סגור מטעמי בטיחות. לבדוק במקום", img: "mur-jetaime" },
-        { map: "Moulin Rouge, Paris", kind: "photo", status: "opt", what: "Moulin Rouge מבחוץ", place: "82 Boulevard de Clichy", note: "הטחנה האדומה מבחוץ, ליד תחנת Blanche (קו 2).", img: "montmartre" }
+        { map: "Moulin Rouge, Paris", kind: "photo", status: "opt", what: "Moulin Rouge מבחוץ", place: "82 Boulevard de Clichy", note: "הטחנה האדומה מבחוץ, ליד תחנת Blanche (קו 2).", img: "montmartre" },
+        { map: "La Maison Rose, 2 Rue de l'Abreuvoir, Paris", kind: "photo", status: "opt", what: "La Maison Rose", place: "2 Rue de l'Abreuvoir", note: "הבית הוורוד המפורסם. כ-10 דק' הליכה מתחנת Abbesses (קו 12).", photo: "מהפינה של Rue de l'Abreuvoir ו-Rue des Saules.", hours: "המסעדה סגורה בימי שני (האתר הרשמי): צילום מבחוץ בלבד", img: "maison-rose" }
       ],
       parts: [
         {
