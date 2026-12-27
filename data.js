@@ -53,9 +53,8 @@ window.TRIP = {
     { id: "c26-dinner", day: "d26", text: "26.12 בערב: להתקשר ל-Le Mar's בקולמר, לוודא שהמטבח עובד ב-17:00 ולהזמין שולחן לשניים (טל' 03 69 45 03 89)", due: "26.12" },
     { id: "c26-ter", day: "d26", text: "26.12: לבדוק ב-SNCF Connect ולקנות כרטיסי TER: קולמר–טורקהיים 09:34, טורקהיים–מונסטר 11:44, מונסטר–קולמר 16:28", due: "26.12" },
     { id: "p27-nd", day: "d27", text: "לשריין כניסה חינם לנוטרדאם ל-27.12 ב-16:30, לשני אנשים, באתר או באפליקציה הרשמיים. החלונות נפתחים בהדרגה, רק כמה שעות לפני הביקור: לבדוק ב-27.12 מ-08:00 כל שעה, ובמיוחד סביב 12:30. לא חובה, אפשר להיכנס גם בלי שריון", due: "27.12" },
-    { id: "p27-ice", day: "d27", text: "לבחור אם להחליק על הקרח ב-Grand Palais. אחר הצהריים (14:00–19:00) 32 € לאדם, בערב (20:00–02:00) 39 €, כולל מחליקיים. כרטיסים רק באתר הרשמי, בלי החזר. חובה כפפות", due: "26.12" },
+    { id: "p27-ice", day: "d28", text: "לבחור אם להחליק על הקרח ב-Grand Palais ב-28.12. בבוקר (10:00–13:00) 27 € לאדם, כולל מחליקיים, במקום חלק מהזמן בשוק Champs-Élysées. כרטיסים רק באתר הרשמי, בלי החזר. חובה כפפות", due: "27.12" },
     { id: "p27-dinner", day: "d27", text: "להחליט על הערב של 27.12 (שייט ו-Allard, או Saint-Germain ו-Semilla) ולהזמין שולחן לשניים", due: "24.12" },
-    { id: "p28-eiffel", day: "d28", text: "אם רוצים לעלות למגדל אייפל ב-28.12: להזמין כרטיסים מראש באתר הרשמי (הביקור מתוכנן ל-09:50–11:50)", due: "27.12" },
     { id: "p28-lunch-sd", day: "d28", text: "28.12 בצהריים: לוודא ש-Bistro Saint-Dominique פתוח בשני ולהזמין שולחן לשניים ל-12:15 (טל' 01 45 55 80 42 או TheFork)", due: "27.12" },
     { id: "insurance", text: "ביטוח נסיעות" },
     { id: "clothes", text: "להכין בגדים חמים ונעליים עמידות למים: מעיל, שכבה תרמית, כפפות, כובע, צעיף, מטרייה" },
@@ -331,9 +330,9 @@ window.TRIP = {
     },
     {
       id: "d27", n: "27", date: "27.12", weekday: "ראשון", city: "paris", live: true,
-      title: "פריז – הלובר, Chez Janou, נוטרדאם ושווקי הכריסמס",
-      note: "בוקר בלובר (מבחוץ) וב-Tuileries, צהריים ב-Chez Janou, ואחר כך Invalides, נוטרדאם וארבעה שווקי כריסמס.",
-      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 4 שווקים: Tuileries, Champs-Élysées, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00", "✨ האייפל נוצץ 5 דקות בכל שעה עגולה"],
+      title: "פריז – הלובר, Chez Janou, מגדל אייפל ונוטרדאם",
+      note: "בוקר בלובר (מבחוץ) וב-Tuileries, צהריים ב-Chez Janou, ואחר כך מגדל אייפל, נוטרדאם ושלושה שווקי כריסמס.",
+      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 3 שווקים: Tuileries, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00"],
       alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לעלות על המטרו ב-Concorde עד 11:55. ארוחת הערב עוד לא הוזמנה.",
       parts: [
         {
@@ -353,38 +352,35 @@ window.TRIP = {
           ]
         },
         {
-          name: "חלק ב'", range: "12:30–16:05", title: "Chez Janou, Invalides, Pont Alexandre III ושוק Champs-Élysées",
+          name: "חלק ב'", range: "12:30–15:50", title: "Chez Janou, טרוקדרו, מגדל אייפל ו-Champ de Mars",
           rows: [
-            { t: "13:45", end: "14:20", kind: "transport", status: "plan", dur: "כ-35 דק'", what: "מטרו 8 מ-Chemin Vert ל-Invalides", note: "קו 8 ישיר, כיוון Balard.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
-            { site: "https://www.musee-armee.fr/", map: "Les Invalides, Paris", t: "14:20", end: "14:35", kind: "sight", status: "plan", pri: "גבוהה", dur: "15 דק'", walk: "יציאה מתחנת Invalides", what: "Les Invalides", place: "Esplanade des Invalides",
-              notesTitle: "מה עושים", notes: ["החזית של Hôtel des Invalides והכיפה המוזהבת", "הליכה ב-Esplanade לכיוון הסיין", "רשות: מוזיאון הצבא וקבר נפוליאון (בתשלום, דורש יותר זמן)"],
-              hours: "מוזיאון הצבא וקבר נפוליאון: כל יום 10:00–18:00, פתוח ב-27.12 (Paris je t'aime, Offi). כרטיס מלא 17 €", note: "בתכנית: מבחוץ.",
-              unverified: "מסמך של משרד ההגנה נותן 10:00–17:00; השעות לא אומתו באתר הרשמי", img: "invalides" },
-            { map: "Pont Alexandre III, Paris", t: "14:48", end: "14:58", kind: "photo", status: "plan", pri: "גבוהה", dur: "10 דק'", walk: "13 דק'", what: "Pont Alexandre III", place: "מעל הסיין",
-              notesTitle: "מה עושים", notes: ["הפנסים והפסלים המוזהבים", "התצפית על הסיין לשני הכיוונים"], photo: "מאמצע הגשר: מגדל אייפל מצד אחד, הכיפה של Invalides מהצד השני.", hours: "גשר פתוח", img: "pont-alexandre" },
-            { site: "https://legrandpalaisdeglace.fr/", map: "Grand Palais, Paris", t: "15:02", end: "15:10", kind: "sight", status: "plan", dur: "8 דק'", walk: "4 דק'", what: "Grand Palais", place: "Avenue Winston-Churchill",
-              notesTitle: "מה עושים", notes: ["חזית הזכוכית והפלדה מבחוץ", "בפנים יש משטח החלקה, Grand Palais de Glace. עוד לא החלטנו אם להחליק", "החלקה: 10:00–13:00 (27 €), 14:00–19:00 (32 €), 20:00–02:00 (39 €), כולל מחליקיים. כרטיסים רק באתר הרשמי, חובה כפפות"],
-              hours: "מבחוץ. ההחלקה פתוחה 12.12–6.1", img: "grand-palais" },
-            { site: "https://xmaschampselysees.com/", map: "Rond-Point des Champs-Élysées, Paris", t: "15:20", end: "16:05", kind: "market", mk: 2, status: "plan", pri: "חובה", dur: "45 דק'", walk: "10 דק'", what: "שוק Champs-Élysées", place: "בגנים שבתחתית השדרה, בין Concorde ל-Rond-Point",
-              notesTitle: "מה עושים", notes: ["חוזר השנה אחרי עשר שנים, כמאתיים בקתות", "נשנוש חם ויין חם", "אורות השדרה נדלקים ב-17:00, ואנחנו כבר בדרך לנוטרדאם"], hours: "27.12: 10:00–23:00 (נבדק ב-18.12)", img: "champs" }
+            { t: "13:45", end: "14:25", kind: "transport", status: "plan", dur: "כ-40 דק'", what: "מטרו ל-Trocadéro", note: "מ-Chemin Vert בקו 8 (כיוון Balard) ל-Richelieu–Drouot, ואז קו 9 (כיוון Pont de Sèvres) ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
+            { map: "Place du Trocadéro, Paris", t: "14:25", end: "14:45", kind: "photo", status: "plan", pri: "חובה", dur: "20 דק'", walk: "יציאה מתחנת Trocadéro", what: "Place du Trocadéro", place: "הרחבה של Palais de Chaillot",
+              notesTitle: "מה עושים", notes: ["התצפית הקלאסית על מגדל אייפל", "Palais de Chaillot והגנים שיורדים לסיין", "כפר החורף ומשטח ההחלקה בגנים, להצצה"],
+              photo: "מהרחבה העליונה, בין שני האגפים של Palais de Chaillot, מול המגדל.", hours: "אזור פתוח, בלי שעות", unverified: "תאריכי כפר החורף ומשטח ההחלקה שונים בין המקורות", img: "trocadero" },
+            { site: "https://www.toureiffel.paris/en", map: "Tour Eiffel, Paris", t: "15:02", end: "15:35", kind: "sight", status: "plan", pri: "חובה", dur: "33 דק'", walk: "כ-17 דק' (1.3 ק\"מ) דרך Pont d'Iéna", what: "מגדל אייפל", place: "Champ de Mars",
+              notesTitle: "מה עושים", notes: ["הליכה מתחת למגדל ובגנים מסביב", "מבחוץ בלבד: אין זמן לעלייה, כדי להגיע לנוטרדאם ב-16:30"],
+              hours: "27.12: 09:30–00:45 (שעות החופשה 18.12–2.1, לפי paris.fr)", img: "eiffel" },
+            { map: "Champ de Mars, Paris", t: "15:41", end: "15:50", kind: "photo", status: "plan", dur: "9 דק'", walk: "6 דק'", what: "Champ de Mars", place: "הגן שמתחת למגדל",
+              notesTitle: "מה עושים", notes: ["הליכה בגן הארוך", "תמונה של המגדל מהצד השני"], photo: "מאמצע הגן, עם הדשא והשבילים בחזית.", hours: "גן פתוח", img: "champ-de-mars" }
           ]
         },
         {
-          name: "חלק ג'", range: "16:05–18:45", title: "נוטרדאם, השוק האחרון ו-Hôtel de Ville",
+          name: "חלק ג'", range: "15:50–18:45", title: "נוטרדאם, השוק האחרון ו-Hôtel de Ville",
           rows: [
-            { t: "16:05", end: "16:30", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו לנוטרדאם", note: "מ-Franklin D. Roosevelt בקו 1 ל-Châtelet, ואז קו 4 ל-Cité (כ-17 דק' נסיעה). אפשר גם קו 1 ישיר ל-Hôtel de Ville ומשם ללכת.", unverified: "זמן הנסיעה מאתר מסלולים חיצוני. לבדוק ב-Google Maps ביום", img: "step-signs" },
-            { site: "https://resa.notredamedeparis.fr/en/", map: "Cathédrale Notre-Dame de Paris", t: "16:30", end: "16:50", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "יציאה מתחנת Cité", what: "קתדרלת נוטרדאם", place: "Parvis Notre-Dame",
+            { t: "15:50", end: "16:30", kind: "transport", status: "plan", dur: "כ-40 דק'", what: "RER C לנוטרדאם", note: "הליכה לתחנת Champ de Mars–Tour Eiffel, RER C ישיר ל-Saint-Michel–Notre-Dame, ומשם כמה דקות הליכה.", unverified: "זמן הנסיעה הוא הערכה, ולא נבדק אם ה-RER C פועל כרגיל היום. לבדוק ב-Google Maps", img: "step-rerb" },
+            { site: "https://resa.notredamedeparis.fr/en/", map: "Cathédrale Notre-Dame de Paris", t: "16:30", end: "16:50", kind: "sight", status: "plan", pri: "גבוהה", dur: "20 דק'", walk: "יציאה מתחנת Saint-Michel–Notre-Dame", what: "קתדרלת נוטרדאם", place: "Parvis Notre-Dame",
               notesTitle: "מה עושים", notes: ["החזית והמגדלים אחרי השחזור", "כניסה חינם. אפשר לשריין חלון בחינם באתר או באפליקציה הרשמיים", "החלונות נפתחים בהדרגה, רק כמה שעות לפני הביקור. לבדוק מ-08:00 כל שעה, ובמיוחד סביב 12:30. אם כתוב Sold out, לבדוק שוב אחר כך", "אפשר להיכנס גם בלי שריון. לפי האתר הרשמי ממתינים בממוצע פחות מ-20 דק', אבל בחופשות זה יכול להיות ארוך יותר. אם ארוך: מבחוץ בלבד"],
               hours: "ראשון: 08:15–19:30 (Sortiraparis). מיסות ב-08:30, 10:00, 11:30 ו-18:00", unverified: "לוח מיוחד ל-27.12", img: "notredame" },
             { site: "https://www.shakespeareandcompany.com/", map: "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", t: "16:55", end: "17:20", kind: "sight", status: "plan", dur: "25 דק'", walk: "6 דק'", what: "Shakespeare and Company", place: "37 Rue de la Bûcherie",
               notesTitle: "מה עושים", notes: ["חנות הספרים האנגלית המפורסמת", "📚 לבדוק אם יש: The Housemaid's Wedding", "📚 לבדוק אם יש: Water for Elephants", "הקפה הצמוד"], hours: "ראשון: חנות הספרים 12:00–19:00, הקפה 09:00–19:00 (האתר הרשמי). עלולה להיסגר מוקדם בערבי אירועים", img: "shakespeare" },
-            { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", t: "17:23", end: "18:00", kind: "market", mk: 3, status: "plan", pri: "חובה", dur: "37 דק'", walk: "3 דק'", what: "שוק נוטרדאם – היום האחרון", place: "Square René-Viviani",
+            { site: "https://www.marche-de-noel-paris-notre-dame.fr/", map: "Square René Viviani, Paris", t: "17:23", end: "18:00", kind: "market", mk: 2, status: "plan", pri: "חובה", dur: "37 דק'", walk: "3 דק'", what: "שוק נוטרדאם – היום האחרון", place: "Square René-Viviani",
               notesTitle: "מה עושים", notes: ["⭐ היום האחרון של השוק השנה", "שוק אומנים קטן, רק תוצרת צרפתית: הכי טוב למתנות", "הקתדרלה מוארת מעבר לנהר"], hours: "27.12: 10:00–21:00 (נבדק ב-18.12)", night: true, img: "notredame" },
-            { site: "https://www.paris.fr/evenements/venez-visiter-le-village-de-noel-sur-le-parvis-de-l-hotel-de-ville-127485", map: "Parvis de l'Hôtel de Ville, Paris", t: "18:10", end: "18:45", kind: "market", mk: 4, night: true, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "10 דק'", what: "כפר חג המולד ב-Hôtel de Ville", place: "הרחבה מול העירייה",
+            { site: "https://www.paris.fr/evenements/venez-visiter-le-village-de-noel-sur-le-parvis-de-l-hotel-de-ville-127485", map: "Parvis de l'Hôtel de Ville, Paris", t: "18:10", end: "18:45", kind: "market", mk: 3, night: true, status: "plan", pri: "גבוהה", dur: "35 דק'", walk: "10 דק'", what: "כפר חג המולד ב-Hôtel de Ville", place: "הרחבה מול העירייה",
               notesTitle: "מה עושים", notes: ["הכפר ברחבה מול בניין העירייה", "הבניין המואר בחושך"], hours: "27.12: 11:00–21:00 (נבדק ב-18.12)", img: "hotel-de-ville" }
           ]
         },
-        { name: "חלק ד'", range: "18:45–22:40", title: "ערב: שייט או Saint-Germain (לבחור אפשרות), ואייפל נוצץ", dinner: true, rows: [] }
+        { name: "חלק ד'", range: "18:45–22:30", title: "ערב: שייט או Saint-Germain (לבחור אפשרות)", dinner: true, rows: [] }
       ],
       dinner: {
         def: "B",
@@ -392,21 +388,18 @@ window.TRIP = {
           { id: "A", label: "א'", title: "שייט בסיין וארוחת ערב ב-Allard", where: "Vedettes du Pont Neuf ו-Allard, ‏41 Rue Saint-André-des-Arts", time: "19:15–22:00", img: "bateaux", status: "idea",
             desc: ["שייט של שעה עם הסבר, מקצה האי Île de la Cité", "יוצאים ממרכז העיר: ב-Bateaux Parisiens היציאה בדצמבר רק מרגלי המגדל", "אחרי השייט: ארוחת ערב צרפתית מסורתית ב-Allard"],
             pros: ["פריז המוארת מהמים", "סלון פנימי מחומם בסירה", "Allard פתוחה בראשון בערב לפי מישלן"],
-            cons: ["לוח היציאות בערב לא אומת", "ארוחה מאוחרת, ב-20:30", "הנצנוץ של האייפל רק ב-23:00, וחוזרים למלון ב-23:40", "צריך להזמין את Allard"],
+            cons: ["לוח היציאות בערב לא אומת", "ארוחה מאוחרת, ב-20:30", "צריך להזמין את Allard"],
             budget: "שייט: 15 € לאדם אונליין (17 € במחיר מלא) לפי האתר. ארוחה: €€€ לפי מישלן", unverified: "שעות השייט בערב 27.12 ופתיחת Allard באותו ערב",
             rows: [
               { site: "https://www.vedettesdupontneuf.com/", map: "Vedettes du Pont Neuf, Square du Vert-Galant, Paris", tel: "+33146339838", t: "19:15", end: "20:15", kind: "sight", status: "opt", dur: "שעה", walk: "14 דק' מ-Hôtel de Ville", what: "שייט בסיין עם Vedettes du Pont Neuf", place: "1 Square du Vert-Galant",
                 hours: "לפי Offi: כל יום 10:15–22:45, כל 30 דק', משתנה לפי עונה", unverified: "לוח היציאות לדצמבר לא נטען באתר הרשמי. לבדוק לפני", img: "bateaux" },
               { site: "https://www.restaurant-allard.fr/", map: "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", tel: "+33143264823", t: "20:30", end: "21:50", kind: "dinner", status: "idea", dur: "80 דק'", walk: "8 דק'", what: "ארוחת ערב ב-Allard", place: "41 Rue Saint-André-des-Arts",
                 hours: "ראשון בערב 19:00–22:00 (לפי מישלן)", note: "ביסטרו צרפתי מסורתי של קבוצת Ducasse, ברשימת מישלן. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "steakfrites" },
-              { t: "21:50", end: "22:35", kind: "transport", status: "plan", dur: "כ-45 דק'", what: "מטרו ל-Trocadéro", note: "מ-Odéon בקו 10 ל-La Motte-Picquet–Grenelle, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
-              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "22:35", end: "23:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
-                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-23:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "23:10", end: "23:40", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "קו 9 ישיר מ-Trocadéro ל-Richelieu–Drouot, ליד המלון (כיוון Mairie de Montreuil). או מונית.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:30", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Pont Neuf בקו 7 ל-Opéra, ואז קו 8 תחנה אחת ל-Richelieu–Drouot (כ-12 דק' נסיעה). או מונית.", unverified: "זמן הנסיעה לא אומת ב-RATP", img: "italiens" }
             ] },
           { id: "B", label: "ב'", title: "Saint-Germain-des-Prés וארוחת ערב ב-Semilla", where: "Semilla, ‏54 Rue de Seine", time: "19:45–21:15", img: "stgermain", status: "idea",
             desc: ["הליכה לגדה השמאלית", "כנסיית Saint-Germain-des-Prés, אחת העתיקות בפריז", "Café de Flore ו-Les Deux Magots, מבחוץ או למשקה חם", "ארוחת ערב ב-Semilla"],
-            pros: ["מתאים לתכנית המקורית: ארוחה ב-19:45", "Semilla פתוחה בראשון בערב 19:00–22:30 לפי מישלן", "מספיקים לנצנוץ של האייפל ב-22:00"],
+            pros: ["מתאים לתכנית המקורית: ארוחה ב-19:45", "Semilla פתוחה בראשון בערב 19:00–22:30 לפי מישלן", "חזרה פשוטה במטרו"],
             cons: ["הליכה של כ-23 דק' (1.7 ק\"מ) מ-Hôtel de Ville", "צריך להזמין"],
             budget: "€€€ לפי מישלן", unverified: "פתיחת Semilla ב-27.12",
             rows: [
@@ -414,41 +407,35 @@ window.TRIP = {
                 notesTitle: "מה עושים", notes: ["הכנסייה מבחוץ, או בפנים אם פתוחה", "Café de Flore ו-Les Deux Magots", "שוק חג המולד הקטן ליד הכנסייה: כעשרים בקתות, פתוח 11:00–21:00"], img: "stgermain" },
               { site: "https://www.semillaparis.com/", map: "Semilla, 54 Rue de Seine, 75006 Paris", tel: "+33143543450", t: "19:45", end: "21:15", kind: "dinner", status: "idea", dur: "90 דק'", walk: "5 דק'", what: "ארוחת ערב ב-Semilla", place: "54 Rue de Seine",
                 hours: "ראשון בערב 19:00–22:30 (לפי מישלן)", note: "ברשימת מישלן. מישלן מזכירים דג (Maigre) צלוי ברוטב Noilly Prat ומרק ארטישוק ירושלמי. לא הוזמן. לשאול: Est-ce que ce plat contient du porc ou des lardons ?", unverified: "פתיחה ב-27.12 לא אושרה מול המסעדה", img: "stgermain" },
-              { t: "21:15", end: "21:50", kind: "transport", status: "plan", dur: "כ-35 דק'", what: "מטרו ל-Trocadéro", note: "מ-Mabillon בקו 10 ל-La Motte-Picquet–Grenelle, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
-              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "21:50", end: "22:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
-                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-22:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:10", end: "22:40", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "קו 9 ישיר מ-Trocadéro ל-Richelieu–Drouot, ליד המלון (כיוון Mairie de Montreuil). או מונית.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:15", end: "21:45", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "מ-Saint-Germain-des-Prés בקו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 (כיוון Balard) שלוש תחנות ל-Richelieu–Drouot, כ-23 דק'.", unverified: "זמן הנסיעה מאתר מסלולים חיצוני. לבדוק ב-Google Maps", img: "italiens" }
             ] }
         ]
       },
       routes: [
         { name: "הלובר עד Concorde", km: 2.9, min: 39, stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Palais-Royal, Paris", "Pyramide du Louvre, Paris", "Jardin des Tuileries, Paris", "Place de la Concorde, Paris"] },
         { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 1 ישיר, כ-30 דק'", stops: ["Place de la Concorde, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
-        { name: "נסיעה ל-Invalides", mode: "transit", how: "מטרו 8 ישיר, כ-35 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Les Invalides, Paris"] },
-        { name: "אחר הצהריים", km: 2.0, min: 26, stops: ["Les Invalides, Paris", "Pont Alexandre III, Paris", "Grand Palais, Paris", "Rond-Point des Champs-Élysées, Paris"] },
-        { name: "מעבר לנוטרדאם", mode: "transit", how: "מטרו 1 ואז 4, כ-25 דק'", stops: ["Rond-Point des Champs-Élysées, Paris", "Cathédrale Notre-Dame de Paris"] },
+        { name: "נסיעה לאייפל", mode: "transit", how: "מטרו 8 ואז 9, כ-40 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Place du Trocadéro, Paris"] },
+        { name: "טרוקדרו ומגדל אייפל", km: 1.6, min: 22, stops: ["Place du Trocadéro, Paris", "Tour Eiffel, Paris", "Champ de Mars, Paris"] },
+        { name: "מעבר לנוטרדאם", mode: "transit", how: "RER C, כ-40 דק'", stops: ["Champ de Mars, Paris", "Cathédrale Notre-Dame de Paris"] },
         { name: "נוטרדאם ו-Hôtel de Ville", km: 1.3, min: 17, stops: ["Cathédrale Notre-Dame de Paris", "Shakespeare and Company, 37 Rue de la Bûcherie, Paris", "Square René Viviani, Paris", "Parvis de l'Hôtel de Ville, Paris"] },
         { name: "אפשרות א': שייט ו-Allard", km: 1.7, min: 22, opt: "A", stops: ["Parvis de l'Hôtel de Ville, Paris", "Vedettes du Pont Neuf, Square du Vert-Galant, Paris", "Allard, 41 Rue Saint-André-des-Arts, 75006 Paris"] },
-        { name: "אפשרות א': לאייפל הנוצץ", mode: "transit", opt: "A", how: "מטרו 10 ואז 6", stops: ["Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", "Place du Trocadéro, Paris"] },
-        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
+        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 7 ואז 8", stops: ["Allard, 41 Rue Saint-André-des-Arts, 75006 Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
         { name: "אפשרות ב': Saint-Germain", km: 2.1, min: 28, opt: "B", stops: ["Parvis de l'Hôtel de Ville, Paris", "Église Saint-Germain-des-Prés, Paris", "Semilla, 54 Rue de Seine, 75006 Paris"] },
-        { name: "אפשרות ב': לאייפל הנוצץ", mode: "transit", opt: "B", how: "מטרו 10 ואז 6", stops: ["Semilla, 54 Rue de Seine, 75006 Paris", "Place du Trocadéro, Paris"] },
-        { name: "אפשרות ב': חזרה למלון", mode: "transit", opt: "B", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] }
+        { name: "אפשרות ב': חזרה למלון", mode: "transit", opt: "B", how: "מטרו 4 ואז 8, כ-23 דק'", stops: ["Semilla, 54 Rue de Seine, 75006 Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] }
       ],
-      mkHint: "4 שווקים היום. שוק נוטרדאם פתוח היום בפעם האחרונה.",
+      mkHint: "3 שווקים היום. שוק נוטרדאם פתוח היום בפעם האחרונה.",
       mkSum: [
         { mk: 1, name: "Tuileries", place: "Jardin des Tuileries", hours: "11:00–23:45", visits: ["11:00–11:40"], total: "40 דק'", what: "95 בקתות, גלגל ענק ומשטח החלקה" },
-        { mk: 2, name: "Champs-Élysées", place: "בין Concorde ל-Rond-Point", hours: "10:00–23:00", visits: ["15:20–16:05"], total: "45 דק'", what: "כמאתיים בקתות, חוזר אחרי עשר שנים" },
-        { mk: 3, name: "Notre-Dame", place: "Square René-Viviani", hours: "10:00–21:00", visits: ["17:23–18:00"], total: "37 דק'", what: "⭐ היום האחרון. אומנים ותוצרת צרפתית" },
-        { mk: 4, name: "Hôtel de Ville", place: "הרחבה מול העירייה", hours: "11:00–21:00", visits: ["18:10–18:45"], total: "35 דק'", what: "כפר חג המולד במרכז העיר" }
+        { mk: 2, name: "Notre-Dame", place: "Square René-Viviani", hours: "10:00–21:00", visits: ["17:23–18:00"], total: "37 דק'", what: "⭐ היום האחרון. אומנים ותוצרת צרפתית" },
+        { mk: 3, name: "Hôtel de Ville", place: "הרחבה מול העירייה", hours: "11:00–21:00", visits: ["18:10–18:45"], total: "35 דק'", what: "כפר חג המולד במרכז העיר" }
       ]
     },
     {
       id: "d28", n: "28", date: "28.12", weekday: "שני", city: "paris", live: true,
-      title: "פריז – מגדל אייפל, מונמארטר ושוק La Défense",
-      note: "בוקר במגדל אייפל, צהריים לידו, אחר הצהריים במונמארטר וערב בשוק הגדול של La Défense.",
-      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🚇 מטרו 9 מ-Richelieu–Drouot", "🗼 מגדל אייפל 09:30–00:45", "⛪ Sacré-Cœur ‏06:30–22:30", "🎄 שוק אחד: La Défense, עד 21:00"],
-      alert: "עוד לא הוזמנו כרטיסים למגדל אייפל ולא ארוחת צהריים.",
+      title: "פריז – Champs-Élysées, מונמארטר, La Défense ואייפל נוצץ",
+      note: "בוקר בשוק Champs-Élysées וב-Invalides, אחר הצהריים במונמארטר, שוק La Défense, ובערב האייפל נוצץ.",
+      facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🚇 מטרו 9 מ-Richelieu–Drouot", "✨ האייפל נוצץ ב-20:00, 5 דקות", "⛪ Sacré-Cœur ‏06:30–22:30", "🎄 2 שווקים: Champs-Élysées ו-La Défense"],
+      alert: "ארוחת הצהריים עוד לא הוזמנה.",
       // Not in the timetable: shown as a list under it
       ifTimeTitle: "מונמארטר",
       ifTime: [
@@ -457,19 +444,21 @@ window.TRIP = {
       ],
       parts: [
         {
-          name: "חלק א'", range: "08:35–12:10", title: "טרוקדרו, מגדל אייפל ו-Champ de Mars",
+          name: "חלק א'", range: "09:30–12:10", title: "שוק Champs-Élysées, Grand Palais, Pont Alexandre III ו-Invalides",
           rows: [
-            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "08:35", end: "08:40", kind: "stay", status: "plan", dur: "5 דק'", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
-            { t: "08:40", end: "09:00", kind: "transport", status: "plan", dur: "כ-20 דק'", what: "מטרו 9 מ-Richelieu–Drouot ל-Trocadéro", note: "התחנה Richelieu–Drouot ליד המלון. קו 9 ישיר, כיוון Pont de Sèvres, 9 תחנות, כ-15 דק' נסיעה. כרטיס Métro-Train-RER (‏2.55 € ב-2026).", unverified: "זמן הנסיעה מאתר מסלולים חיצוני (אתר RATP לא היה נגיש לבדיקה). לבדוק ב-Google Maps ביום", img: "step-station" },
-            { map: "Place du Trocadéro, Paris", t: "09:00", end: "09:35", kind: "photo", status: "plan", pri: "חובה", dur: "35 דק'", walk: "יציאה מתחנת Trocadéro", what: "Place du Trocadéro", place: "הרחבה של Palais de Chaillot",
-              notesTitle: "מה עושים", notes: ["התצפית הקלאסית על מגדל אייפל", "Palais de Chaillot והגנים שיורדים לסיין", "בבוקר עוד שקט: כפר החורף ומשטח ההחלקה בגנים נפתחים רק ב-10:00"],
-              photo: "מהרחבה העליונה, בין שני האגפים של Palais de Chaillot, מול המגדל.", hours: "אזור פתוח, בלי שעות", unverified: "תאריכי כפר החורף ומשטח ההחלקה שונים בין המקורות", img: "trocadero" },
-            { site: "https://ticket.toureiffel.paris/en", map: "Tour Eiffel, Paris", t: "09:50", end: "11:50", kind: "sight", status: "plan", pri: "חובה", dur: "שעתיים", walk: "כ-17 דק' (1.3 ק\"מ) דרך Pont d'Iéna", what: "מגדל אייפל", place: "Champ de Mars",
-              notesTitle: "מה עושים", notes: ["הליכה מתחת למגדל ובגנים מסביב", "רשות: עלייה למגדל, רק עם כרטיס שהוזמן מראש", "בקומה הראשונה יש מרפסת חג"],
-              hours: "28.12: 09:30–00:45 (שעות החופשה 18.12–2.1, לפי paris.fr)", note: "מחירים למבוגר לפי paris.fr: מעלית לקומה 2 – 23.50 €, מעלית עד הפסגה – 36.70 €, מדרגות לקומה 2 – 14.80 €. לא הוזמנו כרטיסים.",
-              unverified: "זמינות כרטיסים ל-28.12 לא נבדקה (אתר הכרטיסים לא היה נגיש). הפסגה עלולה להיסגר במזג אוויר רע או בעומס", img: "eiffel" },
-            { map: "Champ de Mars, Paris", t: "11:50", end: "12:10", kind: "photo", status: "plan", dur: "20 דק'", walk: "6 דק'", what: "Champ de Mars", place: "הגן שמתחת למגדל",
-              notesTitle: "מה עושים", notes: ["הליכה בגן הארוך", "תמונה של המגדל מהצד השני"], photo: "מאמצע הגן, עם הדשא והשבילים בחזית.", hours: "גן פתוח", img: "champ-de-mars" }
+            { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:30", end: "09:30", kind: "stay", status: "plan", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
+            { t: "09:30", end: "09:55", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו 9 ל-Franklin D. Roosevelt", note: "קו 9 ישיר מ-Richelieu–Drouot, ליד המלון (כיוון Pont de Sèvres).", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-station" },
+            { site: "https://xmaschampselysees.com/", map: "Rond-Point des Champs-Élysées, Paris", t: "10:00", end: "11:00", kind: "market", mk: 4, status: "plan", pri: "חובה", dur: "שעה", walk: "יציאה מתחנת Franklin D. Roosevelt", what: "שוק Champs-Élysées", place: "בגנים שבתחתית השדרה, בין Concorde ל-Rond-Point",
+              notesTitle: "מה עושים", notes: ["חוזר השנה אחרי עשר שנים, כמאתיים בקתות", "נשנוש חם ויין חם", "נפתח ב-10:00, אז מגיעים כשעוד רגוע"], hours: "28.12: 10:00–22:00 (האתר הרשמי, נבדק ב-27.12)", img: "champs" },
+            { site: "https://legrandpalaisdeglace.fr/", map: "Grand Palais, Paris", t: "11:10", end: "11:20", kind: "sight", status: "plan", dur: "10 דק'", walk: "10 דק'", what: "Grand Palais", place: "Avenue Winston-Churchill",
+              notesTitle: "מה עושים", notes: ["חזית הזכוכית והפלדה מבחוץ", "בפנים יש משטח החלקה, Grand Palais de Glace. עוד לא החלטנו אם להחליק", "החלקה: 10:00–13:00 (27 €), 14:00–19:00 (32 €), 20:00–02:00 (39 €), כולל מחליקיים. כרטיסים רק באתר הרשמי, חובה כפפות"],
+              hours: "מבחוץ. ההחלקה פתוחה 12.12–6.1", img: "grand-palais" },
+            { map: "Pont Alexandre III, Paris", t: "11:24", end: "11:34", kind: "photo", status: "plan", pri: "גבוהה", dur: "10 דק'", walk: "4 דק'", what: "Pont Alexandre III", place: "מעל הסיין",
+              notesTitle: "מה עושים", notes: ["הפנסים והפסלים המוזהבים", "התצפית על הסיין לשני הכיוונים"], photo: "מאמצע הגשר: מגדל אייפל מצד אחד, הכיפה של Invalides מהצד השני.", hours: "גשר פתוח", img: "pont-alexandre" },
+            { site: "https://www.musee-armee.fr/", map: "Les Invalides, Paris", t: "11:47", end: "11:58", kind: "sight", status: "plan", pri: "גבוהה", dur: "11 דק'", walk: "13 דק'", what: "Les Invalides", place: "Esplanade des Invalides",
+              notesTitle: "מה עושים", notes: ["החזית של Hôtel des Invalides והכיפה המוזהבת", "הליכה ב-Esplanade מכיוון הסיין", "רשות: מוזיאון הצבא וקבר נפוליאון (בתשלום, דורש יותר זמן)"],
+              hours: "מוזיאון הצבא וקבר נפוליאון: כל יום 10:00–18:00 (Paris je t'aime, Offi). כרטיס מלא 17 €", note: "בתכנית: מבחוץ.",
+              unverified: "מסמך של משרד ההגנה נותן 10:00–17:00; השעות לא אומתו באתר הרשמי", img: "invalides" }
           ]
         },
         {
@@ -486,52 +475,60 @@ window.TRIP = {
           ]
         },
         {
-          name: "חלק ג'", range: "16:35–19:30", title: "השוק הגדול של La Défense",
+          name: "חלק ג'", range: "16:35–19:10", title: "השוק הגדול של La Défense",
           rows: [
             { t: "16:35", end: "17:25", kind: "transport", status: "plan", dur: "כ-50 דק'", what: "מטרו ממונמארטר ל-La Défense", note: "יורדים ברגל לתחנת Anvers, קו 2 ל-Charles de Gaulle–Étoile, ואז קו 1 ל-La Défense. כרטיס Métro-Train-RER רגיל מספיק: מאז 2025 יש מחיר אחד לכל אזור פריז, חוץ משדות התעופה.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
-            { site: "https://xmasparisladefense.com/en/homepage/", map: "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", t: "17:30", end: "19:30", kind: "market", mk: 5, night: true, status: "plan", pri: "חובה", dur: "שעתיים", walk: "יציאה מתחנת La Défense", what: "שוק חג המולד של La Défense", place: "Parvis de La Défense",
+            { site: "https://xmasparisladefense.com/en/homepage/", map: "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", t: "17:30", end: "19:10", kind: "market", mk: 5, night: true, status: "plan", pri: "חובה", dur: "100 דק'", walk: "יציאה מתחנת La Défense", what: "שוק חג המולד של La Défense", place: "Parvis de La Défense",
               notesTitle: "מה עושים", notes: ["השוק הגדול באזור פריז: יותר מ-300 בקתות", "Le Sommet: אזור חגיגי של 15,000 מ\"ר עם תקלוטים ומופעים", "משטח החלקה של 504 מ\"ר סביב עץ מואר בגובה 20 מ'"],
               hours: "שני 28.12: ‏11:00–21:00 (האתר הרשמי)", note: "החלקה: כ-12.50 € למבוגר בתקופת החופשות, ועוד 2.50 € להשכרת מחליקיים.", unverified: "מחירי ההחלקה ממקור לא רשמי", img: "ladefense" }
           ]
         },
-        { name: "חלק ד'", range: "19:30–22:30", title: "ארוחת ערב (לבחור אפשרות)", dinner: true, rows: [] }
+        { name: "חלק ד'", range: "19:10–22:10", title: "אייפל נוצץ וארוחת ערב (לבחור אפשרות)", dinner: true, rows: [] }
       ],
       dinner: {
         def: "C",
         options: [
-          { id: "A", label: "א'", title: "ארוחת ערב בשוק La Défense", where: "דוכני האוכל בשוק", time: "19:30–20:30", img: "ladefense", status: "plan",
+          { id: "A", label: "א'", title: "ארוחת ערב בשוק La Défense", where: "דוכני האוכל בשוק", time: "19:10–19:55", img: "ladefense", status: "plan",
             desc: ["Délices du Sud-Ouest: פואה גרא, מגרה ברווז ו-Aligot, בלי חזיר", "Le comptoir des îles: אוכל קריאולי ו-Bokits", "Spécialités Québécoises: פוטין והמבורגרים", "להיזהר: Tartiflette (עם לארדונים) והדוכן האלזסי"],
             pros: ["בלי הזמנה", "בלי עוד נסיעה לפני האוכל", "אווירת שוק"],
-            cons: ["השוק נסגר ב-21:00 בימי שני", "אוכלים בעמידה, בחוץ"],
+            cons: ["השוק נסגר ב-21:00 בימי שני", "אוכלים בעמידה, בחוץ", "הנצנוץ של האייפל רק ב-21:00"],
             budget: "לא נבדק", unverified: "אין באתר מידע על אוכל צמחוני",
             rows: [
-              { site: "https://xmasparisladefense.com/en/where-to-eat/", map: "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", t: "19:30", end: "20:30", kind: "dinner", status: "plan", dur: "שעה", walk: "בתוך השוק", what: "ארוחת ערב בדוכני השוק", hours: "עד 21:00", img: "ladefense" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "20:30", end: "21:05", kind: "stay", status: "plan", dur: "כ-35 דק'", what: "חזרה למלון", note: "RER A מ-La Défense ל-Auber, 2 תחנות (כ-10–12 דק'), ואז 7–10 דק' הליכה למלון.", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
+              { site: "https://xmasparisladefense.com/en/where-to-eat/", map: "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", t: "19:10", end: "19:55", kind: "dinner", status: "plan", dur: "45 דק'", walk: "בתוך השוק", what: "ארוחת ערב בדוכני השוק", hours: "עד 21:00", img: "ladefense" },
+              { t: "19:55", end: "20:35", kind: "transport", status: "plan", dur: "כ-40 דק'", what: "מטרו ל-Trocadéro", note: "מ-La Défense בקו 1 ל-Charles de Gaulle–Étoile, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
+              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "20:35", end: "21:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
+                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-21:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:10", end: "21:40", kind: "stay", status: "plan", dur: "כ-30 דק'", what: "חזרה למלון", note: "קו 9 ישיר מ-Trocadéro ל-Richelieu–Drouot, ליד המלון (כיוון Mairie de Montreuil).", unverified: "זמן הנסיעה הוא הערכה", img: "italiens" }
             ] },
-          { id: "C", label: "ב'", title: "Bouillon Chartier ליד המלון", where: "Bouillon Chartier Grands Boulevards, ‏7 Rue du Faubourg Montmartre", time: "20:10–21:30", img: "chartier", status: "plan",
+          { id: "C", label: "ב'", title: "Bouillon Chartier ליד המלון", where: "Bouillon Chartier Grands Boulevards, ‏7 Rue du Faubourg Montmartre", time: "20:40–22:00", img: "chartier", status: "plan",
             desc: ["Bouillon פריזאי קלאסי ולא יקר", "כ-8 דק' הליכה מהמלון", "פתוח 365 יום בשנה, 11:30–24:00 (האתר הרשמי)"],
-            pros: ["קרוב למלון", "פתוח עד חצות", "זול"],
+            pros: ["מספיקים לנצנוץ של האייפל ב-20:00", "קרוב למלון", "פתוח עד חצות", "זול"],
             cons: ["אין הזמנות: ייתכן תור", "רועש ועמוס"],
             budget: "לא נבדק",
             rows: [
-              { t: "19:35", end: "20:05", kind: "transport", status: "plan", dur: "כ-30 דק'", what: "RER A מ-La Défense ל-Auber", note: "2 תחנות, כ-10–12 דק', ואז הליכה.", unverified: "זמן הנסיעה הוא הערכה", img: "step-rerb" },
-              { site: "https://www.bouillon-chartier.com/en/", map: "Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris", t: "20:10", end: "21:30", kind: "dinner", status: "plan", dur: "80 דק'", what: "ארוחת ערב ב-Bouillon Chartier", place: "7 Rue du Faubourg Montmartre", hours: "כל יום 11:30–24:00, בלי הזמנות", note: "לשאול: Est-ce que ce plat contient du porc ou des lardons ?", img: "chartier" },
-              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "21:30", end: "21:40", kind: "stay", status: "plan", dur: "10 דק'", walk: "8 דק'", what: "חזרה למלון ברגל", img: "italiens" }
+              { t: "19:10", end: "19:50", kind: "transport", status: "plan", dur: "כ-40 דק'", what: "מטרו ל-Trocadéro", note: "מ-La Défense בקו 1 ל-Charles de Gaulle–Étoile, ואז קו 6 ל-Trocadéro.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps", img: "step-signs" },
+              { site: "https://www.toureiffel.paris/en/the-monument/lights", map: "Place du Trocadéro, Paris", t: "19:50", end: "20:10", kind: "sight", show: true, night: true, status: "plan", pri: "חובה", what: "מגדל אייפל נוצץ, מבט מ-Trocadéro", place: "הרחבה של Palais de Chaillot",
+                notesTitle: "מה עושים", notes: ["✨ הנצנוץ ב-20:00 בדיוק, ונמשך 5 דקות", "להגיע כמה דקות לפני כדי לתפוס מקום", "אם מפספסים: הנצנוץ חוזר בתחילת כל שעה"], hours: "5 דקות בתחילת כל שעה, מרדת החשיכה (האתר הרשמי)", unverified: "שעת הנצנוץ האחרון בתקופת החג", img: "eiffel" },
+              { t: "20:10", end: "20:35", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו 9 ל-Grands Boulevards", note: "קו 9 ישיר מ-Trocadéro (כיוון Mairie de Montreuil), ומשם כמה דקות הליכה.", unverified: "זמן הנסיעה הוא הערכה", img: "step-signs" },
+              { site: "https://www.bouillon-chartier.com/en/", map: "Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris", t: "20:40", end: "22:00", kind: "dinner", status: "plan", dur: "80 דק'", what: "ארוחת ערב ב-Bouillon Chartier", place: "7 Rue du Faubourg Montmartre", hours: "כל יום 11:30–24:00, בלי הזמנות", note: "לשאול: Est-ce que ce plat contient du porc ou des lardons ?", img: "chartier" },
+              { map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "22:00", end: "22:10", kind: "stay", status: "plan", dur: "10 דק'", walk: "8 דק'", what: "חזרה למלון ברגל", img: "italiens" }
             ] }
         ]
       },
       routes: [
-        { name: "נסיעה בבוקר", mode: "transit", how: "מטרו 9, כ-15 דק' נסיעה", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Place du Trocadéro, Paris"] },
-        { name: "בוקר", km: 2.1, min: 29, stops: ["Place du Trocadéro, Paris", "Tour Eiffel, Paris", "Champ de Mars, Paris", "Bistro Saint-Dominique, 131 Rue Saint-Dominique, 75007 Paris"] },
+        { name: "נסיעה בבוקר", mode: "transit", how: "מטרו 9 ישיר, כ-25 דק'", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Rond-Point des Champs-Élysées, Paris"] },
+        { name: "בוקר", km: 3.1, min: 42, stops: ["Rond-Point des Champs-Élysées, Paris", "Grand Palais, Paris", "Pont Alexandre III, Paris", "Les Invalides, Paris", "Bistro Saint-Dominique, 131 Rue Saint-Dominique, 75007 Paris"] },
         { name: "נסיעה למונמארטר", mode: "transit", how: "מטרו 8 ואז 12, כ-40 דק'", stops: ["Bistro Saint-Dominique, 131 Rue Saint-Dominique, 75007 Paris", "La Maison Rose, 2 Rue de l'Abreuvoir, Paris"] },
         { name: "מונמארטר", km: 0.6, min: 8, stops: ["La Maison Rose, 2 Rue de l'Abreuvoir, Paris", "Place du Tertre, Paris", "Basilique du Sacré-Cœur, Paris"] },
         { name: "נסיעה ל-La Défense", mode: "transit", how: "מטרו 2 ואז 1, כ-50 דק'", stops: ["Basilique du Sacré-Cœur, Paris", "Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux"] },
-        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "RER A ל-Auber", stops: ["Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
-        { name: "אפשרות ב': ל-Chartier", mode: "transit", opt: "C", how: "RER A ל-Auber", stops: ["Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", "Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris"] }
+        { name: "לאייפל הנוצץ", mode: "transit", how: "מטרו 1 ואז 6, כ-40 דק'", stops: ["Marché de Noël Paris La Défense, Parvis de La Défense, Puteaux", "Place du Trocadéro, Paris"] },
+        { name: "אפשרות א': חזרה למלון", mode: "transit", opt: "A", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Hôtel London, 32 Boulevard des Italiens, Paris"] },
+        { name: "אפשרות ב': ל-Chartier", mode: "transit", opt: "C", how: "מטרו 9 ישיר", stops: ["Place du Trocadéro, Paris", "Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris"] }
       ],
-      mkHint: "שוק אחד היום, הגדול באזור פריז.",
+      mkHint: "2 שווקים היום, שניהם פתוחים ב-28.12.",
       mkSum: [
-        { mk: 5, name: "La Défense", place: "Parvis de La Défense", hours: "11:00–21:00", visits: ["17:30–19:30", "+ ארוחת ערב באפשרות א'"], total: "שעתיים", what: "יותר מ-300 בקתות, Le Sommet ומשטח החלקה" }
+        { mk: 4, name: "Champs-Élysées", place: "בין Concorde ל-Rond-Point", hours: "10:00–22:00", visits: ["10:00–11:00"], total: "שעה", what: "כמאתיים בקתות, חוזר אחרי עשר שנים" },
+        { mk: 5, name: "La Défense", place: "Parvis de La Défense", hours: "11:00–21:00", visits: ["17:30–19:10", "+ ארוחת ערב באפשרות א'"], total: "100 דק'", what: "יותר מ-300 בקתות, Le Sommet ומשטח החלקה" }
       ]
     },
     {
@@ -1067,7 +1064,7 @@ window.TRIP = {
           { site: "https://www.bistrostdominique.com/restaurant.htm", map: "Bistro Saint-Dominique, 131 Rue Saint-Dominique, 75007 Paris", tel: "+33145558042", at: "12:15", time: "12:15–13:30", img: "steakfrites", where: "Bistro Saint-Dominique, ‏131 Rue Saint-Dominique", status: "plan",
             alt: "בתכנית, לא הוזמן. אפשר להזמין ב-TheFork: https://www.thefork.com/restaurant/bistro-saint-dominique-r9559",
             orderTitle: "מה להזמין (המנות והמחירים לא אומתו)", order: ["פילה סלמון – כ-26 €", "לינגוויני כמהין – כ-22 €", "לחי בקר – כ-28 €", "קינוח: מוס שוקולד או טארט תפוחים", "לוותר על Jambon persillé (חזיר)"],
-            note: "6 דק' הליכה מ-Champ de Mars. Google ‏4.0 (2,851 ביקורות), TheFork ‏9.3/10. לפי מקורות משניים פתוח כל יום, 07:30–23:30. לשאול: Est-ce que ce plat contient du porc ou des lardons ?",
+            note: "16 דק' הליכה מ-Les Invalides. Google ‏4.0 (2,851 ביקורות), TheFork ‏9.3/10. לפי מקורות משניים פתוח כל יום, 07:30–23:30. לשאול: Est-ce que ce plat contient du porc ou des lardons ?",
             unverified: "שעות הצהריים בשני, התפריט והמחירים (האתר הרשמי לא היה נגיש)" },
           { site: "https://bistrotdesfables.fr/", map: "Le Bistrot des Fables, 139 Rue Saint-Dominique, 75007 Paris", time: "12:15–13:30", img: "steakfrites", where: "Le Bistrot des Fables, ‏139 Rue Saint-Dominique (Bib Gourmand)", status: "idea",
             alt: "חלופה ממישלן, באותו רחוב", order: ["צדפות סן-ז'אק בחמאה", "בלנקט עגל", "פרופיטרול"],
@@ -1103,8 +1100,8 @@ window.TRIP = {
   mkSplit: {
     paris: { title: "סיכום חלוקת שווקי הכריסמס בפריז", note: "בנוסף לאטרקציות המרכזיות, לארוחות ולזמן חופשי בפריז.",
       days: [
-        { day: "d27", label: "27.12 – יום ראשון", markets: [{ n: 1, name: "Tuileries" }, { n: 2, name: "Champs-Élysées" }, { n: 3, name: "Notre-Dame", note: "היום האחרון" }, { n: 4, name: "Hôtel de Ville" }] },
-        { day: "d28", label: "28.12 – יום שני", markets: [{ n: 5, name: "La Défense" }] }
+        { day: "d27", label: "27.12 – יום ראשון", markets: [{ n: 1, name: "Tuileries" }, { n: 2, name: "Notre-Dame", note: "היום האחרון" }, { n: 3, name: "Hôtel de Ville" }] },
+        { day: "d28", label: "28.12 – יום שני", markets: [{ n: 4, name: "Champs-Élysées" }, { n: 5, name: "La Défense" }] }
       ] }
   }
 };
