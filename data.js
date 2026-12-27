@@ -333,10 +333,10 @@ window.TRIP = {
       title: "פריז – הלובר, Chez Janou, מגדל אייפל ונוטרדאם",
       note: "בוקר בלובר (מבחוץ) וב-Tuileries, צהריים ב-Chez Janou, ואחר כך מגדל אייפל, נוטרדאם ושלושה שווקי כריסמס.",
       facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 3 שווקים: Tuileries, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00"],
-      alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לעלות על המטרו ב-Concorde עד 11:55. ארוחת הערב עוד לא הוזמנה.",
+      alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לצאת מ-Concorde ב-11:55, ולכל המאוחר ב-12:05. ארוחת הערב עוד לא הוזמנה.",
       parts: [
         {
-          name: "חלק א'", range: "09:30–12:25", title: "Palais-Royal, הלובר, Tuileries ו-Concorde",
+          name: "חלק א'", range: "09:30–12:15", title: "Palais-Royal, הלובר, Tuileries ו-Concorde",
           rows: [
             { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:30", end: "09:30", kind: "stay", status: "plan", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
             { site: "https://www.domaine-palais-royal.fr/", map: "Palais-Royal, Paris", t: "09:45", end: "10:10", kind: "sight", status: "plan", pri: "גבוהה", dur: "25 דק'", walk: "14 דק' (1.1 ק\"מ) מהמלון", what: "Palais-Royal ו-Colonnes de Buren", place: "הגן והחצר",
@@ -348,7 +348,7 @@ window.TRIP = {
               notesTitle: "מה עושים", notes: ["95 בקתות, כולל כ-20 דוכני אוכל אזורי", "גלגל ענק של כ-80 מ'", "משטח החלקה של 250 מ\"ר", "המתקנים בתשלום, הכניסה חופשית"], hours: "כל יום 11:00–23:45 (paris.fr). נפתח ב-11:00, אז לא להגיע לפני", note: "הגן עצמו פתוח בדצמבר 07:30–19:30; ליריד שעות משלו.", img: "tuileries" },
             { map: "Place de la Concorde, Paris", t: "11:48", end: "11:55", kind: "photo", status: "plan", dur: "7 דק'", walk: "8 דק'", what: "Place de la Concorde", place: "בקצה המערבי של Tuileries",
               notesTitle: "מה עושים", notes: ["האובליסק והמזרקות", "מבט לאורך Champs-Élysées"], img: "concorde" },
-            { t: "11:55", end: "12:25", kind: "transport", status: "plan", dur: "כ-30 דק'", what: "מטרו ל-Chez Janou", note: "קו 1 ישיר מ-Concorde ל-Saint-Paul (כיוון Château de Vincennes), ומשם כ-10 דק' הליכה. השולחן הוזמן ל-12:30.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps לפני שיוצאים", img: "step-signs" }
+            { t: "11:55", end: "12:15", kind: "transport", status: "plan", dur: "21 דק'", what: "מטרו ל-Chez Janou", note: "קו 8 ישיר מ-Concorde ל-Chemin Vert (9 תחנות, כיוון Pointe du Lac), ומשם כ-4 דק' הליכה. השולחן הוזמן ל-12:30.", img: "step-signs" }
           ]
         },
         {
@@ -413,7 +413,7 @@ window.TRIP = {
       },
       routes: [
         { name: "הלובר עד Concorde", km: 2.9, min: 39, stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Palais-Royal, Paris", "Pyramide du Louvre, Paris", "Jardin des Tuileries, Paris", "Place de la Concorde, Paris"] },
-        { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 1 ישיר, כ-30 דק'", stops: ["Place de la Concorde, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
+        { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 8 ישיר, 21 דק'", stops: ["Place de la Concorde, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
         { name: "נסיעה לאייפל", mode: "transit", how: "מטרו 8 ואז 9, כ-40 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Place du Trocadéro, Paris"] },
         { name: "טרוקדרו ומגדל אייפל", km: 1.6, min: 22, stops: ["Place du Trocadéro, Paris", "Tour Eiffel, Paris", "Champ de Mars, Paris"] },
         { name: "מעבר לנוטרדאם", mode: "transit", how: "RER C, כ-40 דק'", stops: ["Champ de Mars, Paris", "Cathédrale Notre-Dame de Paris"] },
