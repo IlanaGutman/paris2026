@@ -677,6 +677,7 @@
         rows = (rl ? `<li class="part route-only">${rl}</li>` : "") + w.html;
       }
       body += `<ol class="rows">${rows}</ol>`;
+      if (d.ifTime) body += `<section class="if-time"><h3>⏳ רק אם נספיק</h3><p class="hint">לא בלו״ז. אופציות להוסיף אם נשאר זמן.</p><ol class="rows">${d.ifTime.map((r) => row(r, d, itemKey(d, r.what))).join("")}</ol></section>`;
       if (d.open) body += `<div class="day-open">🗺️ שאר היום עוד פתוח לתכנון</div>`;
       body += dayMapBox(d, S);
       body += dayExtras(d);

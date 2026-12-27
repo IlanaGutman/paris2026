@@ -783,3 +783,6 @@ footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .dm-legend i { width: 16px; height: 16px; }
 .dm-legend i.ln { width: 24px; height: 4px; border-radius: 2px; background: #3a3f47; opacity: .7; }
 .dm-legend i.ln.tr { height: 0; border-radius: 0; background: none; border-top: 4px dotted #1f5fbf; opacity: 1; }
+.if-time { margin: 18px 0; padding: 14px 12px 4px; border: 2px dashed var(--line); border-radius: 14px; }
+.if-time h3 { margin: 0 0 4px; }
+.if-time .hint { color: #55606e; margin: 0 0 8px; }

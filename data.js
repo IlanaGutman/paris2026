@@ -335,26 +335,21 @@ window.TRIP = {
       title: "פריז – מונמארטר, Chez Janou, נוטרדאם ושווקי הכריסמס",
       note: "בוקר במונמארטר, צהריים ב-Chez Janou, ואחר כך Invalides, נוטרדאם ושלושה שווקי כריסמס.",
       facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "⛪ Sacré-Cœur ‏06:30–22:30", "🍽️ Chez Janou הוזמן ל-12:30", "🎄 3 שווקים: Champs-Élysées, נוטרדאם, Hôtel de Ville", "🌆 חושך מ-~17:00"],
-      alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לצאת ממונמארטר עד 11:50. ארוחת הערב עוד לא הוזמנה.",
+      alert: "שוק נוטרדאם נסגר סופית היום, ולכן הוא בעדיפות. הצהריים ב-Chez Janou הוזמנו ל-12:30, אז לצאת מ-Sacré-Cœur עד 11:40. ארוחת הערב עוד לא הוזמנה.",
       parts: [
         {
           name: "חלק א'", range: "09:30–12:25", title: "בוקר במונמארטר",
           rows: [
             { site: "https://www.hotellondon.fr/", map: "Hôtel London, 32 Boulevard des Italiens, Paris", t: "09:30", end: "09:30", kind: "stay", status: "plan", what: "יציאה מ-Hôtel London", note: "ארוחת בוקר לפני היציאה (המקום לא נקבע).", img: "italiens" },
             { t: "09:30", end: "09:55", kind: "transport", status: "plan", dur: "כ-25 דק'", what: "מטרו 12 ל-Abbesses", note: "כ-8–10 דק' הליכה ל-Notre-Dame-de-Lorette, ואז 3 תחנות בקו 12. Abbesses תחנה עמוקה: לעלות במעלית. אפשר גם ללכת כל הדרך: כ-23 דק' (1.7 ק\"מ), בעלייה בסוף.", unverified: "זמני הנסיעה הם הערכה. לבדוק ב-Google Maps", img: "step-station" },
-            { map: "Square Jehan-Rictus, Paris", t: "09:55", end: "10:10", kind: "photo", status: "plan", pri: "גבוהה", dur: "15 דק'", walk: "יציאה מתחנת Abbesses", what: "Le Mur des Je t'aime", place: "Square Jehan-Rictus, Place des Abbesses",
-              notesTitle: "מה עושים", notes: ["הקיר עם \"אני אוהב אותך\" ביותר מ-250 שפות", "Place des Abbesses והכניסה הישנה למטרו"],
-              unverified: "שעות הגן ביום ראשון. בעמוד של paris.fr יש הודעה בלי תאריך שהקיר סגור מטעמי בטיחות. לבדוק במקום", img: "mur-jetaime" },
-            { map: "La Maison Rose, 2 Rue de l'Abreuvoir, Paris", t: "10:17", end: "10:25", kind: "photo", status: "plan", dur: "8 דק'", walk: "7 דק'", what: "La Maison Rose", place: "2 Rue de l'Abreuvoir",
+            { map: "La Maison Rose, 2 Rue de l'Abreuvoir, Paris", t: "10:05", end: "10:15", kind: "photo", status: "plan", dur: "10 דק'", walk: "כ-10 דק' מתחנת Abbesses", what: "La Maison Rose", place: "2 Rue de l'Abreuvoir",
               notesTitle: "מה עושים", notes: ["הבית הוורוד המפורסם", "Rue de l'Abreuvoir, אחד הרחובות היפים במונמארטר"], photo: "מהפינה של Rue de l'Abreuvoir ו-Rue des Saules.", hours: "צילום מבחוץ בלבד", img: "maison-rose" },
-            { map: "Place du Tertre, Paris", t: "10:30", end: "10:50", kind: "sight", status: "plan", dur: "20 דק'", walk: "4 דק'", what: "Place du Tertre", place: "כיכר הציירים",
+            { map: "Place du Tertre, Paris", t: "10:20", end: "10:45", kind: "sight", status: "plan", dur: "25 דק'", walk: "4 דק'", what: "Place du Tertre", place: "כיכר הציירים",
               notesTitle: "מה עושים", notes: ["הציירים וכני הציור בכיכר", "בתי הקפה מסביב"], hours: "כיכר פתוחה", unverified: "האם הציירים כבר שם בבוקר בדצמבר", img: "tertre" },
-            { site: "https://www.sacre-coeur-montmartre.com/", map: "Basilique du Sacré-Cœur, Paris", t: "10:55", end: "11:25", kind: "sight", status: "plan", pri: "חובה", dur: "30 דק'", walk: "5 דק'", what: "Sacré-Cœur", place: "35 Rue du Chevalier de la Barre",
+            { site: "https://www.sacre-coeur-montmartre.com/", map: "Basilique du Sacré-Cœur, Paris", t: "10:50", end: "11:40", kind: "sight", status: "plan", pri: "חובה", dur: "50 דק'", walk: "5 דק'", what: "Sacré-Cœur", place: "35 Rue du Chevalier de la Barre",
               notesTitle: "מה עושים", notes: ["הבזיליקה מבפנים, כניסה חופשית", "התצפית על פריז מהמדרגות", "המדרגות של Rue Foyatier ממש מתחת", "אין היום זמן לעלייה לכיפה, כי הצהריים הוזמנו ל-12:30"],
               hours: "הבזיליקה: כל יום 06:30–22:30. הכיפה: 10:15–17:30, כניסה אחרונה 17:00 (האתר הרשמי)", unverified: "אם יש מיסה בזמן הביקור (יום ראשון). שעות החורף של הכיפה לא פורסמו", img: "sacre-coeur" },
-            { map: "Moulin Rouge, Paris", t: "11:42", end: "11:50", kind: "photo", status: "opt", dur: "8 דק'", walk: "16 דק' (1.2 ק\"מ)", what: "Moulin Rouge מבחוץ", place: "82 Boulevard de Clichy",
-              notesTitle: "מה עושים", notes: ["הטחנה האדומה מבחוץ, ליד תחנת Blanche", "אם מאחרים מוותרים על זה, כדי להגיע בזמן לשולחן"], hours: "מבחוץ", img: "montmartre" },
-            { t: "11:50", end: "12:25", kind: "transport", status: "plan", dur: "כ-35 דק'", what: "מטרו ל-Chez Janou", note: "מ-Blanche בקו 2 ל-Barbès–Rochechouart, קו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 ל-Chemin Vert. משם כמה דקות הליכה. השולחן הוזמן ל-12:30.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps לפני שיוצאים", img: "step-signs" }
+            { t: "11:40", end: "12:25", kind: "transport", status: "plan", dur: "כ-45 דק'", what: "מטרו ל-Chez Janou", note: "יורדים ברגל לתחנת Anvers, קו 2 תחנה אחת ל-Barbès–Rochechouart, קו 4 ל-Strasbourg–Saint-Denis, ואז קו 8 ל-Chemin Vert. משם כמה דקות הליכה. השולחן הוזמן ל-12:30.", unverified: "זמן הנסיעה הוא הערכה. לבדוק ב-Google Maps לפני שיוצאים", img: "step-signs" }
           ]
         },
         {
@@ -421,9 +416,9 @@ window.TRIP = {
         ]
       },
       routes: [
-        { name: "נסיעה למונמארטר", mode: "transit", how: "מטרו 12, כ-25 דק'", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "Square Jehan-Rictus, Paris"] },
-        { name: "מונמארטר", km: 2.3, min: 31, stops: ["Square Jehan-Rictus, Paris", "La Maison Rose, 2 Rue de l'Abreuvoir, Paris", "Place du Tertre, Paris", "Basilique du Sacré-Cœur, Paris", "Moulin Rouge, Paris"] },
-        { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 2, 4 ואז 8, כ-35 דק'", stops: ["Moulin Rouge, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
+        { name: "נסיעה למונמארטר", mode: "transit", how: "מטרו 12 ל-Abbesses, כ-25 דק'", stops: ["Hôtel London, 32 Boulevard des Italiens, Paris", "La Maison Rose, 2 Rue de l'Abreuvoir, Paris"] },
+        { name: "מונמארטר", km: 0.6, min: 8, stops: ["La Maison Rose, 2 Rue de l'Abreuvoir, Paris", "Place du Tertre, Paris", "Basilique du Sacré-Cœur, Paris"] },
+        { name: "נסיעה ל-Chez Janou", mode: "transit", how: "מטרו 2, 4 ואז 8, כ-45 דק'", stops: ["Basilique du Sacré-Cœur, Paris", "Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"] },
         { name: "נסיעה ל-Invalides", mode: "transit", how: "מטרו 8 ישיר, כ-35 דק'", stops: ["Chez Janou, 2 Rue Roger Verlomme, 75003 Paris", "Les Invalides, Paris"] },
         { name: "אחר הצהריים", km: 2.0, min: 26, stops: ["Les Invalides, Paris", "Pont Alexandre III, Paris", "Grand Palais, Paris", "Rond-Point des Champs-Élysées, Paris"] },
         { name: "מעבר לנוטרדאם", mode: "transit", how: "מטרו 1 ואז 4, כ-25 דק'", stops: ["Rond-Point des Champs-Élysées, Paris", "Cathédrale Notre-Dame de Paris"] },
@@ -446,6 +441,11 @@ window.TRIP = {
       note: "בוקר במגדל אייפל, צהריים לידו, ואחר כך הלובר ושני שווקי כריסמס.",
       facts: ["🏨 Hôtel London, ‏32 Boulevard des Italiens", "🚇 מטרו 9 מ-Richelieu–Drouot", "🗼 מגדל אייפל 09:30–00:45", "🖼️ הלובר: רק עם הזמנה מראש", "🎄 2 שווקים: Tuileries ו-La Défense", "✨ אורות Champs-Élysées מ-17:00"],
       alert: "עוד לא הוזמנו כרטיסים למגדל אייפל ולא ארוחת צהריים. הכניסה ללובר דורשת הזמנה מראש (19.12–4.1), ולכן היא לא בתכנית.",
+      // Not in the timetable: shown as a list under it
+      ifTime: [
+        { map: "Square Jehan-Rictus, Paris", kind: "photo", status: "opt", what: "Le Mur des Je t'aime", place: "Square Jehan-Rictus, Place des Abbesses", note: "הקיר עם \"אני אוהב אותך\" ביותר מ-250 שפות. ליד תחנת Abbesses (קו 12).", hours: "28.12 (שני): הגן פתוח 08:00–17:30 (paris.fr)", unverified: "בעמוד של paris.fr יש הודעה בלי תאריך שהקיר סגור מטעמי בטיחות. לבדוק במקום", img: "mur-jetaime" },
+        { map: "Moulin Rouge, Paris", kind: "photo", status: "opt", what: "Moulin Rouge מבחוץ", place: "82 Boulevard de Clichy", note: "הטחנה האדומה מבחוץ, ליד תחנת Blanche (קו 2).", img: "montmartre" }
+      ],
       parts: [
         {
           name: "חלק א'", range: "08:35–12:10", title: "טרוקדרו, מגדל אייפל ו-Champ de Mars",
